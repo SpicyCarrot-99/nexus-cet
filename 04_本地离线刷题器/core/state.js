@@ -40,8 +40,20 @@ Nexus.State = (function () {
       }
       const base = defaults();
       const merged = Object.assign(base, raw || {});
-      merged.aiConfig = Object.assign({ endpoint: '', apiKey: '', model: '' }, (raw && raw.aiConfig) || {});
-      merged.blitzBest = Object.assign({ sniperCombo: 0, posCombo: 0, trapCombo: 0 }, (raw && raw.blitzBest) || {});
+      if ((!raw || Object.keys(merged.qStats || {}).length === 0) && (location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
+        try {
+          const xhr = new XMLHttpRequest();
+          xhr.open('GET', './recovered_progress.json', false);
+          xhr.send(null);
+          if (xhr.status === 200 && xhr.responseText) {
+            const rec = JSON.parse(xhr.responseText);
+            Object.assign(merged, rec);
+            localStorage.setItem(KEY, JSON.stringify(merged));
+          }
+        } catch {}
+      }
+      merged.aiConfig = Object.assign({ endpoint: '', apiKey: '', model: '' }, (merged && merged.aiConfig) || {});
+      merged.blitzBest = Object.assign({ sniperCombo: 0, posCombo: 0, trapCombo: 0 }, (merged && merged.blitzBest) || {});
       return merged;
     } catch { return defaults(); }
   }
