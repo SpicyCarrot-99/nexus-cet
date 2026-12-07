@@ -18,9 +18,19 @@ Nexus.Audio = (function () {
 
   function sectionColor(label, idx) {
     const l = String(label || '');
-    if (l.includes('Section A') || l.includes('新闻')) return 'sec-a';
-    if (l.includes('Section B') || l.includes('长对话')) return 'sec-b';
-    if (l.includes('Section C') || l.includes('短文')) return 'sec-c';
+    if (/Section\s*A/i.test(l)) return 'sec-a';
+    if (/Section\s*B/i.test(l)) return 'sec-b';
+    if (/Section\s*C/i.test(l)) return 'sec-c';
+    const isCet6 = Nexus.State && Nexus.State.getMode && Nexus.State.getMode() === 'cet6';
+    if (isCet6) {
+      if (l.includes('长对话')) return 'sec-a';
+      if (l.includes('篇章') || l.includes('短文')) return 'sec-b';
+      if (l.includes('讲座') || l.includes('讲话')) return 'sec-c';
+      return idx < 2 ? 'sec-a' : idx < 4 ? 'sec-b' : 'sec-c';
+    }
+    if (l.includes('新闻')) return 'sec-a';
+    if (l.includes('长对话')) return 'sec-b';
+    if (l.includes('篇章') || l.includes('短文')) return 'sec-c';
     return idx < 3 ? 'sec-a' : idx < 5 ? 'sec-b' : 'sec-c';
   }
 
@@ -31,7 +41,8 @@ Nexus.Audio = (function () {
     if (!paper || !paper.audio) { dock.innerHTML = ''; return; }
 
     currentPaperId = paper.id;
-    const src = '../03_听力音频MP3/' + paper.audio.mp3File;
+    const cfg = (Nexus.State && Nexus.State.getModeConfig) ? Nexus.State.getModeConfig() : { audioDir: '../03_听力音频MP3/' };
+    const src = (cfg.audioDir || '../03_听力音频MP3/') + paper.audio.mp3File;
     const pieces = paper.audio.pieces || [];
     const pills = pieces.map((pc, i) => {
       const shortLbl = pc.label.split('·')[0].trim() + ' #' + (i + 1);
@@ -233,6 +244,15 @@ Nexus.Audio = (function () {
 
   function setAutoPause(v) { autoPause = !!v; }
 
+  function stop() {
+    const au = document.getElementById('cet-audio');
+    if (au && !au.paused) au.pause();
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    segEnd = null;
+    lastPiece = null;
+    ab = { a: null, b: null };
+  }
+
   function togglePad() {
     padOpen = !padOpen;
     const pad = document.getElementById('dictation-pad');
@@ -330,6 +350,6 @@ Nexus.Audio = (function () {
 
   return {
     renderDock, togglePlay, seekTimeline, playPiece, replayLast,
-    seek, setSpeed, setAB, clearAB, setAutoPause, togglePad, saveDraft, checkDictation
+    seek, setSpeed, setAB, clearAB, setAutoPause, stop, togglePad, saveDraft, checkDictation
   };
 })();

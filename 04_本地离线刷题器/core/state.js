@@ -1,7 +1,42 @@
 window.Nexus = window.Nexus || {};
 
 Nexus.State = (function () {
-  const KEY = 'nexus_cet4_state_v3';
+  const MODE_KEY = 'nexus_cet_active_mode';
+  const KEYS = {
+    cet4: 'nexus_cet4_state_v3',
+    cet6: 'nexus_cet6_state_v3'
+  };
+  const MODE_CONFIGS = {
+    cet4: {
+      code: 'cet4',
+      short: 'CET-4',
+      name: '四级',
+      mockMins: 125,
+      listenMins: 25,
+      writingRange: [120, 180],
+      audioDir: '../03_听力音频MP3/',
+      listenSections: [
+        { k: 'Section A', label: 'Section A 短篇新闻 (1-7)' },
+        { k: 'Section B', label: 'Section B 长对话 (8-15)' },
+        { k: 'Section C', label: 'Section C 听力篇章 (16-25)' }
+      ]
+    },
+    cet6: {
+      code: 'cet6',
+      short: 'CET-6',
+      name: '六级',
+      mockMins: 130,
+      listenMins: 30,
+      writingRange: [150, 200],
+      audioDir: '../03_六级听力音频MP3/',
+      listenSections: [
+        { k: 'Section A', label: 'Section A 长对话 (1-8)' },
+        { k: 'Section B', label: 'Section B 听力篇章 (9-15)' },
+        { k: 'Section C', label: 'Section C 讲座/讲话 (16-25)' }
+      ]
+    }
+  };
+
   const today = () => new Date().toISOString().slice(0, 10);
 
   const defaults = () => ({
@@ -23,7 +58,8 @@ Nexus.State = (function () {
     blitzBest: { sniperCombo: 0, posCombo: 0, trapCombo: 0 }
   });
 
-  function load() {
+  function loadCet4() {
+    const KEY = KEYS.cet4;
     try {
       let raw = JSON.parse(localStorage.getItem(KEY) || 'null');
       if (!raw) {
@@ -58,10 +94,75 @@ Nexus.State = (function () {
     } catch { return defaults(); }
   }
 
-  let data = load();
+  function loadCet6(seedShared) {
+    const KEY = KEYS.cet6;
+    try {
+      const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+      const base = defaults();
+      if (!raw && seedShared) {
+        base.theme = seedShared.theme || base.theme;
+        base.fontSize = seedShared.fontSize || base.fontSize;
+        base.aiConfig = Object.assign({ endpoint: '', apiKey: '', model: '' }, seedShared.aiConfig || {});
+      }
+      const merged = Object.assign(base, raw || {});
+      merged.aiConfig = Object.assign({ endpoint: '', apiKey: '', model: '' }, (merged && merged.aiConfig) || {});
+      merged.blitzBest = Object.assign({ sniperCombo: 0, posCombo: 0, trapCombo: 0 }, (merged && merged.blitzBest) || {});
+      return merged;
+    } catch { return defaults(); }
+  }
+
+  let activeMode = localStorage.getItem(MODE_KEY) === 'cet6' ? 'cet6' : 'cet4';
+  const states = {
+    cet4: loadCet4(),
+    cet6: null
+  };
+  states.cet6 = loadCet6(states.cet4);
+  let data = states[activeMode];
+
+  function syncSharedFields(fromSt, toSt) {
+    if (!fromSt || !toSt) return;
+    toSt.theme = fromSt.theme;
+    toSt.fontSize = fromSt.fontSize;
+    toSt.aiConfig = Object.assign({ endpoint: '', apiKey: '', model: '' }, fromSt.aiConfig || {});
+  }
+
+  function getMode() { return activeMode; }
+  function getModeConfig(m) { return MODE_CONFIGS[m || activeMode] || MODE_CONFIGS.cet4; }
+
+  function setMode(m) {
+    const next = m === 'cet6' ? 'cet6' : 'cet4';
+    if (next !== activeMode) {
+      syncSharedFields(data, states[next]);
+      activeMode = next;
+      data = states[activeMode];
+      localStorage.setItem(MODE_KEY, activeMode);
+      localStorage.setItem(KEYS[activeMode], JSON.stringify(data));
+    }
+    refreshSidebar();
+    return activeMode;
+  }
+
+  function getBank() {
+    const raw = activeMode === 'cet6' ? (window.CET6_STUDY_BANK || []) : (window.CET4_STUDY_BANK || []);
+    return raw.slice().reverse();
+  }
+  function getParaphrases() {
+    return activeMode === 'cet6' ? (window.CET6_PARAPHRASES || []) : (window.CET4_PARAPHRASES || []);
+  }
+  function getTopVocab() {
+    return activeMode === 'cet6' ? (window.CET6_TOP_VOCAB || []) : (window.CET4_TOP_VOCAB || []);
+  }
+  function getTraps() {
+    return activeMode === 'cet6' ? (window.CET6_TRAPS || []) : (window.CET4_TRAPS || []);
+  }
 
   function save() {
-    localStorage.setItem(KEY, JSON.stringify(data));
+    const other = activeMode === 'cet4' ? 'cet6' : 'cet4';
+    syncSharedFields(data, states[other]);
+    localStorage.setItem(KEYS[activeMode], JSON.stringify(data));
+    if (localStorage.getItem(KEYS[other])) {
+      localStorage.setItem(KEYS[other], JSON.stringify(states[other]));
+    }
     refreshSidebar();
   }
 
@@ -97,6 +198,15 @@ Nexus.State = (function () {
   }
 
   function refreshSidebar() {
+    const cfg = getModeConfig();
+    const btn4 = document.getElementById('mode-btn-cet4');
+    const btn6 = document.getElementById('mode-btn-cet6');
+    if (btn4) btn4.classList.toggle('active', activeMode === 'cet4');
+    if (btn6) btn6.classList.toggle('active', activeMode === 'cet6');
+
+    const logo = document.getElementById('brand-logo');
+    if (logo) logo.textContent = activeMode === 'cet6' ? 'N6' : 'N4';
+
     const sc = calc710();
     const elScore = document.getElementById('sb-score');
     if (elScore) elScore.textContent = sc === null ? '待测' : sc;
@@ -115,11 +225,39 @@ Nexus.State = (function () {
       const days = Math.ceil((targetDate - nowDate) / 86400000);
       const tgt = data.targetScore || 550;
       elCd.innerHTML = days > 0
-        ? `距四级开考 <b>${days}</b> 天 · 目标 <b>${tgt}</b>`
+        ? `距${cfg.name}开考 <b>${days}</b> 天 · 目标 <b>${tgt}</b>`
         : days === 0
-          ? `🔥 今日开考 · 目标 <b>${tgt}</b>`
+          ? `🔥 今日${cfg.name}开考 · 目标 <b>${tgt}</b>`
           : `已过考期 ${Math.abs(days)} 天 · 目标 <b>${tgt}</b>`;
     }
+
+    const bank = getBank();
+    const setBadge = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+    if (bank.length) {
+      const readingCnt = bank.reduce((s, p) => s + (p.readingPassages ? p.readingPassages.length : 0), 0);
+      const matchingCnt = bank.filter(p => p.matching).length;
+      const clozeCnt = bank.filter(p => p.cloze).length;
+      const listenSetCnt = new Set(bank.map(p => p.audio && p.audio.mp3File).filter(Boolean)).size;
+      const writingCnt = bank.filter(p => p.writing).length;
+      const transPaperCnt = bank.filter(p => p.translation).length;
+      const posCnt = bank.reduce((s, p) => s + (p.questions ? p.questions.filter(q => q.part === 'cloze').length : 0), 0);
+      const transSentCnt = bank.reduce((s, p) => s + (p.translation && p.translation.sentences ? p.translation.sentences.length : 0), 0);
+
+      setBadge('sb-cnt-mock', bank.length);
+      setBadge('sb-cnt-pos', posCnt);
+      setBadge('sb-cnt-trans', transSentCnt);
+      setBadge('sb-cnt-reading', `${readingCnt}篇`);
+      setBadge('sb-cnt-matching', `${matchingCnt}篇`);
+      setBadge('sb-cnt-cloze', `${clozeCnt}篇`);
+      setBadge('sb-cnt-listening', `${listenSetCnt || 12}套`);
+      setBadge('sb-cnt-writing', `${writingCnt}篇`);
+      setBadge('sb-cnt-translation', `${transPaperCnt}篇`);
+    }
+    const topVocab = getTopVocab();
+    if (topVocab.length) setBadge('sb-cnt-vocabcamp', topVocab.length);
   }
 
   function recordAnswer(paper, q, chosen) {
@@ -227,7 +365,7 @@ Nexus.State = (function () {
   }
 
   function getPaperMasteryMatrix() {
-    const bank = (window.CET4_STUDY_BANK || []).slice().reverse();
+    const bank = getBank();
     const objParts = ['listening', 'cloze', 'matching', 'reading'];
     return bank.map(p => {
       const sections = {};
@@ -295,9 +433,18 @@ Nexus.State = (function () {
       const base = defaults();
       const merged = Object.assign(base, obj || {});
       merged.aiConfig = Object.assign({ endpoint: '', apiKey: '', model: '' }, (obj && obj.aiConfig) || {});
+      merged.blitzBest = Object.assign({ sniperCombo: 0, posCombo: 0, trapCombo: 0 }, (obj && obj.blitzBest) || {});
+      states[activeMode] = merged;
       data = merged;
       save();
     },
+    getMode,
+    setMode,
+    getModeConfig,
+    getBank,
+    getParaphrases,
+    getTopVocab,
+    getTraps,
     save,
     today,
     calc710,

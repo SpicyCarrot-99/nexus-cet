@@ -2,7 +2,6 @@ window.Nexus = window.Nexus || {};
 Nexus.Views = Nexus.Views || {};
 
 Nexus.Views.Mock = (function () {
-  const BANK = (window.CET4_STUDY_BANK || []).slice().reverse();
   const LABELS = ['A','B','C','D'];
   let paperIdx = 0;
   let part = 'listening';
@@ -12,8 +11,11 @@ Nexus.Views.Mock = (function () {
   let showSheet = false;
 
   function render(opts) {
+    const bank = Nexus.State.getBank() || [];
+    const cfg = Nexus.State.getModeConfig();
+    const mockMins = Number(cfg.mockMins || 125);
     if (opts && opts.paperId) {
-      const idx = BANK.findIndex(x => x.id === opts.paperId);
+      const idx = bank.findIndex(x => x.id === opts.paperId);
       if (idx >= 0 && idx !== paperIdx) {
         paperIdx = idx;
         userAns = {};
@@ -24,7 +26,8 @@ Nexus.Views.Mock = (function () {
     if (opts && opts.part) {
       part = opts.part;
     }
-    const p = BANK[paperIdx];
+    if (paperIdx >= bank.length) paperIdx = 0;
+    const p = bank[paperIdx];
     const parts = [
       ['writing', 'Part I 写作'], ['listening', 'Part II 听力'], ['cloze', 'Part III 选词'],
       ['matching', 'Part III 匹配'], ['reading', 'Part III 精读'], ['translation', 'Part IV 翻译']
@@ -32,13 +35,14 @@ Nexus.Views.Mock = (function () {
     document.getElementById('topbar').innerHTML = `
       <div class="topbar-group">
         <b>⏱️ 全真考场模考</b>
-        <select onchange="Nexus.Views.Mock.setPaper(this.value)">${BANK.map((x,i)=>`<option value="${i}" ${i===paperIdx?'selected':''}>${App.esc(x.label)} ${App.esc(x.setLabel)}</option>`).join('')}</select>
+        <span class="tag">${App.esc(cfg.short)} ${App.esc(cfg.name)}</span>
+        <select onchange="Nexus.Views.Mock.setPaper(this.value)">${bank.map((x,i)=>`<option value="${i}" ${i===paperIdx?'selected':''}>${App.esc(x.label)} ${App.esc(x.setLabel)}</option>`).join('')}</select>
         ${parts.map(([k, lbl]) => `<button class="btn sm ${part===k?'pri':''}" onclick="Nexus.Views.Mock.setPart('${k}')">${lbl}</button>`).join('')}
       </div>
       <div class="topbar-group">
         <button class="btn sm" onclick="Nexus.Views.Mock.toggleSheet()">答题卡 (${Object.keys(userAns).length}/55)</button>
-        <span class="timer-badge" id="timer-val">125:00</span>
-        <button class="btn sm" onclick="App.startTimer(125)">开始计时</button>
+        <span class="timer-badge" id="timer-val">${mockMins}:00</span>
+        <button class="btn sm" onclick="App.startTimer(${mockMins})">开始计时</button>
         <button class="btn pri" onclick="Nexus.Views.Mock.submit()">交卷出分</button>
       </div>`;
 
@@ -115,6 +119,14 @@ Nexus.Views.Mock = (function () {
 
   return {
     render,
+    resetForMode() {
+      paperIdx = 0;
+      part = 'listening';
+      userAns = {};
+      flags = {};
+      submitted = false;
+      showSheet = false;
+    },
     setPaper(i) { paperIdx = Number(i); userAns = {}; flags = {}; submitted = false; render(); },
     setPart(k) { part = k; render(); },
     toggleSheet() { showSheet = !showSheet; render(); },
@@ -136,7 +148,9 @@ Nexus.Views.Mock = (function () {
     },
     submit() {
       submitted = true;
-      const p = BANK[paperIdx];
+      const bank = Nexus.State.getBank() || [];
+      const cfg = Nexus.State.getModeConfig();
+      const p = bank[Math.min(paperIdx, bank.length - 1)];
       let ok = 0, answeredCount = 0, lOk = 0, lTot = 0, rOk = 0, rTot = 0;
       p.questions.forEach(q => {
         const key = `${p.id}_${q.no}`;
@@ -168,7 +182,7 @@ Nexus.Views.Mock = (function () {
       Nexus.State.save();
       const badge = total710 >= 600 ? '🔥 600+ 冲刺高分' : total710 >= 550 ? '🌟 550+ 优秀' : total710 >= 425 ? '✅ 425+ 过线' : '⚠️ 暂未过线';
       App.showModal(`
-        <div class="card-title"><span>🏆 710分制模考战绩报告 · ${App.esc(p.label)} ${App.esc(p.setLabel)}</span><button class="btn sm" onclick="App.closeModal()">关闭</button></div>
+        <div class="card-title"><span>🏆 710分制模考战绩报告 · <span class="tag">${App.esc(cfg.short)} ${App.esc(cfg.name)}</span> ${App.esc(p.label)} ${App.esc(p.setLabel)}</span><button class="btn sm" onclick="App.closeModal()">关闭</button></div>
         <div style="display:flex;align-items:baseline;gap:12px;margin:8px 0;">
           <span style="font-size:38px;font-weight:800;color:var(--pri);">${total710} <small style="font-size:15px;color:var(--txt-muted);">/ 710</small></span>
           <span class="tag">${badge}</span>

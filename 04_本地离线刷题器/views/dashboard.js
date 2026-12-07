@@ -96,8 +96,9 @@ Nexus.Views.Dashboard = (function () {
   }
 
   function buildPaperMatrixHTML() {
+    const cfg = Nexus.State.getModeConfig();
     if (typeof Nexus.State.getPaperMasteryMatrix !== 'function') {
-      return '<div style="color:var(--txt-muted);font-size:13px;">18套真题掌握矩阵加载中...</div>';
+      return `<div style="color:var(--txt-muted);font-size:13px;">18套${App.esc(cfg.name)}真题掌握矩阵加载中...</div>`;
     }
     const matrix = Nexus.State.getPaperMasteryMatrix() || [];
     if (!matrix.length) {
@@ -106,7 +107,7 @@ Nexus.Views.Dashboard = (function () {
     return `
       <div class="matrix-grid">
         <div class="matrix-row matrix-head">
-          <div class="matrix-label">真题套卷 (18套)</div>
+          <div class="matrix-label">${App.esc(cfg.name)}真题套卷 (${matrix.length}套)</div>
           ${MATRIX_PARTS.map(pt => `<div>${pt.label}</div>`).join('')}
         </div>
         ${matrix.map(row => {
@@ -127,6 +128,7 @@ Nexus.Views.Dashboard = (function () {
 
   function render() {
     const st = Nexus.State.get();
+    const cfg = Nexus.State.getModeConfig();
     const sc = Nexus.State.calc710();
     const todayCount = st.activity[Nexus.State.today()] || 0;
     const goalPct = Math.min(100, Math.round((todayCount / (st.dailyGoal || 30)) * 100));
@@ -136,7 +138,7 @@ Nexus.Views.Dashboard = (function () {
     const examDate = st.examDate || '2026-12-12';
     const targetScore = Number(st.targetScore || 550);
     const daysLeft = calcDaysLeft(examDate);
-    const countdownText = daysLeft === null ? '未设置' : daysLeft > 0 ? `距离四级考场还有 ${daysLeft} 天` : daysLeft === 0 ? '今天就是四级考场日！' : `已过考试日 ${Math.abs(daysLeft)} 天`;
+    const countdownText = daysLeft === null ? '未设置' : daysLeft > 0 ? `距离${cfg.name}考场还有 ${daysLeft} 天` : daysLeft === 0 ? `今天就是${cfg.name}考场日！` : `已过考试日 ${Math.abs(daysLeft)} 天`;
     const scoreGap = sc === null ? '尚无做题记录' : sc >= targetScore ? `已超越目标 +${sc - targetScore} 分` : `距目标 ${targetScore} 分还差 ${targetScore - sc} 分`;
 
     const missions = typeof Nexus.State.getDailyMissions === 'function'
@@ -146,7 +148,7 @@ Nexus.Views.Dashboard = (function () {
     const doneMissions = missions.filter(isMissionDone).length;
 
     document.getElementById('topbar').innerHTML = `
-      <div class="topbar-group"><b>📊 战备总览仪表盘</b></div>
+      <div class="topbar-group"><b>📊 战备总览仪表盘</b><span class="tag">${App.esc(cfg.short)} ${App.esc(cfg.name)}</span></div>
       <div class="topbar-group">
         <button class="btn sm" onclick="App.exportBackup()">导出进度 JSON</button>
         <label class="btn sm" style="cursor:pointer;">导入进度<input type="file" accept=".json" style="display:none;" onchange="App.importBackup(this)"></label>
@@ -165,7 +167,10 @@ Nexus.Views.Dashboard = (function () {
     document.getElementById('content').innerHTML = `
       <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-left:4px solid var(--pri);">
         <div>
-          <div style="font-size:18px;font-weight:800;">⏳ ${App.esc(countdownText)}</div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="tag" style="font-weight:700;">${App.esc(cfg.short)} ${App.esc(cfg.name)}</span>
+            <span style="font-size:18px;font-weight:800;">⏳ ${App.esc(countdownText)}</span>
+          </div>
           <div style="font-size:13px;color:var(--txt-muted);margin-top:4px;">目标分数：<b>${targetScore}</b> / 710 · 当前状态：<b>${App.esc(scoreGap)}</b></div>
         </div>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -208,7 +213,7 @@ Nexus.Views.Dashboard = (function () {
 
       <div class="grid-2">
         <div class="card">
-          <div class="card-title"><span>🎯 710分制动态战力估分</span><span class="tag">${sc === null ? '尚未做题' : '实时计算'}</span></div>
+          <div class="card-title"><span>🎯 710分制动态战力估分 <span class="tag">${App.esc(cfg.short)} ${App.esc(cfg.name)}</span></span><span class="tag">${sc === null ? '尚未做题' : '实时计算'}</span></div>
           <div style="font-size:38px;font-weight:800;font-family:'Cascadia Mono',monospace;color:var(--pri);">${sc === null ? '待测' : sc} <small style="font-size:15px;color:var(--txt-muted);">/ 710</small></div>
           <div style="height:10px;background:var(--bg-soft);border-radius:999px;overflow:hidden;margin:10px 0;">
             <div style="width:${scorePct}%;height:100%;background:linear-gradient(90deg,#2563eb,#10b981);"></div>
@@ -229,7 +234,7 @@ Nexus.Views.Dashboard = (function () {
       </div>
 
       <div class="card">
-        <div class="card-title"><span>🗺️ 18套真题六维掌握矩阵 (18×6 · 点击任意格子直达该卷专项)</span><span class="tag">2023.12 – 2026.06</span></div>
+        <div class="card-title"><span>🗺️ 18套${App.esc(cfg.name)}真题六维掌握矩阵 <span class="tag">${App.esc(cfg.short)} ${App.esc(cfg.name)}</span> (18×6 · 点击任意格子直达该卷专项)</span><span class="tag">2023.12 – 2026.06</span></div>
         ${buildPaperMatrixHTML()}
       </div>
 
@@ -256,6 +261,7 @@ Nexus.Views.Dashboard = (function () {
 
   return {
     render,
+    resetForMode() {},
     setExamDate(val) {
       const st = Nexus.State.get();
       st.examDate = val || '2026-12-12';

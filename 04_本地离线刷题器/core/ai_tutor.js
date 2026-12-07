@@ -9,6 +9,7 @@ Nexus.AITutor = (function () {
   function openSettings() {
     const cfg = getConfig();
     const st = Nexus.State.get();
+    const modeCfg = (Nexus.State && Nexus.State.getModeConfig) ? Nexus.State.getModeConfig() : { name: '四级' };
     App.showModal(`
       <div class="card-title">
         <span>⚙️ AI 精批与备考目标设置</span>
@@ -32,7 +33,7 @@ Nexus.AITutor = (function () {
         </label>
         <div class="grid-2" style="gap:8px;">
           <label>
-            四级考试日期
+            ${App.esc(modeCfg.name)}考试日期
             <input id="ai-cfg-date" type="date" value="${App.esc(st.examDate || '2026-12-12')}">
           </label>
           <label>
@@ -127,12 +128,15 @@ Nexus.AITutor = (function () {
     const usedConn = connectors.filter(c => words.includes(c));
     const complexMarkers = ['which', 'that', 'although', 'though', 'whereas', 'because', 'since', 'unless', 'whether'].filter(c => words.includes(c));
 
+    const modeCfg = (Nexus.State && Nexus.State.getModeConfig) ? Nexus.State.getModeConfig() : { short: 'CET-4', name: '四级', writingRange: [120, 180] };
+    const [minW, maxW] = modeCfg.writingRange || [120, 180];
+
     // 5 dimensions out of 3 each = 15 max
     const dContent = wc < 30 ? 1 : overlap >= 3 ? 3 : overlap >= 1 ? 2.5 : 2;
     const dStruct = paras >= 3 && usedConn.length >= 2 ? 3 : (paras >= 2 || usedConn.length >= 1) ? 2 : 1;
     const dLex = ttr >= 0.58 && wc >= 90 ? 3 : ttr >= 0.45 && wc >= 50 ? 2 : 1.5;
     const dGram = complexMarkers.length >= 2 && avgLen >= 11 ? 3 : complexMarkers.length >= 1 || avgLen >= 9 ? 2 : 1.5;
-    const dMech = (wc >= 115 && wc <= 190) ? 3 : (wc >= 80 && wc <= 220) ? 2 : 1;
+    const dMech = (wc >= minW - 5 && wc <= maxW + 10) ? 3 : (wc >= minW - 40 && wc <= maxW + 40) ? 2 : 1;
 
     const score15 = wc === 0 ? 0 : Math.min(15, Math.max(3, Math.round(dContent + dStruct + dLex + dGram + dMech)));
 
@@ -141,19 +145,19 @@ Nexus.AITutor = (function () {
       { name: '篇章结构', score: wc ? dStruct : 0, max: 3, comment: `${paras} 段 · 衔接词 ${usedConn.length} 处` },
       { name: '词汇丰富度', score: wc ? dLex : 0, max: 3, comment: `词汇多样性 ${(ttr * 100).toFixed(0)}%` },
       { name: '句式语法', score: wc ? dGram : 0, max: 3, comment: `${sc} 句 · 均长 ${avgLen.toFixed(1)} 词` },
-      { name: '篇幅与规范', score: wc ? dMech : 0, max: 3, comment: `共 ${wc} 词（四级要求 120–180）` }
+      { name: '篇幅与规范', score: wc ? dMech : 0, max: 3, comment: `共 ${wc} 词（${modeCfg.name}要求 ${minW}–${maxW}）` }
     ];
 
     const strengths = [];
-    if (wc >= 120 && wc <= 180) strengths.push(`字数控制精准（${wc} 词），完全符合四级 120–180 词规范。`);
+    if (wc >= minW && wc <= maxW) strengths.push(`字数控制精准（${wc} 词），完全符合${modeCfg.name} ${minW}–${maxW} 词规范。`);
     if (paras >= 3) strengths.push(`分段清晰（共 ${paras} 段），具备“点题—展开—升华”三段式框架。`);
     if (usedConn.length >= 2) strengths.push(`逻辑衔接意识较好，使用了 ${usedConn.slice(0, 4).join(', ')} 等过渡词。`);
     if (complexMarkers.length >= 2) strengths.push(`具备从句意识（${complexMarkers.slice(0, 3).join(', ')}），句式有层次感。`);
     if (!strengths.length) strengths.push('已完成写作作答，建议对照高分范文补充论据细节与衔接词。');
 
     const checklist = [];
-    if (wc < 120) checklist.push(`当前仅 ${wc} 词，建议扩充主体段具体例证至 120–180 词。`);
-    else if (wc > 180) checklist.push(`当前 ${wc} 词偏长，建议精简冗余表达至 180 词以内。`);
+    if (wc < minW) checklist.push(`当前仅 ${wc} 词，建议扩充主体段具体例证至 ${minW}–${maxW} 词。`);
+    else if (wc > maxW) checklist.push(`当前 ${wc} 词偏长，建议精简冗余表达至 ${maxW} 词以内。`);
     if (paras < 3) checklist.push('建议拆分为 3 段：首段点题（2句）、中段论据（4-5句）、尾段总结升华（2句）。');
     if (usedConn.length < 2) checklist.push('补充递进/转折衔接词（如 Moreover, Nevertheless, In conclusion）。');
     if (complexMarkers.length < 2) checklist.push('尝试加入 1–2 句定语从句（which/that）或让步状语从句（Although...）。');
@@ -164,7 +168,7 @@ Nexus.AITutor = (function () {
       { test: /\ba lot of\b/i, from: 'a lot of', to: 'a host of / numerous', note: '替换口语量词' },
       { test: /\bi think\b/i, from: 'I think', to: 'From my perspective / I maintain that', note: '议论文观点句式' },
       { test: /\bgood\b/i, from: 'good', to: 'beneficial / rewarding / remarkable', note: '精准形容词替换' },
-      { test: /\bmore and more\b/i, from: 'more and more', to: 'an increasing number of', note: '四级高频升级' }
+      { test: /\bmore and more\b/i, from: 'more and more', to: 'an increasing number of', note: `${modeCfg.name}高频升级` }
     ];
     const upgrades = upgradeBank.filter(u => u.test.test(text)).slice(0, 4);
     if (!upgrades.length) {
@@ -282,7 +286,8 @@ Nexus.AITutor = (function () {
       return offlineGradeWriting(directions, essay, model);
     }
     try {
-      const sys = '你是大学英语四级(CET-4)阅卷专家。请严格按15分制5个维度(每项0-3分)批改作文，并只返回JSON: {"score15":number,"summary":string,"dimensions":[{"name":string,"score":number,"max":3,"comment":string}],"strengths":[string],"checklist":[string],"upgrades":[{"from":string,"to":string,"note":string}]}';
+      const modeCfg = (Nexus.State && Nexus.State.getModeConfig) ? Nexus.State.getModeConfig() : { short: 'CET-4', name: '四级' };
+      const sys = `你是大学英语${modeCfg.name}(${modeCfg.short})阅卷专家。请严格按15分制5个维度(每项0-3分)批改作文，并只返回JSON: {"score15":number,"summary":string,"dimensions":[{"name":string,"score":number,"max":3,"comment":string}],"strengths":[string],"checklist":[string],"upgrades":[{"from":string,"to":string,"note":string}]}`;
       const usr = `题目要求:\n${directions}\n\n考生作文:\n${essay}\n\n参考范文:\n${model || ''}`;
       const parsed = await callOpenAI(sys, usr);
       if (parsed && typeof parsed.score15 === 'number') {
@@ -302,7 +307,8 @@ Nexus.AITutor = (function () {
       return offlineGradeTranslation(source, draft, reference);
     }
     try {
-      const sys = '你是大学英语四级(CET-4)翻译阅卷专家。请严格按15分制5个维度(每项0-3分)批改段落翻译，并只返回JSON: {"score15":number,"summary":string,"dimensions":[{"name":string,"score":number,"max":3,"comment":string}],"strengths":[string],"checklist":[string],"upgrades":[{"from":string,"to":string,"note":string}]}';
+      const modeCfg = (Nexus.State && Nexus.State.getModeConfig) ? Nexus.State.getModeConfig() : { short: 'CET-4', name: '四级' };
+      const sys = `你是大学英语${modeCfg.name}(${modeCfg.short})翻译阅卷专家。请严格按15分制5个维度(每项0-3分)批改段落翻译，并只返回JSON: {"score15":number,"summary":string,"dimensions":[{"name":string,"score":number,"max":3,"comment":string}],"strengths":[string],"checklist":[string],"upgrades":[{"from":string,"to":string,"note":string}]}`;
       const usr = `中文原文:\n${source}\n\n考生译文:\n${draft}\n\n参考译文:\n${reference || ''}`;
       const parsed = await callOpenAI(sys, usr);
       if (parsed && typeof parsed.score15 === 'number') {

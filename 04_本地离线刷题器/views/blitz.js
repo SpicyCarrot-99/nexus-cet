@@ -2,7 +2,6 @@ window.Nexus = window.Nexus || {};
 Nexus.Views = Nexus.Views || {};
 
 Nexus.Views.Blitz = (function () {
-  const BANK = (window.CET4_STUDY_BANK || []).slice().reverse();
   const TRAP_TYPES = ['原词陷阱', '无中生有', '偷换概念', '张冠李戴', '以偏概全', '过度推断'];
   const TRAP_HINTS = {
     '原词陷阱': '拼凑原文原词但篡改逻辑或语义关系',
@@ -60,7 +59,7 @@ Nexus.Views.Blitz = (function () {
 
   function buildSniperPairs() {
     if (sniperPairs) return sniperPairs;
-    const rawList = Array.isArray(window.CET4_PARAPHRASES) ? window.CET4_PARAPHRASES : [];
+    const rawList = Nexus.State.getParaphrases() || [];
     if (rawList.length) {
       sniperPairs = rawList.map((item, i) => ({
         label: item.source || item.label || `真题同义替换 #${i + 1}`,
@@ -71,7 +70,7 @@ Nexus.Views.Blitz = (function () {
       if (sniperPairs.length) return sniperPairs;
     }
     const out = [];
-    BANK.forEach(p => {
+    (Nexus.State.getBank() || []).forEach(p => {
       p.questions.forEach(q => {
         const exp = q.explain;
         if (!exp || typeof exp !== 'object') return;
@@ -194,7 +193,7 @@ Nexus.Views.Blitz = (function () {
   function buildPosItems() {
     if (posItems) return posItems;
     const out = [];
-    BANK.forEach(p => {
+    (Nexus.State.getBank() || []).forEach(p => {
       p.questions.filter(q => q.part === 'cloze' && q.stem && q.pos).forEach(q => {
         out.push({ p, q });
       });
@@ -261,7 +260,7 @@ Nexus.Views.Blitz = (function () {
   function buildForgeItems() {
     if (forgeItems) return forgeItems;
     const out = [];
-    BANK.forEach(p => {
+    (Nexus.State.getBank() || []).forEach(p => {
       (p.translation.sentences || []).forEach((s, i) => {
         if (s && s.target && s.trunk) {
           out.push({ id: `${p.id}_${i}`, label: `${p.label} ${p.setLabel} · 第${i + 1}句`, s });
@@ -276,6 +275,12 @@ Nexus.Views.Blitz = (function () {
     activeMode = 'forge';
     clearInterval(posTimer);
     const items = buildForgeItems();
+    if (!items.length) {
+      document.getElementById('topbar').innerHTML = `<div class="topbar-group"><b>🔨 翻译主干锻造台</b></div>`;
+      document.getElementById('audio-dock').innerHTML = '';
+      document.getElementById('content').innerHTML = '<div class="card">暂无翻译锻造语料。</div>';
+      return;
+    }
     const cur = items[forgeIdx % items.length];
     const s = cur.s;
     document.getElementById('topbar').innerHTML = `
@@ -311,7 +316,8 @@ Nexus.Views.Blitz = (function () {
   function renderVocabCamp() {
     activeMode = 'vocabcamp';
     clearInterval(posTimer);
-    const all = Array.isArray(window.CET4_TOP_VOCAB) ? window.CET4_TOP_VOCAB : [];
+    const cfg = Nexus.State.getModeConfig();
+    const all = Nexus.State.getTopVocab() || [];
     const byKind = vocabFilter === 'cloze'
       ? all.filter(v => Boolean(v.isClozeWord))
       : vocabFilter === 'academic'
@@ -328,7 +334,7 @@ Nexus.Views.Blitz = (function () {
     document.getElementById('audio-dock').innerHTML = '';
     document.getElementById('topbar').innerHTML = `
       <div class="topbar-group">
-        <b>📚 四级高频核心词营地</b>
+        <b>📚 ${App.esc(cfg.name)}高频核心词营地</b>
         <span class="tag">共 ${all.length} 词 · 当前 ${filtered.length} 词</span>
         <button class="btn sm ${vocabFilter === 'all' ? 'pri' : ''}" onclick="Nexus.Views.Blitz.setVocabFilter('all')">全部 ${all.length} 词</button>
         <button class="btn sm ${vocabFilter === 'cloze' ? 'pri' : ''}" onclick="Nexus.Views.Blitz.setVocabFilter('cloze')">选词真题原词</button>
@@ -378,7 +384,7 @@ Nexus.Views.Blitz = (function () {
   }
 
   function getFilteredTraps() {
-    const all = Array.isArray(window.CET4_TRAPS) ? window.CET4_TRAPS : [];
+    const all = Nexus.State.getTraps() || [];
     if (trapFilter === '全部') return all;
     return all.filter(t => t.trapType === trapFilter);
   }
@@ -386,7 +392,7 @@ Nexus.Views.Blitz = (function () {
   function renderTraps() {
     activeMode = 'traps';
     clearInterval(posTimer);
-    const all = Array.isArray(window.CET4_TRAPS) ? window.CET4_TRAPS : [];
+    const all = Nexus.State.getTraps() || [];
     const items = getFilteredTraps();
     document.getElementById('audio-dock').innerHTML = '';
 
@@ -482,6 +488,37 @@ Nexus.Views.Blitz = (function () {
 
   const api = {
     onKey,
+    resetForMode() {
+      clearInterval(posTimer);
+      sniperPairs = null;
+      sniperIdx = 0;
+      sniperCombo = 0;
+      sniperDone = false;
+      sniperPicked = -1;
+      sniperOpts = [];
+      matchRound = [];
+      matchRight = [];
+      matchSelLeft = null;
+      matchMatched = new Set();
+      posItems = null;
+      posFilter = '全部';
+      posIdx = 0;
+      posCombo = 0;
+      posDone = false;
+      posSec = 5;
+      forgeItems = null;
+      forgeIdx = 0;
+      forgeStep = 0;
+      forgeDrafts = {};
+      vocabQuery = '';
+      vocabFilter = 'all';
+      vocabPage = 0;
+      trapFilter = '全部';
+      trapIdx = 0;
+      trapCombo = 0;
+      trapDone = false;
+      trapPicked = '';
+    },
     renderSniper,
     setSniperMode(m) {
       sniperMode = m;
@@ -493,7 +530,8 @@ Nexus.Views.Blitz = (function () {
       if (sniperDone) return;
       sniperDone = true;
       sniperPicked = i;
-      const cur = buildSniperPairs()[sniperIdx % sniperPairs.length];
+      const pairs = buildSniperPairs();
+      const cur = pairs[sniperIdx % pairs.length];
       if (sniperOpts[i] === cur.para) { sniperCombo++; App.toast('🎯 狙击命中！'); }
       else { sniperCombo = 0; App.toast('❌ 未命中，注意同义替换逻辑'); }
       const st = Nexus.State.get();

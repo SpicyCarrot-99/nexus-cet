@@ -10,7 +10,7 @@ Nexus.Views.Review = (function () {
   let drillPicked = '';
 
   function findFullQuestion(pid, no) {
-    const bank = window.CET4_STUDY_BANK || [];
+    const bank = Nexus.State.getBank() || [];
     const p = bank.find(x => x.id === pid);
     if (!p) return null;
     const q = (p.questions || []).find(x => x.no === no);
@@ -19,9 +19,10 @@ Nexus.Views.Review = (function () {
 
   function renderWrongBook() {
     const st = Nexus.State.get();
+    const cfg = Nexus.State.getModeConfig();
     const items = Object.entries(st.wrongBook);
     document.getElementById('topbar').innerHTML = `
-      <div class="topbar-group"><b>🔥 智能错题本（SM-2 记忆调度）</b><span class="tag">${items.length} 题</span></div>
+      <div class="topbar-group"><b>🔥 智能错题本（SM-2 记忆调度）</b><span class="tag">${App.esc(cfg.short)} ${App.esc(cfg.name)}</span><span class="tag">${items.length} 题</span></div>
       <div class="topbar-group">
         ${items.length ? `<button class="btn sm pri" onclick="Nexus.Views.Review.toggleDrill()">${drillMode ? '返回列表' : '🔥 开始实战重刷'}</button>` : ''}
         <button class="btn sm" onclick="if(confirm('清空错题本？')){Nexus.State.get().wrongBook={};Nexus.State.save();Nexus.Views.Review.renderWrongBook();}">清空</button>
@@ -95,8 +96,9 @@ Nexus.Views.Review = (function () {
 
   function renderVocab() {
     const st = Nexus.State.get();
+    const cfg = Nexus.State.getModeConfig();
     document.getElementById('topbar').innerHTML = `
-      <div class="topbar-group"><b>📚 3D 生词闪卡（${st.vocab.length} 词）</b></div>
+      <div class="topbar-group"><b>📚 3D 生词闪卡（${st.vocab.length} 词）</b><span class="tag">${App.esc(cfg.short)} ${App.esc(cfg.name)}</span></div>
       <div class="topbar-group"><button class="btn sm" onclick="Nexus.Views.Review.exportCSV()">导出 CSV</button></div>`;
     document.getElementById('audio-dock').innerHTML = '';
 
@@ -132,6 +134,13 @@ Nexus.Views.Review = (function () {
   return {
     renderWrongBook,
     renderVocab,
+    resetForMode() {
+      vocabIdx = 0;
+      vocabFlipped = false;
+      drillMode = false;
+      drillIdx = 0;
+      drillPicked = '';
+    },
     onKey(e) {
       if (drillMode && document.getElementById('content')) {
         const idxMap = { '1': 'A', '2': 'B', '3': 'C', '4': 'D', a: 'A', b: 'B', c: 'C', d: 'D', A: 'A', B: 'B', C: 'C', D: 'D' };
@@ -188,7 +197,7 @@ Nexus.Views.Review = (function () {
       const csv = 'word,meaning,freq,source,date\n' + st.vocab.map(v => `"${v.word}","${(v.mean||'').replace(/"/g,'""')}",${v.freq||0},"${v.source}","${v.time}"`).join('\n');
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-      a.download = 'nexus_cet4_vocab.csv';
+      a.download = `nexus_${Nexus.State.getMode()}_vocab.csv`;
       a.click();
     }
   };

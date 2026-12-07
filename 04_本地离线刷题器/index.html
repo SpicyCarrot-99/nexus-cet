@@ -3,18 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NEXUS CET4 v4.0 · 四级战备特训指挥台</title>
+<title>NEXUS CET v5.0 · 四六级全能精研台</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div class="app-shell">
   <aside class="sidebar" id="sidebar">
     <div class="brand">
-      <div class="brand-logo">N4</div>
+      <div class="brand-logo" id="brand-logo">N4</div>
       <div>
-        <div class="brand-title">NEXUS CET4</div>
-        <div class="brand-sub">v4.0 · 2023.12–2026.06</div>
+        <div class="brand-title">NEXUS CET</div>
+        <div class="brand-sub">v5.0 · 四六级全能精研台</div>
       </div>
+    </div>
+
+    <div class="mode-switch" role="tablist" aria-label="考试级别切换">
+      <button class="mode-btn active" id="mode-btn-cet4" data-mode="cet4" onclick="App.setMode('cet4')">CET-4 四级</button>
+      <button class="mode-btn" id="mode-btn-cet6" data-mode="cet6" onclick="App.setMode('cet6')">CET-6 六级</button>
     </div>
 
     <div class="score-pill">
@@ -30,7 +35,7 @@
         <span class="nav-ico">📊</span><span>战备总览</span>
       </button>
       <button class="nav-btn" data-view="mock" onclick="App.go('mock')">
-        <span class="nav-ico">⏱️</span><span>全真限时模考</span><span class="nav-badge">18</span>
+        <span class="nav-ico">⏱️</span><span>全真限时模考</span><span class="nav-badge" id="sb-cnt-mock">18</span>
       </button>
 
       <div class="nav-section">🔥 提分特训引擎</div>
@@ -38,10 +43,10 @@
         <span class="nav-ico">🎯</span><span>同义替换狙击</span><span class="nav-badge accent">HOT</span>
       </button>
       <button class="nav-btn" data-view="posblitz" onclick="App.go('posblitz')">
-        <span class="nav-ico">⚡</span><span>3秒词性槽闪电</span><span class="nav-badge">180</span>
+        <span class="nav-ico">⚡</span><span>3秒词性槽闪电</span><span class="nav-badge" id="sb-cnt-pos">180</span>
       </button>
       <button class="nav-btn" data-view="transforge" onclick="App.go('transforge')">
-        <span class="nav-ico">🔨</span><span>翻译主干锻造</span><span class="nav-badge">83</span>
+        <span class="nav-ico">🔨</span><span>翻译主干锻造</span><span class="nav-badge" id="sb-cnt-trans">83</span>
       </button>
       <button class="nav-btn" data-view="traps" onclick="App.go('traps')">
         <span class="nav-ico">💣</span><span>干扰项排雷</span><span class="nav-badge accent">NEW</span>
@@ -49,22 +54,22 @@
 
       <div class="nav-section">六大题型精研</div>
       <button class="nav-btn" data-view="reading" onclick="App.go('reading')">
-        <span class="nav-ico">🔬</span><span>仔细阅读精研</span><span class="nav-badge">36篇</span>
+        <span class="nav-ico">🔬</span><span>仔细阅读精研</span><span class="nav-badge" id="sb-cnt-reading">36篇</span>
       </button>
       <button class="nav-btn" data-view="matching" onclick="App.go('matching')">
-        <span class="nav-ico">🔎</span><span>长篇阅读匹配</span><span class="nav-badge">18篇</span>
+        <span class="nav-ico">🔎</span><span>长篇阅读匹配</span><span class="nav-badge" id="sb-cnt-matching">18篇</span>
       </button>
       <button class="nav-btn" data-view="cloze" onclick="App.go('cloze')">
-        <span class="nav-ico">🧩</span><span>选词填空词槽</span><span class="nav-badge">18篇</span>
+        <span class="nav-ico">🧩</span><span>选词填空词槽</span><span class="nav-badge" id="sb-cnt-cloze">18篇</span>
       </button>
       <button class="nav-btn" data-view="listening" onclick="App.go('listening')">
-        <span class="nav-ico">🎧</span><span>听力精听冲刺</span><span class="nav-badge">12套</span>
+        <span class="nav-ico">🎧</span><span>听力精听冲刺</span><span class="nav-badge" id="sb-cnt-listening">12套</span>
       </button>
       <button class="nav-btn" data-view="writing" onclick="App.go('writing')">
-        <span class="nav-ico">✍️</span><span>写作实战台</span><span class="nav-badge">18篇</span>
+        <span class="nav-ico">✍️</span><span>写作实战台</span><span class="nav-badge" id="sb-cnt-writing">18篇</span>
       </button>
       <button class="nav-btn" data-view="translation" onclick="App.go('translation')">
-        <span class="nav-ico">🌐</span><span>段落翻译精研</span><span class="nav-badge">18篇</span>
+        <span class="nav-ico">🌐</span><span>段落翻译精研</span><span class="nav-badge" id="sb-cnt-translation">18篇</span>
       </button>
 
       <div class="nav-section">SM-2 记忆复盘</div>
@@ -75,7 +80,7 @@
         <span class="nav-ico">📚</span><span>3D生词闪卡</span><span class="nav-badge" id="sb-vocab">0</span>
       </button>
       <button class="nav-btn" data-view="vocabcamp" onclick="App.go('vocabcamp')">
-        <span class="nav-ico">🔥</span><span>真题高频300词</span><span class="nav-badge accent">300</span>
+        <span class="nav-ico">🔥</span><span>真题高频300词</span><span class="nav-badge accent" id="sb-cnt-vocabcamp">300</span>
       </button>
     </nav>
 
@@ -128,6 +133,8 @@
 <script src="data.js"></script>
 <script src="dict.js"></script>
 <script src="enrichment.js"></script>
+<script src="data_cet6.js"></script>
+<script src="enrichment_cet6.js"></script>
 <script src="core/state.js"></script>
 <script src="core/dict.js"></script>
 <script src="core/audio.js"></script>

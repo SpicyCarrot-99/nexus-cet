@@ -39,6 +39,12 @@
     tick();
     timerId = setInterval(tick, 1000);
   }
+  function stopTimer() {
+    if (timerId) {
+      clearInterval(timerId);
+      timerId = null;
+    }
+  }
 
   function getActiveViewModule() {
     const V = Nexus.Views || {};
@@ -132,7 +138,7 @@
         }
       });
 
-      const papers = window.CET4_STUDY_BANK || (window.CET4_DATA && window.CET4_DATA.papers) || window.CET4_PAPERS || [];
+      const papers = (Nexus.State && Nexus.State.getBank) ? Nexus.State.getBank() : (window.CET4_STUDY_BANK || []);
       papers.forEach((p, idx) => {
         const lbl = `${p.label || ''} ${p.setLabel || ''}`.trim();
         if (!kw || lbl.toLowerCase().includes(kw) || (p.id && p.id.toLowerCase().includes(kw))) {
@@ -256,6 +262,7 @@
     esc,
     toast,
     startTimer,
+    stopTimer,
     rerender,
     openCommandPalette,
     toggleZen() {
@@ -279,7 +286,26 @@
       }
     },
     setDictSource(s) { dictSource = s; },
+    setMode(m) {
+      stopTimer();
+      if (Nexus.Audio && typeof Nexus.Audio.stop === 'function') Nexus.Audio.stop();
+      Nexus.State.setMode(m);
+      currentOpts = null;
+      const V = Nexus.Views || {};
+      Object.values(V).forEach(mod => {
+        if (mod && typeof mod.resetForMode === 'function') mod.resetForMode();
+      });
+      const dock = document.getElementById('audio-dock');
+      if (dock) dock.innerHTML = '';
+      Nexus.State.refreshSidebar();
+      const cfg = Nexus.State.getModeConfig();
+      document.title = `NEXUS CET v5.0 · ${cfg.short} ${cfg.name}全能精研台`;
+      toast(`已切换至 ${cfg.short} ${cfg.name}模式`);
+      rerender();
+    },
     go(v, opts) {
+      stopTimer();
+      if (Nexus.Audio && typeof Nexus.Audio.stop === 'function') Nexus.Audio.stop();
       currentView = v;
       currentOpts = opts || null;
       if (Nexus.Views.Studios && Nexus.Views.Studios.resetSession) {
@@ -311,7 +337,7 @@
     exportBackup() {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([JSON.stringify(Nexus.State.get(), null, 2)], { type: 'application/json' }));
-      a.download = `nexus_cet4_backup_${Nexus.State.today()}.json`;
+      a.download = `nexus_${Nexus.State.getMode()}_backup_${Nexus.State.today()}.json`;
       a.click();
     },
     importBackup(inp) {
@@ -328,6 +354,8 @@
   const initSt = Nexus.State.get();
   document.documentElement.setAttribute('data-theme', initSt.theme || 'paper');
   document.documentElement.style.setProperty('--reading-font', `${initSt.fontSize || 15.5}px`);
+  const initCfg = Nexus.State.getModeConfig();
+  document.title = `NEXUS CET v5.0 · ${initCfg.short} ${initCfg.name}全能精研台`;
   Nexus.State.refreshSidebar();
   rerender();
 })();

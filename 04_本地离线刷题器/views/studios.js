@@ -2,7 +2,7 @@ window.Nexus = window.Nexus || {};
 Nexus.Views = Nexus.Views || {};
 
 Nexus.Views.Studios = (function () {
-  const BANK = (window.CET4_STUDY_BANK || []).slice().reverse();
+  const getBank = () => Nexus.State.getBank() || [];
   const LABELS = ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O'];
 
   let selPaperIdx = 0;
@@ -25,8 +25,10 @@ Nexus.Views.Studios = (function () {
   }
 
   function applyPaperOpts(opts) {
+    const bank = getBank();
+    if (selPaperIdx >= bank.length) selPaperIdx = 0;
     if (!opts || !opts.paperId) return;
-    const idx = BANK.findIndex(x => x.id === opts.paperId);
+    const idx = bank.findIndex(x => x.id === opts.paperId);
     if (idx >= 0) selPaperIdx = idx;
   }
 
@@ -85,7 +87,7 @@ Nexus.Views.Studios = (function () {
 
   function getReadingList() {
     const list = [];
-    BANK.forEach(p => {
+    getBank().forEach(p => {
       [0, 1].forEach(passIdx => {
         const qs = p.questions.filter(q => q.part === 'reading' && (passIdx === 0 ? q.no <= 50 : q.no >= 51));
         if (readingFilter === '推断题' && !qs.some(q => q.type === '推断题')) return;
@@ -116,11 +118,12 @@ Nexus.Views.Studios = (function () {
     const cur = list[readingIdx];
     App.setDictSource(`${cur.p.label} ${cur.p.setLabel} P${cur.passIdx + 1}`);
 
+    const bank = getBank();
     document.getElementById('topbar').innerHTML = `
       <div class="topbar-group">
         <b>🔬 仔细阅读精研台</b>
         <select onchange="Nexus.Views.Studios.setReadingFilter(this.value)">
-          <option value="all" ${readingFilter==='all'?'selected':''}>全部 36 篇</option>
+          <option value="all" ${readingFilter==='all'?'selected':''}>全部 ${bank.length * 2} 篇</option>
           <option value="推断题" ${readingFilter==='推断题'?'selected':''}>专攻推断题</option>
           <option value="主旨态度" ${readingFilter==='主旨态度'?'selected':''}>专攻主旨/态度/词义</option>
         </select>
@@ -158,12 +161,13 @@ Nexus.Views.Studios = (function () {
 
   function renderMatching(opts) {
     applyPaperOpts(opts);
-    const p = BANK[selPaperIdx];
+    const bank = getBank();
+    const p = bank[selPaperIdx];
     App.setDictSource(`${p.label} ${p.setLabel} 长篇阅读`);
     document.getElementById('topbar').innerHTML = `
       <div class="topbar-group">
         <b>🔎 长篇阅读信息匹配</b>
-        <select onchange="Nexus.Views.Studios.setPaperIdx(this.value)">${BANK.map((x,i)=>`<option value="${i}" ${i===selPaperIdx?'selected':''}>${App.esc(x.label)} ${App.esc(x.setLabel)}</option>`).join('')}</select>
+        <select onchange="Nexus.Views.Studios.setPaperIdx(this.value)">${bank.map((x,i)=>`<option value="${i}" ${i===selPaperIdx?'selected':''}>${App.esc(x.label)} ${App.esc(x.setLabel)}</option>`).join('')}</select>
         <input id="match-kw-input" type="text" placeholder="🔍 实时高亮关键词..." value="${App.esc(matchKw)}" oninput="Nexus.Views.Studios.setMatchKw(this.value)">
       </div>
       <div class="topbar-group">
@@ -204,13 +208,14 @@ Nexus.Views.Studios = (function () {
 
   function renderCloze(opts) {
     applyPaperOpts(opts);
-    const p = BANK[selPaperIdx];
+    const bank = getBank();
+    const p = bank[selPaperIdx];
     const cqs = p.questions.filter(q => q.part === 'cloze');
     App.setDictSource(`${p.label} ${p.setLabel} 选词填空`);
     document.getElementById('topbar').innerHTML = `
       <div class="topbar-group">
         <b>🧩 选词填空词性槽训练</b>
-        <select onchange="Nexus.Views.Studios.setPaperIdx(this.value)">${BANK.map((x,i)=>`<option value="${i}" ${i===selPaperIdx?'selected':''}>${App.esc(x.label)} ${App.esc(x.setLabel)}</option>`).join('')}</select>
+        <select onchange="Nexus.Views.Studios.setPaperIdx(this.value)">${bank.map((x,i)=>`<option value="${i}" ${i===selPaperIdx?'selected':''}>${App.esc(x.label)} ${App.esc(x.setLabel)}</option>`).join('')}</select>
         <span style="font-size:12px;color:var(--txt-muted);">当前空槽：<b>(${clozeActiveNo})</b></span>
       </div>
       <div class="topbar-group">
@@ -255,18 +260,19 @@ Nexus.Views.Studios = (function () {
   }
 
   function getListeningPapers() {
-    return BANK.filter(p => !p.listeningSharedWith);
+    return getBank().filter(p => !p.listeningSharedWith);
   }
 
   function renderListening(opts) {
     const uniq = getListeningPapers();
+    const cfg = Nexus.State.getModeConfig();
     if (opts && opts.filter && ['Section A', 'Section B', 'Section C'].includes(opts.filter)) {
       listenSec = opts.filter;
     }
     if (opts && opts.paperId) {
       let found = uniq.findIndex(x => x.id === opts.paperId);
       if (found < 0) {
-        const ref = BANK.find(x => x.id === opts.paperId);
+        const ref = getBank().find(x => x.id === opts.paperId);
         if (ref && ref.listeningSharedWith) {
           found = uniq.findIndex(x => x.id === ref.listeningSharedWith);
         }
@@ -275,15 +281,16 @@ Nexus.Views.Studios = (function () {
     }
     const idx = Math.min(selPaperIdx, uniq.length - 1);
     const p = uniq[idx];
+    const secOpts = (cfg.listenSections || []).map(s =>
+      `<option value="${App.esc(s.k)}" ${listenSec === s.k ? 'selected' : ''}>${App.esc(s.label)}</option>`
+    ).join('');
     document.getElementById('topbar').innerHTML = `
       <div class="topbar-group">
-        <b>🎧 听力精听冲刺台（去重12套）</b>
+        <b>🎧 听力精听冲刺台（去重${uniq.length}套）</b>
         <select onchange="Nexus.Views.Studios.setPaperIdx(this.value)">${uniq.map((x,i)=>`<option value="${i}" ${i===idx?'selected':''}>${App.esc(x.label)} ${App.esc(x.setLabel)}</option>`).join('')}</select>
         <select onchange="Nexus.Views.Studios.setListenSec(this.value)">
           <option value="all" ${listenSec==='all'?'selected':''}>整套 25 题</option>
-          <option value="Section A" ${listenSec==='Section A'?'selected':''}>Section A 短篇新闻</option>
-          <option value="Section B" ${listenSec==='Section B'?'selected':''}>Section B 长对话</option>
-          <option value="Section C" ${listenSec==='Section C'?'selected':''}>Section C 听力篇章</option>
+          ${secOpts}
         </select>
       </div>
       <div class="topbar-group"><button class="btn pri" onclick="Nexus.Views.Studios.submitListening()">交卷精解</button></div>`;
@@ -335,18 +342,21 @@ Nexus.Views.Studios = (function () {
 
   function renderWriting(opts) {
     applyPaperOpts(opts);
-    const p = BANK[selPaperIdx];
+    const bank = getBank();
+    const p = bank[selPaperIdx];
     const dKey = `w_${p.id}`;
     const st = Nexus.State.get();
+    const cfg = Nexus.State.getModeConfig();
+    const [wMin, wMax] = cfg.writingRange || [120, 180];
     const draft = st.drafts[dKey] || '';
     const stat = analyzeEssay(draft);
-    const wcColor = stat.wc < 120 ? 'var(--warn)' : stat.wc <= 180 ? 'var(--ok)' : 'var(--pri)';
+    const wcColor = stat.wc < wMin ? 'var(--warn)' : stat.wc <= wMax ? 'var(--ok)' : 'var(--pri)';
 
     document.getElementById('topbar').innerHTML = `
       <div class="topbar-group">
         <b>✍️ 写作实战工作台</b>
-        <select onchange="Nexus.Views.Studios.setPaperIdx(this.value)">${BANK.map((x,i)=>`<option value="${i}" ${i===selPaperIdx?'selected':''}>${App.esc(x.label)} ${App.esc(x.setLabel)}</option>`).join('')}</select>
-        <span>词数：<b id="wc-num" style="color:${wcColor}">${stat.wc}</b> (120–180) · 段落：<b id="wc-para">${stat.paras}</b> · 均句长：<b id="wc-avg">${stat.avgSent}</b> · 逻辑词：<b id="wc-conn">${stat.connectors}</b> · 高级词：<b id="wc-acad">${stat.acad}</b></span>
+        <select onchange="Nexus.Views.Studios.setPaperIdx(this.value)">${bank.map((x,i)=>`<option value="${i}" ${i===selPaperIdx?'selected':''}>${App.esc(x.label)} ${App.esc(x.setLabel)}</option>`).join('')}</select>
+        <span>词数：<b id="wc-num" style="color:${wcColor}">${stat.wc}</b> (${wMin}–${wMax}) · 段落：<b id="wc-para">${stat.paras}</b> · 均句长：<b id="wc-avg">${stat.avgSent}</b> · 逻辑词：<b id="wc-conn">${stat.connectors}</b> · 高级词：<b id="wc-acad">${stat.acad}</b></span>
       </div>
       <div class="topbar-group">
         ${zenFontBtns()}
@@ -380,14 +390,15 @@ Nexus.Views.Studios = (function () {
 
   function renderTranslation(opts) {
     applyPaperOpts(opts);
-    const p = BANK[selPaperIdx];
+    const bank = getBank();
+    const p = bank[selPaperIdx];
     const dKey = `t_${p.id}`;
     const st = Nexus.State.get();
     const draft = st.drafts[dKey] || '';
     document.getElementById('topbar').innerHTML = `
       <div class="topbar-group">
         <b>🌐 段落翻译精研台</b>
-        <select onchange="Nexus.Views.Studios.setPaperIdx(this.value)">${BANK.map((x,i)=>`<option value="${i}" ${i===selPaperIdx?'selected':''}>${App.esc(x.label)} ${App.esc(x.setLabel)}</option>`).join('')}</select>
+        <select onchange="Nexus.Views.Studios.setPaperIdx(this.value)">${bank.map((x,i)=>`<option value="${i}" ${i===selPaperIdx?'selected':''}>${App.esc(x.label)} ${App.esc(x.setLabel)}</option>`).join('')}</select>
       </div>
       <div class="topbar-group">
         ${zenFontBtns()}
@@ -428,6 +439,18 @@ Nexus.Views.Studios = (function () {
 
   return {
     resetSession() { submitted = false; userAns = {}; aiCritiqueHtml = ''; },
+    resetForMode() {
+      selPaperIdx = 0;
+      readingFilter = 'all';
+      readingIdx = 0;
+      matchKw = '';
+      focusPara = '';
+      clozeActiveNo = 26;
+      listenSec = 'all';
+      userAns = {};
+      submitted = false;
+      aiCritiqueHtml = '';
+    },
     renderReading, renderMatching, renderCloze, renderListening, renderWriting, renderTranslation,
     setPaperIdx(i) { selPaperIdx = Number(i); submitted = false; userAns = {}; aiCritiqueHtml = ''; App.rerender(); },
     setReadingFilter(f) { readingFilter = f; readingIdx = 0; submitted = false; userAns = {}; renderReading(); },
@@ -436,12 +459,14 @@ Nexus.Views.Studios = (function () {
     setMatchKw(k) {
       matchKw = k;
       const box = document.getElementById('matching-passage-body');
-      if (box) box.innerHTML = renderMatchingBody(BANK[selPaperIdx]);
+      const bank = getBank();
+      if (box && bank[selPaperIdx]) box.innerHTML = renderMatchingBody(bank[selPaperIdx]);
     },
     jumpPara(lbl) {
       focusPara = lbl;
       const box = document.getElementById('matching-passage-body');
-      if (box) box.innerHTML = renderMatchingBody(BANK[selPaperIdx]);
+      const bank = getBank();
+      if (box && bank[selPaperIdx]) box.innerHTML = renderMatchingBody(bank[selPaperIdx]);
       const el = document.getElementById('mp_' + lbl);
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     },
@@ -479,7 +504,7 @@ Nexus.Views.Studios = (function () {
     },
     runAICritique(kind) {
       if (!Nexus.AITutor) { App.toast('AI 精批模块尚未加载'); return; }
-      const p = BANK[selPaperIdx];
+      const p = getBank()[selPaperIdx];
       const st = Nexus.State.get();
       const box = document.getElementById('ai-critique-box');
       if (box) box.innerHTML = '<div class="exp-card">🤖 正在进行五维精批分析...</div>';
@@ -497,7 +522,7 @@ Nexus.Views.Studios = (function () {
       });
     },
     setClozeNo(n) {
-      const p = BANK[selPaperIdx];
+      const p = getBank()[selPaperIdx];
       const key = `${p.id}_${n}`;
       if (userAns[key]) {
         delete userAns[key];
@@ -509,7 +534,7 @@ Nexus.Views.Studios = (function () {
       renderCloze();
     },
     pickClozeWord(letter) {
-      const p = BANK[selPaperIdx];
+      const p = getBank()[selPaperIdx];
       userAns[`${p.id}_${clozeActiveNo}`] = letter;
       if (clozeActiveNo < 35) clozeActiveNo++;
       renderCloze();
@@ -525,7 +550,7 @@ Nexus.Views.Studios = (function () {
     pickSelect(key, val) {
       if (submitted) return;
       userAns[key] = val;
-      const p = BANK[selPaperIdx];
+      const p = getBank()[selPaperIdx];
       const mqs = p.questions.filter(q => q.part === 'matching');
       const cnt = mqs.filter(q => userAns[`${p.id}_${q.no}`]).length;
       const t = document.getElementById('match-prog-txt');
@@ -539,7 +564,7 @@ Nexus.Views.Studios = (function () {
       renderReading();
     },
     submitPaperPart(part) {
-      const p = BANK[selPaperIdx];
+      const p = getBank()[selPaperIdx];
       gradeQuestions(p, p.questions.filter(q => q.part === part));
       App.rerender();
     },
@@ -554,7 +579,12 @@ Nexus.Views.Studios = (function () {
     saveWritingDraft(k, v) {
       const st = Nexus.State.get(); st.drafts[k] = v; Nexus.State.save();
       const s = analyzeEssay(v);
-      const e1 = document.getElementById('wc-num'); if (e1) e1.textContent = s.wc;
+      const [wMin, wMax] = (Nexus.State.getModeConfig().writingRange) || [120, 180];
+      const e1 = document.getElementById('wc-num');
+      if (e1) {
+        e1.textContent = s.wc;
+        e1.style.color = s.wc < wMin ? 'var(--warn)' : s.wc <= wMax ? 'var(--ok)' : 'var(--pri)';
+      }
       const e2 = document.getElementById('wc-para'); if (e2) e2.textContent = s.paras;
       const e3 = document.getElementById('wc-conn'); if (e3) e3.textContent = s.connectors;
       const e4 = document.getElementById('wc-avg'); if (e4) e4.textContent = s.avgSent;
