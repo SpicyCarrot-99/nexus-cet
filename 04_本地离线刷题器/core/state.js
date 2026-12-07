@@ -25,7 +25,19 @@ Nexus.State = (function () {
 
   function load() {
     try {
-      const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+      let raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (!raw) {
+        const v2 = JSON.parse(localStorage.getItem('nexus_cet4_state_v2') || 'null');
+        const v1 = JSON.parse(localStorage.getItem('cet4_wrong_book_v1') || 'null');
+        if (v2) {
+          raw = v2;
+        } else if (v1) {
+          raw = { wrongBook: v1 };
+        }
+        if (raw) {
+          localStorage.setItem(KEY, JSON.stringify(Object.assign(defaults(), raw)));
+        }
+      }
       const base = defaults();
       const merged = Object.assign(base, raw || {});
       merged.aiConfig = Object.assign({ endpoint: '', apiKey: '', model: '' }, (raw && raw.aiConfig) || {});
