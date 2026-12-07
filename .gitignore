@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.pyo
+scripts/_html_cache/
+scripts/_verify_previews/
+.DS_Store
+Thumbs.db

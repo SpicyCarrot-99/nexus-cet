@@ -1,0 +1,291 @@
+window.Nexus = window.Nexus || {};
+
+Nexus.State = (function () {
+  const KEY = 'nexus_cet4_state_v3';
+  const today = () => new Date().toISOString().slice(0, 10);
+
+  const defaults = () => ({
+    theme: 'paper',
+    dailyGoal: 30,
+    examDate: '2026-12-12',
+    targetScore: 550,
+    aiConfig: { endpoint: '', apiKey: '', model: '' },
+    fontSize: 15.5,
+    lastWrongReviewDate: '',
+    lastVocabReviewDate: '',
+    activity: {},
+    qStats: {},      // { 'pid_no': { part, subType, okCount, errCount, lastCorrect } }
+    wrongBook: {},   // { 'pid_no': { pid, label, no, part, subType, stem, userAns, answer, interval, ease, due } }
+    vocab: [],       // [{ word, mean, freq, source, interval, ease, due, time }]
+    mockHistory: [], // [{ pid, label, score710, objOk, date }]
+    drafts: {},
+    selfScores: {},
+    blitzBest: { sniperCombo: 0, posCombo: 0, trapCombo: 0 }
+  });
+
+  function load() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+      const base = defaults();
+      const merged = Object.assign(base, raw || {});
+      merged.aiConfig = Object.assign({ endpoint: '', apiKey: '', model: '' }, (raw && raw.aiConfig) || {});
+      merged.blitzBest = Object.assign({ sniperCombo: 0, posCombo: 0, trapCombo: 0 }, (raw && raw.blitzBest) || {});
+      return merged;
+    } catch { return defaults(); }
+  }
+
+  let data = load();
+
+  function save() {
+    localStorage.setItem(KEY, JSON.stringify(data));
+    refreshSidebar();
+  }
+
+  function calc710() {
+    const parts = { listening: [0,0], cloze: [0,0], matching: [0,0], reading: [0,0] };
+    Object.values(data.qStats).forEach(st => {
+      if (parts[st.part]) {
+        parts[st.part][0] += st.okCount;
+        parts[st.part][1] += st.okCount + st.errCount;
+      }
+    });
+    const totalAnswered = Object.values(parts).reduce((s, x) => s + x[1], 0);
+    if (!totalAnswered) return null;
+    const rate = (p) => parts[p][1] ? parts[p][0] / parts[p][1] : 0.6;
+    const obj = rate('listening') * 248.5 + rate('cloze') * 35.5 + rate('matching') * 71 + rate('reading') * 142;
+    const wArr = Object.entries(data.selfScores).filter(([k]) => k.startsWith('w_')).map(([,v]) => v);
+    const tArr = Object.entries(data.selfScores).filter(([k]) => k.startsWith('t_')).map(([,v]) => v);
+    const w = wArr.length ? (wArr.reduce((a,b)=>a+b,0)/wArr.length/15)*106.5 : 68;
+    const t = tArr.length ? (tArr.reduce((a,b)=>a+b,0)/tArr.length/15)*106.5 : 68;
+    return Math.round(obj + w + t);
+  }
+
+  function calcStreak() {
+    let s = 0;
+    const d = new Date();
+    for (let i = 0; i < 90; i++) {
+      const k = d.toISOString().slice(0, 10);
+      if ((data.activity[k] || 0) > 0) s++;
+      else if (i > 0) break;
+      d.setDate(d.getDate() - 1);
+    }
+    return s;
+  }
+
+  function refreshSidebar() {
+    const sc = calc710();
+    const elScore = document.getElementById('sb-score');
+    if (elScore) elScore.textContent = sc === null ? '待测' : sc;
+    const elStreak = document.getElementById('sb-streak');
+    if (elStreak) elStreak.textContent = calcStreak();
+    const elToday = document.getElementById('sb-today');
+    if (elToday) elToday.textContent = data.activity[today()] || 0;
+    const elWrong = document.getElementById('sb-wrong');
+    if (elWrong) elWrong.textContent = Object.keys(data.wrongBook).length;
+    const elVocab = document.getElementById('sb-vocab');
+    if (elVocab) elVocab.textContent = data.vocab.length;
+    const elCd = document.getElementById('sb-countdown');
+    if (elCd) {
+      const targetDate = new Date((data.examDate || '2026-12-12') + 'T00:00:00');
+      const nowDate = new Date(today() + 'T00:00:00');
+      const days = Math.ceil((targetDate - nowDate) / 86400000);
+      const tgt = data.targetScore || 550;
+      elCd.innerHTML = days > 0
+        ? `距四级开考 <b>${days}</b> 天 · 目标 <b>${tgt}</b>`
+        : days === 0
+          ? `🔥 今日开考 · 目标 <b>${tgt}</b>`
+          : `已过考期 ${Math.abs(days)} 天 · 目标 <b>${tgt}</b>`;
+    }
+  }
+
+  function recordAnswer(paper, q, chosen) {
+    const key = `${paper.id}_${q.no}`;
+    const ok = chosen === q.answer;
+    const subType = q.type || q.pos || q.section || q.part;
+    const prev = data.qStats[key] || { part: q.part, subType, okCount: 0, errCount: 0, lastCorrect: false };
+    if (ok) prev.okCount++; else prev.errCount++;
+    prev.lastCorrect = ok;
+    data.qStats[key] = prev;
+
+    const td = today();
+    data.activity[td] = (data.activity[td] || 0) + 1;
+
+    if (!ok) {
+      data.wrongBook[key] = {
+        pid: paper.id, label: `${paper.label} ${paper.setLabel}`, no: q.no, part: q.part,
+        subType, stem: q.stem || q.answerText || '', userAns: chosen, answer: q.answer,
+        interval: 0, ease: 2.5, due: td
+      };
+    }
+  }
+
+  function sm2Review(item, grade) {
+    // grade: 0=重来, 1=困难, 2=良好, 3=简单
+    let ease = item.ease || 2.5;
+    let interval = item.interval || 0;
+    if (grade === 0) {
+      interval = 1;
+    } else if (grade === 1) {
+      interval = Math.max(1, Math.round(interval * 1.2 || 1));
+      ease = Math.max(1.3, ease - 0.15);
+    } else if (grade === 2) {
+      interval = interval === 0 ? 1 : interval === 1 ? 3 : Math.round(interval * ease);
+    } else {
+      interval = interval === 0 ? 3 : Math.round(interval * ease * 1.3);
+      ease += 0.1;
+    }
+    const d = new Date();
+    d.setDate(d.getDate() + interval);
+    item.interval = interval;
+    item.ease = Number(ease.toFixed(2));
+    item.due = d.toISOString().slice(0, 10);
+    if (item.word !== undefined) data.lastVocabReviewDate = today();
+    else if (item.pid !== undefined || item.no !== undefined) data.lastWrongReviewDate = today();
+  }
+
+  function getWeakTop3() {
+    const map = {};
+    Object.values(data.qStats).forEach(st => {
+      const k = `${st.part}::${st.subType}`;
+      if (!map[k]) map[k] = { part: st.part, sub: st.subType, ok: 0, tot: 0 };
+      map[k].ok += st.okCount;
+      map[k].tot += st.okCount + st.errCount;
+    });
+    return Object.values(map).filter(x => x.tot >= 2).sort((a,b) => (a.ok/a.tot) - (b.ok/b.tot)).slice(0, 3);
+  }
+
+  function getPartRates() {
+    const parts = { listening:[0,0], cloze:[0,0], matching:[0,0], reading:[0,0] };
+    Object.values(data.qStats).forEach(st => {
+      if (parts[st.part]) { parts[st.part][0]+=st.okCount; parts[st.part][1]+=st.okCount+st.errCount; }
+    });
+    const out = {};
+    Object.keys(parts).forEach(k => {
+      out[k] = parts[k][1] ? { rate: parts[k][0]/parts[k][1], answered: parts[k][1] } : { rate: null, answered: 0 };
+    });
+    const wArr = Object.entries(data.selfScores).filter(([k])=>k.startsWith('w_')).map(([,v])=>v);
+    const tArr = Object.entries(data.selfScores).filter(([k])=>k.startsWith('t_')).map(([,v])=>v);
+    out.writing = wArr.length ? { rate: wArr.reduce((a,b)=>a+b,0)/wArr.length/15, answered: wArr.length } : { rate: null, answered: 0 };
+    out.translation = tArr.length ? { rate: tArr.reduce((a,b)=>a+b,0)/tArr.length/15, answered: tArr.length } : { rate: null, answered: 0 };
+    return out;
+  }
+
+  function recordMock(entry) {
+    const td = today();
+    data.mockHistory = data.mockHistory || [];
+    data.mockHistory.unshift({ ...entry, date: entry.date || td });
+    if (data.mockHistory.length > 50) data.mockHistory.length = 50;
+    data.activity[td] = (data.activity[td] || 0) + (entry.answered || 1);
+    save();
+  }
+
+  function getDueCounts() {
+    const td = today();
+    const wrong = Object.values(data.wrongBook || {}).filter(x => !x.due || x.due <= td).length;
+    const vocab = (data.vocab || []).filter(x => !x.due || x.due <= td).length;
+    return { wrong, vocab };
+  }
+
+  function getDailyMissions() {
+    const td = today();
+    const todayCount = data.activity[td] || 0;
+    const goal = data.dailyGoal || 30;
+    const due = getDueCounts();
+    const hasMockToday = (data.mockHistory || []).some(m => m.date === td);
+    const wrongReviewedToday = data.lastWrongReviewDate === td;
+    const vocabReviewedToday = data.lastVocabReviewDate === td;
+    return [
+      { id: 'daily_q', title: '今日刷题目标', done: Math.min(todayCount, goal), target: goal, unit: '题', view: 'reading' },
+      { id: 'due_wrong', title: '待复习错题', done: (wrongReviewedToday && due.wrong === 0) ? 1 : 0, target: 1, label: due.wrong ? `剩 ${due.wrong} 题` : (wrongReviewedToday ? '今日已清空' : '待复习'), view: 'wrongbook' },
+      { id: 'due_vocab', title: '待复习生词', done: (vocabReviewedToday && due.vocab === 0) ? 1 : 0, target: 1, label: due.vocab ? `剩 ${due.vocab} 词` : (vocabReviewedToday ? '今日已清空' : '待复习'), view: 'vocab' },
+      { id: 'mock_run', title: '全真模考 / 特训', done: hasMockToday ? 1 : 0, target: 1, label: hasMockToday ? '已完成' : '待完成', view: 'mock' }
+    ];
+  }
+
+  function getPaperMasteryMatrix() {
+    const bank = (window.CET4_STUDY_BANK || []).slice().reverse();
+    const objParts = ['listening', 'cloze', 'matching', 'reading'];
+    return bank.map(p => {
+      const sections = {};
+      const wScore = data.selfScores && data.selfScores['w_' + p.id];
+      const wDraft = data.drafts && data.drafts['w_' + p.id];
+      sections.writing = wScore !== undefined
+        ? { status: wScore >= 10 ? 'ok' : 'warn', label: `${wScore}/15`, score: wScore }
+        : wDraft
+          ? { status: 'partial', label: '草稿' }
+          : { status: 'none', label: '未练' };
+
+      const tScore = data.selfScores && data.selfScores['t_' + p.id];
+      const tDraft = data.drafts && data.drafts['t_' + p.id];
+      sections.translation = tScore !== undefined
+        ? { status: tScore >= 10 ? 'ok' : 'warn', label: `${tScore}/15`, score: tScore }
+        : tDraft
+          ? { status: 'partial', label: '草稿' }
+          : { status: 'none', label: '未练' };
+
+      objParts.forEach(part => {
+        const qs = (p.questions || []).filter(q => q.part === part);
+        const total = qs.length;
+        if (!total) {
+          sections[part] = { status: 'none', label: '—', done: 0, total: 0 };
+          return;
+        }
+        let done = 0;
+        let ok = 0;
+        qs.forEach(q => {
+          const st = data.qStats && data.qStats[`${p.id}_${q.no}`];
+          if (st && (st.okCount + st.errCount) > 0) {
+            done++;
+            if (st.lastCorrect) ok++;
+          }
+        });
+        if (done === 0) {
+          sections[part] = { status: 'none', label: `0/${total}`, done: 0, total };
+        } else if (done < total) {
+          sections[part] = { status: 'partial', label: `${done}/${total}`, done, total };
+        } else {
+          const rate = ok / total;
+          sections[part] = {
+            status: rate >= 0.7 ? 'ok' : rate >= 0.5 ? 'warn' : 'err',
+            label: `${Math.round(rate * 100)}%`,
+            done,
+            total,
+            rate
+          };
+        }
+      });
+
+      return {
+        id: p.id,
+        label: p.label,
+        setLabel: p.setLabel,
+        fullLabel: `${p.label || ''} ${p.setLabel || ''}`.trim(),
+        sections
+      };
+    });
+  }
+
+  return {
+    get: () => data,
+    setAll: (obj) => {
+      const base = defaults();
+      const merged = Object.assign(base, obj || {});
+      merged.aiConfig = Object.assign({ endpoint: '', apiKey: '', model: '' }, (obj && obj.aiConfig) || {});
+      data = merged;
+      save();
+    },
+    save,
+    today,
+    calc710,
+    calcStreak,
+    refreshSidebar,
+    recordAnswer,
+    sm2Review,
+    getWeakTop3,
+    getPartRates,
+    recordMock,
+    getDailyMissions,
+    getDueCounts,
+    getPaperMasteryMatrix
+  };
+})();

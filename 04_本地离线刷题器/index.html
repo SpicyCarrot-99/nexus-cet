@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXUS CET4 v4.0 · 四级战备特训指挥台</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">N4</div>
+      <div>
+        <div class="brand-title">NEXUS CET4</div>
+        <div class="brand-sub">v4.0 · 2023.12–2026.06</div>
+      </div>
+    </div>
+
+    <div class="score-pill">
+      <div class="score-pill-label">动态预估总分</div>
+      <div class="score-pill-val"><span id="sb-score">待测</span> <small>/ 710</small></div>
+      <div class="score-pill-meta">连胜 <b id="sb-streak">0</b> 天 · 今日 <b id="sb-today">0</b> 题</div>
+    </div>
+    <div class="countdown-pill" id="sb-countdown">距四级开考 <b>--</b> 天</div>
+
+    <nav class="nav-group">
+      <div class="nav-section">指挥中心</div>
+      <button class="nav-btn active" data-view="dashboard" onclick="App.go('dashboard')">
+        <span class="nav-ico">📊</span><span>战备总览</span>
+      </button>
+      <button class="nav-btn" data-view="mock" onclick="App.go('mock')">
+        <span class="nav-ico">⏱️</span><span>全真限时模考</span><span class="nav-badge">18</span>
+      </button>
+
+      <div class="nav-section">🔥 提分特训引擎</div>
+      <button class="nav-btn" data-view="sniper" onclick="App.go('sniper')">
+        <span class="nav-ico">🎯</span><span>同义替换狙击</span><span class="nav-badge accent">HOT</span>
+      </button>
+      <button class="nav-btn" data-view="posblitz" onclick="App.go('posblitz')">
+        <span class="nav-ico">⚡</span><span>3秒词性槽闪电</span><span class="nav-badge">180</span>
+      </button>
+      <button class="nav-btn" data-view="transforge" onclick="App.go('transforge')">
+        <span class="nav-ico">🔨</span><span>翻译主干锻造</span><span class="nav-badge">83</span>
+      </button>
+      <button class="nav-btn" data-view="traps" onclick="App.go('traps')">
+        <span class="nav-ico">💣</span><span>干扰项排雷</span><span class="nav-badge accent">NEW</span>
+      </button>
+
+      <div class="nav-section">六大题型精研</div>
+      <button class="nav-btn" data-view="reading" onclick="App.go('reading')">
+        <span class="nav-ico">🔬</span><span>仔细阅读精研</span><span class="nav-badge">36篇</span>
+      </button>
+      <button class="nav-btn" data-view="matching" onclick="App.go('matching')">
+        <span class="nav-ico">🔎</span><span>长篇阅读匹配</span><span class="nav-badge">18篇</span>
+      </button>
+      <button class="nav-btn" data-view="cloze" onclick="App.go('cloze')">
+        <span class="nav-ico">🧩</span><span>选词填空词槽</span><span class="nav-badge">18篇</span>
+      </button>
+      <button class="nav-btn" data-view="listening" onclick="App.go('listening')">
+        <span class="nav-ico">🎧</span><span>听力精听冲刺</span><span class="nav-badge">12套</span>
+      </button>
+      <button class="nav-btn" data-view="writing" onclick="App.go('writing')">
+        <span class="nav-ico">✍️</span><span>写作实战台</span><span class="nav-badge">18篇</span>
+      </button>
+      <button class="nav-btn" data-view="translation" onclick="App.go('translation')">
+        <span class="nav-ico">🌐</span><span>段落翻译精研</span><span class="nav-badge">18篇</span>
+      </button>
+
+      <div class="nav-section">SM-2 记忆复盘</div>
+      <button class="nav-btn" data-view="wrongbook" onclick="App.go('wrongbook')">
+        <span class="nav-ico">🔥</span><span>智能错题本</span><span class="nav-badge danger" id="sb-wrong">0</span>
+      </button>
+      <button class="nav-btn" data-view="vocab" onclick="App.go('vocab')">
+        <span class="nav-ico">📚</span><span>3D生词闪卡</span><span class="nav-badge" id="sb-vocab">0</span>
+      </button>
+      <button class="nav-btn" data-view="vocabcamp" onclick="App.go('vocabcamp')">
+        <span class="nav-ico">🔥</span><span>真题高频300词</span><span class="nav-badge accent">300</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="theme-switcher" title="切换护眼主题">
+        <button class="theme-dot paper" onclick="App.setTheme('paper')" title="纸质考卷"></button>
+        <button class="theme-dot dark" onclick="App.setTheme('dark')" title="暗夜战备"></button>
+        <button class="theme-dot sage" onclick="App.setTheme('sage')" title="护眼豆沙绿"></button>
+      </div>
+      <button class="icon-btn" onclick="App.toggleZen()" title="专注禅模式">🧘</button>
+      <button class="icon-btn" onclick="App.openAISettings()" title="AI 批改设置">⚙️</button>
+      <button class="icon-btn" onclick="App.openCommandPalette()" title="快速跳转 (Ctrl+K)">⌘K</button>
+      <button class="icon-btn" onclick="App.toggleShortcuts()" title="快捷键 (?)">?</button>
+    </div>
+  </aside>
+
+  <main class="workspace">
+    <header class="topbar" id="topbar"></header>
+    <div id="audio-dock"></div>
+    <section class="content" id="content"></section>
+  </main>
+  <button class="zen-exit-btn" id="zen-exit-btn" onclick="App.toggleZen()" title="退出专注模式">✕ 退出专注</button>
+</div>
+
+<!-- Floating Dictionary & Highlighter Popover -->
+<div class="dict-popover" id="dict-popover" style="display:none;">
+  <div class="dict-pop-head">
+    <b id="dp-word">word</b>
+    <span class="tag" id="dp-freq"></span>
+    <button class="btn sm" onclick="Nexus.Dict.speakCurrent()" title="朗读">🔊</button>
+    <button class="btn sm" onclick="Nexus.Dict.close()" style="margin-left:auto;">✕</button>
+  </div>
+  <div class="dict-pop-mean" id="dp-mean"></div>
+  <div class="dict-pop-actions">
+    <button class="btn sm" onclick="Nexus.Dict.highlight('hl-yellow')">🟡 高亮</button>
+    <button class="btn sm" onclick="Nexus.Dict.highlight('hl-green')">🟢 信号</button>
+    <button class="btn sm" onclick="Nexus.Dict.highlight('hl-pink')">🩷 难点</button>
+    <button class="btn sm pri" onclick="Nexus.Dict.addVocab()">+ 生词本</button>
+  </div>
+</div>
+
+<!-- Modal overlay -->
+<div class="modal-backdrop" id="modal-backdrop" style="display:none;" onclick="if(event.target===this)App.closeModal()">
+  <div class="modal-card" id="modal-card"></div>
+</div>
+
+<!-- Toast container -->
+<div class="toast-box" id="toast-box"></div>
+
+<script src="data.js"></script>
+<script src="dict.js"></script>
+<script src="enrichment.js"></script>
+<script src="core/state.js"></script>
+<script src="core/dict.js"></script>
+<script src="core/audio.js"></script>
+<script src="core/ai_tutor.js"></script>
+<script src="views/dashboard.js"></script>
+<script src="views/blitz.js"></script>
+<script src="views/studios.js"></script>
+<script src="views/mock.js"></script>
+<script src="views/review.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
