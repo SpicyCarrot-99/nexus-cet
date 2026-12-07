@@ -81,28 +81,32 @@
       "reference": "The Chinese government attaches great importance to people's healthy diet. Through the vigorous promotion of a healthy diet, people have come to better understand the importance of balanced nutrition in improving health. Eating safely, nutritiously and healthily is a basic need of the people for a better life, an inevitable requirement for enhancing their sense of happiness, and also offers new opportunities for the development of the food industry. At present, governments at all levels are taking various measures to ensure people's dietary health and promote the building of a Healthy China.",
       "sentences": [
         {
-          "trunk": "政府=主语，重视=谓语（主语策略：原句主语） 中文已有明确主语 中国政府，核心动词是 十分重视，宾语是 人民的健康饮食。主干立成 The Chinese government attaches great importance to people's healthy diet——主 语 the Chinese government，谓语用固定搭配 attaches importance to，宾语 people's healthy diet。",
-          "downgrade": "短句无需降级 本句结构简单，只有一套主谓宾，没有多余分句或修饰成分需要降级安放，直接成句即可。唯一要 注意的是\"十分重视\"宜用地道搭配 attach great importance to 或 highly value，避免逐字硬译成 very pay attention。",
-          "grammar": "时态 回指全篇基调用一般现在时，表政府一贯的态度：attaches。 主谓一致 主语 the Chinese government 是第三人称单数，谓语动词加 s：attaches。 搭配 \"重视\"用 attach importance to（importance 不可数、不加 s），to 后接名词 people's healthy diet；切忌写成 pay attention very。",
-          "target": "The Chinese government attaches great importance to people's healthy diet."
+          "trunk": "政府=主语，重视=谓语（主语策略：原句主语） 中文已有明确主语中国政府，核心动词是十分重视，宾语是人民的健康饮食。主干立成 The Chinese government attaches great importance to people's healthy diet——主语 the Chinese government，谓语用固定搭配 attaches importance to，宾语 people's healthy diet。",
+          "downgrade": "短句无需降级本句结构简单，只有一套主谓宾，没有多余分句或修饰成分需要降级安放，直接成句即可。唯一要注意的是\"十分重视\"宜用地道搭配 attach great importance to 或 highly value，避免逐字硬译成 very pay attention。",
+          "grammar": "时态回指全篇基调用一般现在时，表政府一贯的态度：attaches。 主谓一致主语 the Chinese government 是第三人称单数，谓语动词加 s：attaches。 搭配 \"重视\"用 attach importance to（importance 不可数、不加 s），to 后接名词 people's healthy diet；切忌写成 pay attention very。",
+          "target": "The Chinese government attaches great importance to people's healthy diet.",
+          "zh": "中国政府十分重视人民的健康饮食(diet)。"
         },
         {
-          "trunk": "人们=主语，认识到=谓语（主语策略：原句主语） 句子主干是后半截 人们对……重要性有了更加深刻的认识——主语 people，谓语\"有了认识\"译为 have come to better understand / have a deeper understanding of，宾语是\"……的重要性\"。 开头 通过大力提倡健康饮食 不是主干，是方式状语，降级处理。",
-          "downgrade": "通过→介词短语作状语 通过大力提倡健康饮食 降级成介词短语 Through the vigorous promotion of a healthy diet，置 于句首作方式状语；合理营养增进健康的重要性 是\"重要性\"带的修饰，处理成 the importance of balanced nutrition in improving health，用 of 短语和 in doing 把\"合理营养\"\"增进健康\"挂到 importance 上，避免堆成流水句。",
-          "grammar": "时态 \"有了更加深刻的认识\"强调从过去到现在累积出的认识结果，用现在完成时 have come to better understand / have gained a deeper understanding，与全篇现在时基调相容。 单复数 主语 people 本身即复数概念，谓语用 have（不加 s）。 搭配与介词 \"对……的重要性\"用 the importance of...; \"营养增进健康\"用 nutrition in improving health（in doing 表在某方面的作用）。",
-          "target": "Through the vigorous promotion of a healthy diet, people have come to better understand the importance of balanced nutrition in improving health. 3. \"吃得安全、吃得营养、吃得健康\"是人民对美好生活的基本需要，是提升人民幸福感的必然 要求，也为食品产业的发展提供了新机遇。"
+          "trunk": "人们=主语，认识到=谓语（主语策略：原句主语） 句子主干是后半截人们对……重要性有了更加深刻的认识——主语 people，谓语\"有了认识\"译为 have come to better understand / have a deeper understanding of，宾语是\"……的重要性\"。 开头通过大力提倡健康饮食不是主干，是方式状语，降级处理。",
+          "downgrade": "通过→介词短语作状语通过大力提倡健康饮食降级成介词短语 Through the vigorous promotion of a healthy diet，置于句首作方式状语；合理营养增进健康的重要性是\"重要性\"带的修饰，处理成 the importance of balanced nutrition in improving health，用 of 短语和 in doing 把\"合理营养\"\"增进健康\"挂到 importance 上，避免堆成流水句。",
+          "grammar": "时态 \"有了更加深刻的认识\"强调从过去到现在累积出的认识结果，用现在完成时 have come to better understand / have gained a deeper understanding，与全篇现在时基调相容。 单复数主语 people 本身即复数概念，谓语用 have（不加 s）。 搭配与介词 \"对……的重要性\"用 the importance of...; \"营养增进健康\"用 nutrition in improving health（in doing 表在某方面的作用）。",
+          "target": "Through the vigorous promotion of a healthy diet, people have come to better understand the importance of balanced nutrition in improving health. 3. \"吃得安全、吃得营养、吃得健康\"是人民对美好生活的基本需要，是提升人民幸福感的必然 要求，也为食品产业的发展提供了新机遇。",
+          "zh": "通过大力提倡健康饮食，人们对合理营养增进健康的重要性有了更加深刻的认识。\""
         },
         {
-          "trunk": "\"吃得三好\"=主语，是/提供=并列谓语（主语策略：原句主语） 主语是引号里的 \"吃得安全、吃得营养、吃得健康\"，可译为名词短语 Eating safely, nutritiously and healthily（或 Safe, nutritious and healthy eating）。它后面接三个并列谓语：是……基本 需要、是……必然要求、也……提供了新机遇，即 is..., is... and also offers...，三个谓语共用同一个 主语。",
-          "downgrade": "三谓语用 and 收尾并列 三个分句结构对称：前两个\"是……需要/要求\"译 is a basic need... and an inevitable requirement...，第三个\"提供新机遇\"动词不同，单独用 also offers new opportunities... 收尾。 把引号里三个\"吃得X\"处理成三个并列副词 safely, nutritiously and healthily，保持排比的整 齐感。",
-          "grammar": "时态 全句陈述客观事实，用一般现在时：is..., and also offers...（\"提供了\"虽有\"了\"，但表的是一种持 续成立的事实，仍用现在时 offers，回指全篇基调）。 主谓一致 主语是\"吃\"这一单一行为（动名词短语），视作单数，谓语用 is、offers（第三人称单数加 s）。 冠词与单复数 \"一项基本需要\"\"一项必然要求\"用单数加冠词 a basic need / an inevitable requirement；\"新机 遇\"是泛指多个，用复数 new opportunities。",
-          "target": "Eating safely, nutritiously and healthily is a basic need of the people for a better life, an inevitable requirement for enhancing their sense of happiness, and also offers new opportunities for the development of the food industry."
+          "trunk": "\"吃得三好\"=主语，是/提供=并列谓语（主语策略：原句主语） 主语是引号里的 \"吃得安全、吃得营养、吃得健康\"，可译为名词短语 Eating safely, nutritiously and healthily（或 Safe, nutritious and healthy eating）。它后面接三个并列谓语：是……基本需要、是……必然要求、也……提供了新机遇，即 is..., is... and also offers...，三个谓语共用同一个主语。",
+          "downgrade": "三谓语用 and 收尾并列三个分句结构对称：前两个\"是……需要/要求\"译 is a basic need... and an inevitable requirement...，第三个\"提供新机遇\"动词不同，单独用 also offers new opportunities... 收尾。 把引号里三个\"吃得X\"处理成三个并列副词 safely, nutritiously and healthily，保持排比的整齐感。",
+          "grammar": "时态全句陈述客观事实，用一般现在时：is..., and also offers...（\"提供了\"虽有\"了\"，但表的是一种持续成立的事实，仍用现在时 offers，回指全篇基调）。 主谓一致主语是\"吃\"这一单一行为（动名词短语），视作单数，谓语用 is、offers（第三人称单数加 s）。 冠词与单复数 \"一项基本需要\"\"一项必然要求\"用单数加冠词 a basic need / an inevitable requirement；\"新机遇\"是泛指多个，用复数 new opportunities。",
+          "target": "Eating safely, nutritiously and healthily is a basic need of the people for a better life, an inevitable requirement for enhancing their sense of happiness, and also offers new opportunities for the development of the food industry.",
+          "zh": "吃得安全、吃得营养、吃得健康\"是人民对美好生活的基本需要，是提升人民幸福感的必然要求，也为食品产业的发展提供了新机遇。"
         },
         {
-          "trunk": "各级政府=主语，采取=谓语（主语策略：原句主语） 主语 各级政府=governments at all levels（沿用 glossary 译法），核心动词 采取=are taking， 宾语 多种举措=various measures。主干为 governments at all levels are taking various measures。后面 确保人民饮食健康，推进健康中国的建设 是采取举措的目的，降级处理。",
-          "downgrade": "确保/推进→to do 目的状语 确保人民饮食健康 和 推进健康中国的建设 是采取举措的两个目的，译成不定式 to ensure people's dietary health and promote the building of a Healthy China，用 to do 并列挂在主 干后表目的，避免照中文用 and 把三个动词平铺成流水句。",
-          "grammar": "时态/语态 目前+\"都在采取\"表当下正在进行的行动，用现在进行时 are taking，比一般现在时更贴\"正在\"之 意，且与全篇现在时基调相容。 单复数 \"各级政府\"含多级，用复数 governments，谓语相应用 are（不是 is）；\"多种举措\"用复数 various measures。 搭配 \"采取举措\"=take measures；\"推进……建设\"=promote the building/construction of...；\"确 保\"=ensure 后直接接宾语。",
-          "target": "At present, governments at all levels are taking various measures to ensure people's dietary health and promote the building of a Healthy China."
+          "trunk": "各级政府=主语，采取=谓语（主语策略：原句主语） 主语各级政府=governments at all levels（沿用 glossary 译法），核心动词采取=are taking， 宾语多种举措=various measures。主干为 governments at all levels are taking various measures。后面确保人民饮食健康，推进健康中国的建设是采取举措的目的，降级处理。",
+          "downgrade": "确保/推进→to do 目的状语确保人民饮食健康和推进健康中国的建设是采取举措的两个目的，译成不定式 to ensure people's dietary health and promote the building of a Healthy China，用 to do 并列挂在主干后表目的，避免照中文用 and 把三个动词平铺成流水句。",
+          "grammar": "时态/语态目前+\"都在采取\"表当下正在进行的行动，用现在进行时 are taking，比一般现在时更贴\"正在\"之意，且与全篇现在时基调相容。 单复数 \"各级政府\"含多级，用复数 governments，谓语相应用 are（不是 is）；\"多种举措\"用复数 various measures。 搭配 \"采取举措\"=take measures；\"推进……建设\"=promote the building/construction of...；\"确保\"=ensure 后直接接宾语。",
+          "target": "At present, governments at all levels are taking various measures to ensure people's dietary health and promote the building of a Healthy China.",
+          "zh": "目前，各级政府都在采取多种举措确保人民饮食健康，推进健康中国的建设。"
         }
       ]
     },
@@ -2106,34 +2110,39 @@
       "reference": "Since the reform and opening-up, the diet of Chinese people has undergone significant changes. In the past, due to the backward economy, food was limited in variety and insufficient in quantity, so people were content with merely having enough to eat. Today, with China's economy developing rapidly, food is not only more abundant and diverse but also greatly improved in quality. As living standards keep rising, people have increasingly higher demands for their diet and pay more attention to eating in a nutritious and healthy way. Therefore, the low-fat, low-sugar and organic food launched on the market today is widely welcomed by people.",
       "sentences": [
         {
-          "trunk": "饮食发生变化（主语策略：原句主语） 中文主语明确是\"中国人的饮食\"，谓语\"发生了变化\"，主干即 the diet of Chinese people has changed / Chinese people's diet has undergone changes。引 中国人的饮食(diet)发生了显著 变化，把\"饮食\"提作主语、\"发生变化\"作谓语。",
-          "downgrade": "时间状语前置 改革开放以来 是时间状语，降级成介词短语 Since the reform and opening-up 放句首；显著 是 修饰\"变化\"的程度词，用形容词 significant 修饰 changes 或用副词 significantly，不要单独成 句。本句主干清晰，只需把状语和修饰词安放好即可。",
-          "grammar": "时态 \"自改革开放以来……发生了变化\"是从过去持续到现在的结果，用现在完成时 has changed / has undergone，这与 since 引导的时间状语正好搭配；这是本篇唯一适合用完成时的地方，不必硬套 全篇基调的一般现在时。 主谓一致 主语 the diet（单数）或 Chinese people's diet 都是单数，谓语用 has，不要写成 have。 单复数 \"显著变化\"指多方面变化，change 用复数 changes（undergo significant changes），或用 changed significantly 的动词写法。",
-          "target": "Since the reform and opening-up, the diet of Chinese people has undergone significant changes."
+          "trunk": "饮食发生变化（主语策略：原句主语） 中文主语明确是\"中国人的饮食\"，谓语\"发生了变化\"，主干即 the diet of Chinese people has changed / Chinese people's diet has undergone changes。引中国人的饮食(diet)发生了显著变化，把\"饮食\"提作主语、\"发生变化\"作谓语。",
+          "downgrade": "时间状语前置改革开放以来是时间状语，降级成介词短语 Since the reform and opening-up 放句首；显著是修饰\"变化\"的程度词，用形容词 significant 修饰 changes 或用副词 significantly，不要单独成句。本句主干清晰，只需把状语和修饰词安放好即可。",
+          "grammar": "时态 \"自改革开放以来……发生了变化\"是从过去持续到现在的结果，用现在完成时 has changed / has undergone，这与 since 引导的时间状语正好搭配；这是本篇唯一适合用完成时的地方，不必硬套全篇基调的一般现在时。 主谓一致主语 the diet（单数）或 Chinese people's diet 都是单数，谓语用 has，不要写成 have。 单复数 \"显著变化\"指多方面变化，change 用复数 changes（undergo significant changes），或用 changed significantly 的动词写法。",
+          "target": "Since the reform and opening-up, the diet of Chinese people has undergone significant changes.",
+          "zh": "改革开放以来，中国人的饮食(diet)发生了显著变化。"
         },
         {
-          "trunk": "人们满足于吃饱（主语策略：原句主语） 本句落脚在 人们仅仅满足于吃得饱，主干是 people were content with merely having enough to eat，主语 people、谓语 were content with。前半 食品种类有限、数量不足 是另一组主谓 （食品作主语），整句可拆成\"食品……不足\"与\"人们满足于……\"两层。",
-          "downgrade": "原因状语加并列 由于经济落后 是原因，降级成 due to the backward economy 介词短语；食品种类有限、数量不 足 是两个并列描述，可处理成 food was limited in variety and insufficient in quantity，或用 with food limited in variety and insufficient in quantity 的 with 复合结构整体降级作背景，让 主句聚焦\"人们满足于吃饱\"。",
-          "grammar": "时态 本句明确讲 过去，偏离全篇一般现在时基调，整句用一般过去时：was limited、was insufficient、were content。这是全篇唯一整句用过去时的地方，与下一句\"如今\"的现在时形成今 昔对比。 单复数与主谓一致 food 作\"食物\"总称不可数，谓语用 was；people 是复数概念，谓语用 were content（不是 was）。 短语搭配 \"满足于\"用 be content with / be satisfied with；\"仅仅\"用 merely / only 修饰；\"吃得饱\"译 having enough to eat 或 being able to eat their fill，不要直译成 eat full。",
-          "target": "In the past, due to the backward economy, food was limited in variety and insufficient in quantity, so people were content with merely having enough to eat."
+          "trunk": "人们满足于吃饱（主语策略：原句主语） 本句落脚在人们仅仅满足于吃得饱，主干是 people were content with merely having enough to eat，主语 people、谓语 were content with。前半食品种类有限、数量不足是另一组主谓 （食品作主语），整句可拆成\"食品……不足\"与\"人们满足于……\"两层。",
+          "downgrade": "原因状语加并列由于经济落后是原因，降级成 due to the backward economy 介词短语；食品种类有限、数量不足是两个并列描述，可处理成 food was limited in variety and insufficient in quantity，或用 with food limited in variety and insufficient in quantity 的 with 复合结构整体降级作背景，让主句聚焦\"人们满足于吃饱\"。",
+          "grammar": "时态本句明确讲过去，偏离全篇一般现在时基调，整句用一般过去时：was limited、was insufficient、were content。这是全篇唯一整句用过去时的地方，与下一句\"如今\"的现在时形成今昔对比。 单复数与主谓一致 food 作\"食物\"总称不可数，谓语用 was；people 是复数概念，谓语用 were content（不是 was）。 短语搭配 \"满足于\"用 be content with / be satisfied with；\"仅仅\"用 merely / only 修饰；\"吃得饱\"译 having enough to eat 或 being able to eat their fill，不要直译成 eat full。",
+          "target": "In the past, due to the backward economy, food was limited in variety and insufficient in quantity, so people were content with merely having enough to eat.",
+          "zh": "过去由于经济落后，食品种类有限、数量不足 ，人们仅仅满足于吃得饱。"
         },
         {
-          "trunk": "食品更丰富质量更高（主语策略：原句主语） 本句两层：中国经济快速发展 与 食品不仅更加丰富多样，质量也大幅提高。落脚在食品，主干 用\"不仅……也……\"结构：food is not only more abundant and diverse but also greatly improved in quality，主语 food、谓语 is。前半\"经济快速发展\"作背景。",
-          "downgrade": "背景从句加not only 如今中国经济快速发展 降级成 with China's economy developing rapidly 的 with 复合结构或 as 从句作背景；不仅更加丰富多样，质量也大幅提高 用 not only... but also... 关联结构串起两个 并列表语，体现\"递进\"，避免用 and 平铺。",
-          "grammar": "时态 回指全篇基调用一般现在时：develops / is developing、is not only... but also...，讲的是当下持 续的状况。 程度词 \"更加\"用比较级 more abundant / more diverse；\"大幅提高\"用 greatly / significantly improved，程度副词要跟上，体现\"大幅\"。 单复数与冠词 food 作总称不可数、不加冠词不加 s；China's economy 特指中国经济，用所有格或 the economy of China。",
-          "target": "Today, with China's economy developing rapidly, food is not only more abundant and diverse but also greatly improved in quality."
+          "trunk": "食品更丰富质量更高（主语策略：原句主语） 本句两层：中国经济快速发展与食品不仅更加丰富多样，质量也大幅提高。落脚在食品，主干用\"不仅……也……\"结构：food is not only more abundant and diverse but also greatly improved in quality，主语 food、谓语 is。前半\"经济快速发展\"作背景。",
+          "downgrade": "背景从句加not only 如今中国经济快速发展降级成 with China's economy developing rapidly 的 with 复合结构或 as 从句作背景；不仅更加丰富多样，质量也大幅提高用 not only... but also... 关联结构串起两个并列表语，体现\"递进\"，避免用 and 平铺。",
+          "grammar": "时态回指全篇基调用一般现在时：develops / is developing、is not only... but also...，讲的是当下持续的状况。 程度词 \"更加\"用比较级 more abundant / more diverse；\"大幅提高\"用 greatly / significantly improved，程度副词要跟上，体现\"大幅\"。 单复数与冠词 food 作总称不可数、不加冠词不加 s；China's economy 特指中国经济，用所有格或 the economy of China。",
+          "target": "Today, with China's economy developing rapidly, food is not only more abundant and diverse but also greatly improved in quality.",
+          "zh": "如今中国经济快速发展，食品不仅更加丰富多样，质量也大幅提高。"
         },
         {
-          "trunk": "人们要求更高更重健康（主语策略：原句主语） 主语是 people，两个并列谓语：对饮食的要求越来越高（have increasingly higher demands for their diet）与 更加注重吃得营养健康（pay more attention to eating nutritiously and healthily）。前半 随着生活水平不断提升 作背景状语。",
-          "downgrade": "随着译成with从句 随着生活水平不断提升 降级成 As living standards keep rising / With the continuous improvement of living standards 作伴随状语；吃得营养健康 是\"注重\"的对象，降级成 pay attention to + 动名词 eating in a more nutritious and healthy way，不照中文硬译成 eat nutrition health。",
-          "grammar": "时态 回指全篇基调一般现在时：rise / keep rising、have、pay，讲的是当下持续趋势。 介词搭配 \"对……的要求\"用 demands for；\"注重\"用 pay attention to / attach importance to，介词 to 后 接名词或动名词，不接原形。 单复数 living standards 习惯用复数；demands 表多方面要求用复数；their diet 用代词 their 承接 people，diet 不可数不加 s。 副词形式 \"营养健康\"修饰\"吃\"这个动作，用副词 nutritiously and healthily，或用介词短语 in a nutritious and healthy way，不要用形容词直接修饰动词。",
-          "target": "As living standards keep rising, people have increasingly higher demands for their diet and pay more attention to eating in a nutritious and healthy way."
+          "trunk": "人们要求更高更重健康（主语策略：原句主语） 主语是 people，两个并列谓语：对饮食的要求越来越高（have increasingly higher demands for their diet）与更加注重吃得营养健康（pay more attention to eating nutritiously and healthily）。前半随着生活水平不断提升作背景状语。",
+          "downgrade": "随着译成with从句随着生活水平不断提升降级成 As living standards keep rising / With the continuous improvement of living standards 作伴随状语；吃得营养健康是\"注重\"的对象，降级成 pay attention to + 动名词 eating in a more nutritious and healthy way，不照中文硬译成 eat nutrition health。",
+          "grammar": "时态回指全篇基调一般现在时：rise / keep rising、have、pay，讲的是当下持续趋势。 介词搭配 \"对……的要求\"用 demands for；\"注重\"用 pay attention to / attach importance to，介词 to 后接名词或动名词，不接原形。 单复数 living standards 习惯用复数；demands 表多方面要求用复数；their diet 用代词 their 承接 people，diet 不可数不加 s。 副词形式 \"营养健康\"修饰\"吃\"这个动作，用副词 nutritiously and healthily，或用介词短语 in a nutritious and healthy way，不要用形容词直接修饰动词。",
+          "target": "As living standards keep rising, people have increasingly higher demands for their diet and pay more attention to eating in a nutritious and healthy way.",
+          "zh": "随着生活水平不断提升，人们对饮食的要求越来越高，更加注重吃得营养健康。"
         },
         {
-          "trunk": "食品受到普遍欢迎（主语策略：转被动） 低脂、低糖、有机食品受到人们的普遍欢迎，动作承受者\"食品\"作主语、用被动：low-fat, low- sugar and organic food is widely welcomed / is generally popular among people。把\"受到 欢迎\"处理成被动正合英文习惯。",
-          "downgrade": "推出的作后置定语 目前市场上推出的 是修饰\"食品\"的定语，降级成过去分词短语 launched / available on the market 后置修饰 food，或用定语从句 that have been launched on the market；低脂、低糖、 有机 三个并列形容词直接前置修饰 food。",
-          "grammar": "时态语态 回指全篇基调一般现在时 + 被动语态：is widely welcomed / are generally popular，讲当下现 状。 单复数与主谓一致 low-fat, low-sugar and organic food 作总称视为不可数单数，谓语用 is；若理解为\"各类食品\"用 foods/products 则谓语用 are——本句两种处理都行，但主谓单复数务必一致。 短语搭配 \"受到普遍欢迎\"用 be widely welcomed / be generally popular among people；\"市场上\"用 on the market；\"因此\"用 therefore / as a result 作过渡。",
-          "target": "Therefore, the low-fat, low-sugar and organic food launched on the market today is widely welcomed by people."
+          "trunk": "食品受到普遍欢迎（主语策略：转被动） 低脂、低糖、有机食品受到人们的普遍欢迎，动作承受者\"食品\"作主语、用被动：low-fat, low- sugar and organic food is widely welcomed / is generally popular among people。把\"受到欢迎\"处理成被动正合英文习惯。",
+          "downgrade": "推出的作后置定语目前市场上推出的是修饰\"食品\"的定语，降级成过去分词短语 launched / available on the market 后置修饰 food，或用定语从句 that have been launched on the market；低脂、低糖、 有机三个并列形容词直接前置修饰 food。",
+          "grammar": "时态语态回指全篇基调一般现在时 + 被动语态：is widely welcomed / are generally popular，讲当下现状。 单复数与主谓一致 low-fat, low-sugar and organic food 作总称视为不可数单数，谓语用 is；若理解为\"各类食品\"用 foods/products 则谓语用 are——本句两种处理都行，但主谓单复数务必一致。 短语搭配 \"受到普遍欢迎\"用 be widely welcomed / be generally popular among people；\"市场上\"用 on the market；\"因此\"用 therefore / as a result 作过渡。",
+          "target": "Therefore, the low-fat, low-sugar and organic food launched on the market today is widely welcomed by people.",
+          "zh": "因此，目前市场上推出的低脂、低糖、有机食品受到人们的普遍欢迎。"
         }
       ]
     },
@@ -4197,28 +4206,32 @@
       "reference": "Since the reform and opening-up, the living standards of the Chinese people have improved steadily, which is fully reflected in the changes in people's diet. Today, people are no longer content with simply having enough to eat; instead, they pursue food that is safer, more nutritious and healthier. Food is also becoming more and more diverse, no longer being limited to local agricultural products. The development of the logistics industry makes it easy for people to taste specialties from all over the country. Undoubtedly, the improvement in food quality and diet structure provides a strong guarantee for improving people's health.",
       "sentences": [
         {
-          "trunk": "主干：生活水平不断提高（living standards have improved）（主语策略：原句主语） 本句中文有两个分句，主信息是 中国人民生活水平不断提高，故主语取「中国人民的生活水平」 the living standards of the Chinese people，谓语 have improved（不断提高）。后半句 这在 人们的饮食 (diet)变化上得到充分体现的「这」回指前一整件事，宜单独处理，不挤进同一主干。",
-          "downgrade": "「这……得到充分体现」降级为关系从句 把 这在人们的饮食 (diet)变化上得到充分体现改写成一个非限制性定语从句 which is fully reflected in the changes in people's diet，用 which 回指前面「生活水平提高」这整件事挂到主 干后面；改革开放以来作时间状语 Since the reform and opening-up 放句首。这样一句中文的 三块（时间状语 + 主干 + 评论）就分了三个层级，而不是用 and 平铺。",
-          "grammar": "时态 「改革开放以来……不断提高」是从过去延续到现在的持续变化，此处偏离全篇基调，用现在完成 时 have improved；这是 tenseBaseline 允许的局部偏离。 语态 「得到充分体现」是被动含义（被体现），用被动 is fully reflected in，正好契合英文被动多于汉 语的习惯。 单复数 「生活水平」用复数 living standards（英文习惯复数）；「变化」非一处，用复数 the changes。 介词搭配 「在……上体现」搭配 be reflected in（不是 on）；「饮食的变化」用 changes in people's diet （in 表所属范围）。",
-          "target": "Since the reform and opening-up, the living standards of the Chinese people have improved steadily, which is fully reflected in the changes in people's diet."
+          "trunk": "主干：生活水平不断提高（living standards have improved）（主语策略：原句主语） 本句中文有两个分句，主信息是中国人民生活水平不断提高，故主语取「中国人民的生活水平」 the living standards of the Chinese people，谓语 have improved（不断提高）。后半句这在人们的饮食 (diet)变化上得到充分体现的「这」回指前一整件事，宜单独处理，不挤进同一主干。",
+          "downgrade": "「这……得到充分体现」降级为关系从句把这在人们的饮食 (diet)变化上得到充分体现改写成一个非限制性定语从句 which is fully reflected in the changes in people's diet，用 which 回指前面「生活水平提高」这整件事挂到主干后面；改革开放以来作时间状语 Since the reform and opening-up 放句首。这样一句中文的三块（时间状语 + 主干 + 评论）就分了三个层级，而不是用 and 平铺。",
+          "grammar": "时态 「改革开放以来……不断提高」是从过去延续到现在的持续变化，此处偏离全篇基调，用现在完成时 have improved；这是 tenseBaseline 允许的局部偏离。 语态 「得到充分体现」是被动含义（被体现），用被动 is fully reflected in，正好契合英文被动多于汉语的习惯。 单复数 「生活水平」用复数 living standards（英文习惯复数）；「变化」非一处，用复数 the changes。 介词搭配 「在……上体现」搭配 be reflected in（不是 on）；「饮食的变化」用 changes in people's diet （in 表所属范围）。",
+          "target": "Since the reform and opening-up, the living standards of the Chinese people have improved steadily, which is fully reflected in the changes in people's diet.",
+          "zh": "改革开放以来，中国人民生活水平不断提高，这在人们的饮食 (diet)变化上得到充分体现 。"
         },
         {
-          "trunk": "两套主干：people（不再满足→而是追求）+ food（愈丰富）（主语策略：原句主语） 本句信息量大，含两个不同主语：前半 人们不再满足于吃得饱，而是追求吃得更加安全主语是「人 们」people（no longer content with... but pursue...）；后半 食物也愈来愈丰富多样主语切换 为「食物」food（becomes more and more diverse）。这是一句中文里的两个独立主谓，宜拆 成两句英文或用分号连接，不可硬塞一个主语。",
-          "downgrade": "「更安全/营养/健康」并列形容词；「不再限于」降级为分词 更加安全、更加营养、更加健康改为 pursue food that is safer, more nutritious and healthier， 用一个 that 定语从句带三个并列比较级，不必把 more 各重复成三个累赘结构。不再限于本地的 农产品降级为现在分词作状语 no longer being limited to local agricultural products，挂在 food 主干后，避免再用 and 起一个残句。",
-          "grammar": "时态 回指全篇基调，用一般现在时：are no longer content / pursue / is becoming，描述如今的普 遍状态。 否定与含蓄否定 「不再满足于」用 are no longer content with；「不再限于」用 no longer limited to——「不 再」统一用 no longer，比 not...anymore 更书面。 比较级 「更安全/营养/健康」：单音节 safe→safer、healthy→healthier，多音节 nutritious→more nutritious；「愈来愈丰富多样」用 more and more diverse。 单复数与冠词 food（食物）作物质名词整体不可数、不加复数不加冠词；agricultural products（农产品）用复 数。",
-          "target": "Today, people are no longer content with simply having enough to eat; instead, they pursue food that is safer, more nutritious and healthier. Food is also becoming more and more diverse, no longer being limited to local agricultural products."
+          "trunk": "两套主干：people（不再满足→而是追求）+ food（愈丰富）（主语策略：原句主语） 本句信息量大，含两个不同主语：前半人们不再满足于吃得饱，而是追求吃得更加安全主语是「人们」people（no longer content with... but pursue...）；后半食物也愈来愈丰富多样主语切换为「食物」food（becomes more and more diverse）。这是一句中文里的两个独立主谓，宜拆成两句英文或用分号连接，不可硬塞一个主语。",
+          "downgrade": "「更安全/营养/健康」并列形容词；「不再限于」降级为分词更加安全、更加营养、更加健康改为 pursue food that is safer, more nutritious and healthier， 用一个 that 定语从句带三个并列比较级，不必把 more 各重复成三个累赘结构。不再限于本地的农产品降级为现在分词作状语 no longer being limited to local agricultural products，挂在 food 主干后，避免再用 and 起一个残句。",
+          "grammar": "时态回指全篇基调，用一般现在时：are no longer content / pursue / is becoming，描述如今的普遍状态。 否定与含蓄否定 「不再满足于」用 are no longer content with；「不再限于」用 no longer limited to——「不再」统一用 no longer，比 not...anymore 更书面。 比较级 「更安全/营养/健康」：单音节 safe→safer、healthy→healthier，多音节 nutritious→more nutritious；「愈来愈丰富多样」用 more and more diverse。 单复数与冠词 food（食物）作物质名词整体不可数、不加复数不加冠词；agricultural products（农产品）用复数。",
+          "target": "Today, people are no longer content with simply having enough to eat; instead, they pursue food that is safer, more nutritious and healthier. Food is also becoming more and more diverse, no longer being limited to local agricultural products.",
+          "zh": "如今，人们不再满足于吃得饱，而是追求吃得更加安全、更加营养、更加健康，食物也愈来愈丰富多样，不再限于本地的农产品。"
         },
         {
-          "trunk": "主干：发展使人们能够品尝（development enables people to taste）（主语策略：原句 主语） 中文「A 使 B 做某事」是典型的「使役」结构，物流业 (logistics industry)的发展使人们很容易品 尝到中主语是「物流业的发展」the development of the logistics industry，谓语用 enables / makes it easy for，宾语是「人们」people，再带 to taste。主干一立，使役关系就清楚了。",
-          "downgrade": "「全国各地的特产」作宾语后置定语 本句结构简单，主体即一个使役句。唯一要安放的是 全国各地的特产——译为 specialties from all over the country，用介词短语 from all over the country 作 specialties 的后置定语，不要前 置堆成 all-over-the-country specialties。",
-          "grammar": "主谓一致 主语核心是单数 the development，谓语用第三人称单数 enables / makes（不是 enable）。注 意别被后面的 of the logistics industry 带偏成复数。 时态 回指全篇基调用一般现在时 enables，陈述现在仍然成立的事实。 单复数 「特产」不止一种，用复数 specialties。 冠词 特指物流业这一行业，用 the logistics industry；特指全国，用 the country。",
-          "target": "The development of the logistics industry makes it easy for people to taste specialties from all over the country."
+          "trunk": "主干：发展使人们能够品尝（development enables people to taste）（主语策略：原句主语） 中文「A 使 B 做某事」是典型的「使役」结构，物流业 (logistics industry)的发展使人们很容易品尝到中主语是「物流业的发展」the development of the logistics industry，谓语用 enables / makes it easy for，宾语是「人们」people，再带 to taste。主干一立，使役关系就清楚了。",
+          "downgrade": "「全国各地的特产」作宾语后置定语本句结构简单，主体即一个使役句。唯一要安放的是全国各地的特产——译为 specialties from all over the country，用介词短语 from all over the country 作 specialties 的后置定语，不要前置堆成 all-over-the-country specialties。",
+          "grammar": "主谓一致主语核心是单数 the development，谓语用第三人称单数 enables / makes（不是 enable）。注意别被后面的 of the logistics industry 带偏成复数。 时态回指全篇基调用一般现在时 enables，陈述现在仍然成立的事实。 单复数 「特产」不止一种，用复数 specialties。 冠词特指物流业这一行业，用 the logistics industry；特指全国，用 the country。",
+          "target": "The development of the logistics industry makes it easy for people to taste specialties from all over the country.",
+          "zh": "物流业 (logistics industry)的发展使人们很容易品尝到全国各地的特产。"
         },
         {
-          "trunk": "主干：改善提供保障（improvement provides a guarantee）（主语策略：原句主语） 本句主语是 食品质量与饮食结构的改善the improvement in food quality and diet structure， 谓语「提供了……保障」provides a strong guarantee。毫无疑问作评注性状语 Undoubtedly 放 句首；为增进人们健康作目的，挂在 guarantee 之后。",
-          "downgrade": "「毫无疑问」前置状语；「为增进健康」用 for 介词短语 毫无疑问降级为句首独立状语 Undoubtedly,；为增进人们健康降级为介词短语 for improving people's health 作目的状语，挂在 a strong guarantee 之后，而不是另起句子。整句仍是一个清 晰的简单句主干 + 修饰。",
-          "grammar": "时态 虽然中文带「提供了」的「了」，但此处陈述的是一个持续成立的普遍结论，回指全篇基调用一般 现在时 provides，而非过去时。 主谓一致与单复数 主语核心是单数 the improvement，谓语用 provides；「保障」可数、单数用 a strong guarantee（加 a）。 介词搭配 「…的改善」用 improvement in（in 表方面）；「为增进健康」用 for improving；「提供保 障」provide a guarantee。 用词准确 「有力的保障」译 a strong / solid guarantee；「增进健康」译 improve / promote people's health，避免中式的 add health。",
-          "target": "Undoubtedly, the improvement in food quality and diet structure provides a strong guarantee for improving people's health."
+          "trunk": "主干：改善提供保障（improvement provides a guarantee）（主语策略：原句主语） 本句主语是食品质量与饮食结构的改善the improvement in food quality and diet structure， 谓语「提供了……保障」provides a strong guarantee。毫无疑问作评注性状语 Undoubtedly 放句首；为增进人们健康作目的，挂在 guarantee 之后。",
+          "downgrade": "「毫无疑问」前置状语；「为增进健康」用 for 介词短语毫无疑问降级为句首独立状语 Undoubtedly,；为增进人们健康降级为介词短语 for improving people's health 作目的状语，挂在 a strong guarantee 之后，而不是另起句子。整句仍是一个清晰的简单句主干 + 修饰。",
+          "grammar": "时态虽然中文带「提供了」的「了」，但此处陈述的是一个持续成立的普遍结论，回指全篇基调用一般现在时 provides，而非过去时。 主谓一致与单复数主语核心是单数 the improvement，谓语用 provides；「保障」可数、单数用 a strong guarantee（加 a）。 介词搭配 「…的改善」用 improvement in（in 表方面）；「为增进健康」用 for improving；「提供保障」provide a guarantee。 用词准确 「有力的保障」译 a strong / solid guarantee；「增进健康」译 improve / promote people's health，避免中式的 add health。",
+          "target": "Undoubtedly, the improvement in food quality and diet structure provides a strong guarantee for improving people's health.",
+          "zh": "毫无疑问，食品质量与饮食结构的改善为增进人们健康提供了有力的保障。"
         }
       ]
     },
@@ -6232,28 +6245,32 @@
       "reference": "The siheyuan is a traditional Chinese residential building, characterized by houses built on the four sides of a courtyard, enclosing it in the middle. It is usually warm in winter and cool in summer, providing a comfortable environment that is especially suitable for large families. There are various types of siheyuan across China, among which the ones in Beijing are the most typical. Nowadays, with the development of modern cities, traditional siheyuan have gradually decreased; however, owing to their unique architectural style, they remain of great significance to the inheritance of Chinese culture and the study of Chinese history.",
       "sentences": [
         {
-          "trunk": "四合院是一种传统住宅建筑（主语策略：原句主语） 中文已有明确主语「四合院」，核心判断动词是「是」，故主干直接定为 The siheyuan is a traditional Chinese residential building（主 siheyuan + 系动词 is + 表语 a traditional residential building）。引 四合院(siheyuan)是中国一种传统的住宅建筑 提为主干，后面「其特 点是…」整块都是对它的补充说明，先不进主干。",
-          "downgrade": "用 characterized by 收编特点从句 主干之外有一大块 其特点是房屋建造在一个院子的四周，将院子合围在中间，若照中文直译成 its characteristic is that... 会显得啰嗦中式。更地道的降级办法是把它改写成过去分词短语 characterized by houses built on four sides of a courtyard，挂在主干后作状语；「将院子合 围在中间」是前面布局的自然结果，用现在分词 enclosing the courtyard in the middle 接上， 避免再起一句。",
-          "grammar": "时态 回指全篇基调，客观介绍用一般现在时，is，不要用过去时。 冠词与单复数 泛指这一类建筑，可用 The siheyuan 作类指，或用复数 Siheyuan are…；表语 a traditional residential building 是单数可数名词，必须带不定冠词 a。 单复数 「房屋」建在四周不止一间，译 houses 用复数；「一个院子」是单数特指，a courtyard。 介词搭配 「在院子的四周」用 on four sides of a courtyard；「在中间」用 in the middle，介词不要漏。",
-          "target": "The siheyuan is a traditional Chinese residential building, characterized by houses built on the four sides of a courtyard, enclosing it in the middle."
+          "trunk": "四合院是一种传统住宅建筑（主语策略：原句主语） 中文已有明确主语「四合院」，核心判断动词是「是」，故主干直接定为 The siheyuan is a traditional Chinese residential building（主 siheyuan + 系动词 is + 表语 a traditional residential building）。引四合院(siheyuan)是中国一种传统的住宅建筑提为主干，后面「其特点是…」整块都是对它的补充说明，先不进主干。",
+          "downgrade": "用 characterized by 收编特点从句主干之外有一大块其特点是房屋建造在一个院子的四周，将院子合围在中间，若照中文直译成 its characteristic is that... 会显得啰嗦中式。更地道的降级办法是把它改写成过去分词短语 characterized by houses built on four sides of a courtyard，挂在主干后作状语；「将院子合围在中间」是前面布局的自然结果，用现在分词 enclosing the courtyard in the middle 接上， 避免再起一句。",
+          "grammar": "时态回指全篇基调，客观介绍用一般现在时，is，不要用过去时。 冠词与单复数泛指这一类建筑，可用 The siheyuan 作类指，或用复数 Siheyuan are…；表语 a traditional residential building 是单数可数名词，必须带不定冠词 a。 单复数 「房屋」建在四周不止一间，译 houses 用复数；「一个院子」是单数特指，a courtyard。 介词搭配 「在院子的四周」用 on four sides of a courtyard；「在中间」用 in the middle，介词不要漏。",
+          "target": "The siheyuan is a traditional Chinese residential building, characterized by houses built on the four sides of a courtyard, enclosing it in the middle.",
+          "zh": "四合院(siheyuan)是中国一种传统的住宅建筑，其特点是房屋建造在一个院子的四周，将院子合围在中间。"
         },
         {
-          "trunk": "四合院冬暖夏凉（主语策略：原句主语） 主语仍是「四合院」，承前可用代词 It 承接。本句中文是三个并列的状态描述，核心落在「冬暖夏 凉、环境舒适」，主干定为 It is warm in winter and cool in summer（主 It + 系动词 is + 并列 表语）。引 四合院通常冬暖夏凉 作主干来源。",
-          "downgrade": "舒适并列、适合居住降级为分词 「环境舒适」与「冬暖夏凉」是并列状态，用 and comfortable 接上即可。尤其适合大家庭居住 不另起一句，改写成现在分词短语 making it especially suitable for large families 作结果状语挂 在后面，体现「正因冬暖夏凉舒适，所以适合大家庭住」的因果。",
-          "grammar": "时态 通常性、习惯性的特征，回指基调用一般现在时 is。 副词与表达 「通常」用 usually 置于 be 动词后；「冬暖夏凉」是中文四字格，拆成 warm in winter and cool in summer 两组对仗，不要生造单词。 单复数 「大家庭」指多个这样的家庭，用复数 large families；「尤其」用 especially。",
-          "target": "It is usually warm in winter and cool in summer, providing a comfortable environment that is especially suitable for large families."
+          "trunk": "四合院冬暖夏凉（主语策略：原句主语） 主语仍是「四合院」，承前可用代词 It 承接。本句中文是三个并列的状态描述，核心落在「冬暖夏凉、环境舒适」，主干定为 It is warm in winter and cool in summer（主 It + 系动词 is + 并列表语）。引四合院通常冬暖夏凉作主干来源。",
+          "downgrade": "舒适并列、适合居住降级为分词 「环境舒适」与「冬暖夏凉」是并列状态，用 and comfortable 接上即可。尤其适合大家庭居住不另起一句，改写成现在分词短语 making it especially suitable for large families 作结果状语挂在后面，体现「正因冬暖夏凉舒适，所以适合大家庭住」的因果。",
+          "grammar": "时态通常性、习惯性的特征，回指基调用一般现在时 is。 副词与表达 「通常」用 usually 置于 be 动词后；「冬暖夏凉」是中文四字格，拆成 warm in winter and cool in summer 两组对仗，不要生造单词。 单复数 「大家庭」指多个这样的家庭，用复数 large families；「尤其」用 especially。",
+          "target": "It is usually warm in winter and cool in summer, providing a comfortable environment that is especially suitable for large families.",
+          "zh": "四合院通常冬暖夏凉，环境舒适，尤其适合大家庭居住。"
         },
         {
-          "trunk": "存在多种类型（主语策略：There be） 「四合院有多种类型」表「存在」，最贴切的英文结构是 There be。主干定为 There are various types of siheyuan across China（存在 + various types + 地点状语）。引 四合院在中国各地 有多种类型，用 There be 把「有多种类型」译出存在感，比直译 Siheyuan has many types 更 地道。",
-          "downgrade": "最典型从句降级为定语从句 其中以北京的四合院最为典型 里的「其中」承接前面的「多种类型」，用 among which 引导的非 限定性定语从句 among which the ones in Beijing are the most typical 挂在主句后，既接住 「其中」又避免另起一句重复主语。",
-          "grammar": "时态 陈述客观分布现状，用一般现在时 are。 单复数 「多种类型」用复数 various types；故 There 后接 are 而非 is。 最高级 「最为典型」用最高级 the most typical，前面别漏定冠词 the。 介词搭配 「在中国各地」用 across China 或 throughout China；「北京的四合院」用 the ones / those in Beijing。",
-          "target": "There are various types of siheyuan across China, among which the ones in Beijing are the most typical."
+          "trunk": "存在多种类型（主语策略：There be） 「四合院有多种类型」表「存在」，最贴切的英文结构是 There be。主干定为 There are various types of siheyuan across China（存在 + various types + 地点状语）。引四合院在中国各地有多种类型，用 There be 把「有多种类型」译出存在感，比直译 Siheyuan has many types 更地道。",
+          "downgrade": "最典型从句降级为定语从句其中以北京的四合院最为典型里的「其中」承接前面的「多种类型」，用 among which 引导的非限定性定语从句 among which the ones in Beijing are the most typical 挂在主句后，既接住 「其中」又避免另起一句重复主语。",
+          "grammar": "时态陈述客观分布现状，用一般现在时 are。 单复数 「多种类型」用复数 various types；故 There 后接 are 而非 is。 最高级 「最为典型」用最高级 the most typical，前面别漏定冠词 the。 介词搭配 「在中国各地」用 across China 或 throughout China；「北京的四合院」用 the ones / those in Beijing。",
+          "target": "There are various types of siheyuan across China, among which the ones in Beijing are the most typical.",
+          "zh": "四合院在中国各地有多种类型，其中以北京的四合院最为典型。"
         },
         {
-          "trunk": "四合院减少但意义重大（主语策略：原句主语） 这是「但」连接的转折复句，有两个主干。前半 传统的四合院已逐渐减少：主语 traditional siheyuan，谓语 have gradually decreased；后半 四合院…具有重要意义：主语 they/siheyuan，谓语 是 are of great significance / play an important role。整句用 but / however 把两个主干连成转折关系。",
-          "downgrade": "时间、伴随、原因状语各就各位 三个修饰成分分别降级安放：如今 译时间状语 Nowadays 置句首；随着现代城市的发展 用介词短 语 with the development of modern cities 作伴随状语；因其独特的建筑风格 用 due to / because of its unique architectural style 作原因状语，挂在后半句前。对中国文化的传承和中国 历史的研究 用并列介词宾语 the inheritance of Chinese culture and the study of Chinese history 接在 significance 之后。",
+          "trunk": "四合院减少但意义重大（主语策略：原句主语） 这是「但」连接的转折复句，有两个主干。前半传统的四合院已逐渐减少：主语 traditional siheyuan，谓语 have gradually decreased；后半四合院…具有重要意义：主语 they/siheyuan，谓语是 are of great significance / play an important role。整句用 but / however 把两个主干连成转折关系。",
+          "downgrade": "时间、伴随、原因状语各就各位三个修饰成分分别降级安放：如今译时间状语 Nowadays 置句首；随着现代城市的发展用介词短语 with the development of modern cities 作伴随状语；因其独特的建筑风格用 due to / because of its unique architectural style 作原因状语，挂在后半句前。对中国文化的传承和中国历史的研究用并列介词宾语 the inheritance of Chinese culture and the study of Chinese history 接在 significance 之后。",
           "grammar": "时态 「已逐渐减少」表已发生且延续至今的变化，偏离基调用现在完成时 have gradually decreased / declined；后半「具有重要意义」是当下事实，回到一般现在时 are。 单复数与主谓一致 traditional siheyuan 视作复数群体，谓语用 have；后半 they are of great significance。 介词搭配 「具有重要意义」用 be of great significance to 或 play an important role in；「对…的传承」 the inheritance of，「对…的研究」the study of，介词 to / of / in 不要混。 用词 「独特的建筑风格」译 unique architectural style，architectural 是形容词形式，别误用名词 architecture 作定语。",
-          "target": "Nowadays, with the development of modern cities, traditional siheyuan have gradually decreased; however, owing to their unique architectural style, they remain of great significance to the inheritance of Chinese culture and the study of Chinese history."
+          "target": "Nowadays, with the development of modern cities, traditional siheyuan have gradually decreased; however, owing to their unique architectural style, they remain of great significance to the inheritance of Chinese culture and the study of Chinese history.",
+          "zh": "如今，随着现代城市的发展，传统的四合院已逐渐减少，但因其独特的建筑风格，四合院对中国文化的传承和中国历史的研究具有重要意义。"
         }
       ]
     },
@@ -8246,34 +8263,39 @@
       "reference": "The lunar calendar originated in China thousands of years ago and was formulated based on the movements of the sun and the moon. For a long time, it has played an important role in agricultural production and people's daily life. In the past, ancient people recorded dates and arranged farm work according to the lunar calendar, in order to make the most effective use of natural resources and climatic conditions, thereby improving the yield and quality of crops. The dates of China's traditional festivals, such as the Spring Festival and the Mid-Autumn Festival, are based on the lunar calendar. As an important part of traditional Chinese culture, the lunar calendar is still widely used today.",
       "sentences": [
         {
-          "trunk": "农历作主语，起源于作谓语（主语策略：原句主语） 中文已有明确主语「农历」，直接作英文主语 The lunar calendar。核心动词是 起源于数千年前的 中国 的「起源于」，定谓语为 originated in，宾语是 China。主干立成 The lunar calendar originated in China thousands of years ago。后半 根据太阳和月亮的运行规律制定 不是新主 语，而是对农历「怎么被制定」的补充说明，留给降级处理。",
-          "downgrade": "制定一句转被动分词作伴随 根据太阳和月亮的运行规律制定 这半句的逻辑主语仍是农历，但农历是「被制定」的，故转被动， 并降级为过去分词短语 formulated based on the movements of the sun and the moon，挂在 主干后面作补充说明，避免照中文用 and 再起一句平铺。「运行规律」译 the movements / the patterns of movement 即可，不必死抠「规律」一词。",
-          "grammar": "时态 「起源于数千年前」是已完成的来历，偏离全篇现在时基调，用一般过去时 originated；分词 formulated 表被动、不计时态。 语态 根据太阳和月亮的运行规律制定 中农历是被制定的，必须用被动（formulated／was formulated），切勿写成农历自己 formulate。 单复数 「太阳和月亮」是天体唯一物，前面加定冠词 the sun and the moon；「运行规律」可数化为复 数 movements 或用 the movement，二者皆可。",
-          "target": "The lunar calendar originated in China thousands of years ago and was formulated based on the movements of the sun and the moon."
+          "trunk": "农历作主语，起源于作谓语（主语策略：原句主语） 中文已有明确主语「农历」，直接作英文主语 The lunar calendar。核心动词是起源于数千年前的中国的「起源于」，定谓语为 originated in，宾语是 China。主干立成 The lunar calendar originated in China thousands of years ago。后半根据太阳和月亮的运行规律制定不是新主语，而是对农历「怎么被制定」的补充说明，留给降级处理。",
+          "downgrade": "制定一句转被动分词作伴随根据太阳和月亮的运行规律制定这半句的逻辑主语仍是农历，但农历是「被制定」的，故转被动， 并降级为过去分词短语 formulated based on the movements of the sun and the moon，挂在主干后面作补充说明，避免照中文用 and 再起一句平铺。「运行规律」译 the movements / the patterns of movement 即可，不必死抠「规律」一词。",
+          "grammar": "时态 「起源于数千年前」是已完成的来历，偏离全篇现在时基调，用一般过去时 originated；分词 formulated 表被动、不计时态。 语态根据太阳和月亮的运行规律制定中农历是被制定的，必须用被动（formulated／was formulated），切勿写成农历自己 formulate。 单复数 「太阳和月亮」是天体唯一物，前面加定冠词 the sun and the moon；「运行规律」可数化为复数 movements 或用 the movement，二者皆可。",
+          "target": "The lunar calendar originated in China thousands of years ago and was formulated based on the movements of the sun and the moon.",
+          "zh": "农历 (the lunar calendar) 起源于数千年前的中国，根据太阳和月亮的运行规律制定。"
         },
         {
-          "trunk": "农历作主语，发挥作用作谓语（主语策略：原句主语） 主语仍是 农历（已起源过，可用 it 承接前句），核心动作是 发挥着重要作用，定谓语宾语为 has played／plays an important role。主干为 The lunar calendar has played an important role。「长期以来」是时间状语，「在农业生产和人们日常生活中」是范围状语，都留作修饰。",
-          "downgrade": "状语用副词与介词短语安放 长期以来 译为 For a long time 放句首，或用现在完成时体现「长期持续」；在农业生产和人们日 常生活中 用 in 引出的并列名词短语 in agricultural production and people's daily life 接在 role 之后。本句结构不复杂，无需起从句，把两个状语各自安放到位即可。",
-          "grammar": "时态 长期以来 强调从过去持续到现在，宜用现在完成时 has played 呼应「长期」；若理解为客观长期 事实，用一般现在时 plays 亦可，两者都对，但选定后须前后逻辑自洽。 冠词 play 后面的 role 前要加不定冠词，写成 an important role（important 以元音开头用 an），漏 冠词是常见硬伤。 单复数 「农业生产」agricultural production 为不可数，不加复数；「日常生活」daily life 同样用单 数，前加 people's。",
-          "target": "For a long time, the lunar calendar has played an important role in agricultural production and people's daily life."
+          "trunk": "农历作主语，发挥作用作谓语（主语策略：原句主语） 主语仍是农历（已起源过，可用 it 承接前句），核心动作是发挥着重要作用，定谓语宾语为 has played／plays an important role。主干为 The lunar calendar has played an important role。「长期以来」是时间状语，「在农业生产和人们日常生活中」是范围状语，都留作修饰。",
+          "downgrade": "状语用副词与介词短语安放长期以来译为 For a long time 放句首，或用现在完成时体现「长期持续」；在农业生产和人们日常生活中用 in 引出的并列名词短语 in agricultural production and people's daily life 接在 role 之后。本句结构不复杂，无需起从句，把两个状语各自安放到位即可。",
+          "grammar": "时态长期以来强调从过去持续到现在，宜用现在完成时 has played 呼应「长期」；若理解为客观长期事实，用一般现在时 plays 亦可，两者都对，但选定后须前后逻辑自洽。 冠词 play 后面的 role 前要加不定冠词，写成 an important role（important 以元音开头用 an），漏冠词是常见硬伤。 单复数 「农业生产」agricultural production 为不可数，不加复数；「日常生活」daily life 同样用单数，前加 people's。",
+          "target": "For a long time, the lunar calendar has played an important role in agricultural production and people's daily life.",
+          "zh": "长期以来，农历在农业生产和人们日常生活中发挥着重要作用。"
         },
         {
-          "trunk": "古人作主语，记录与安排作并列谓语（主语策略：原句主语） 主语是 古人，译 The ancient people／Ancient Chinese people。核心动作是 记录日期、安排农 活 两个并列动词，定谓语为 recorded dates and arranged farm work。主干立成 Ancient people recorded dates and arranged farm work according to the lunar calendar。后半「以 便…」是目的，留给降级。",
-          "downgrade": "目的句用不定式，再降一层分词 以便最有效地利用自然资源和气候条件 是目的状语，用 (in order) to 引出：to make the most effective use of natural resources and climatic conditions。其后 提高农作物的产量和质量 是 「利用资源」带来的进一步结果，可降为现在分词短语 thereby improving the yield and quality of crops，挂在目的状语后，避免再用一个 and 平铺。「依据农历」用介词短语 according to the lunar calendar 安放。",
-          "grammar": "时态 本句讲 古人 过去的做法，偏离现在时基调，谓语用一般过去时 recorded、arranged。 单复数 「日期」不止一个→dates 复数；「自然资源」natural resources 习惯用复数；「农作物」crops 复数；「产量和质量」yield、quality 为不可数，保持单数。 介词搭配 「依据／根据」农历用 according to；「利用」用 make use of 或 make the most of；「农作物 的产量」用 the yield of crops，of 表所属。",
-          "target": "Ancient people recorded dates and arranged farm work according to the lunar calendar, in order to make the most effective use of natural resources and climatic conditions, thereby improving the yield and quality of crops."
+          "trunk": "古人作主语，记录与安排作并列谓语（主语策略：原句主语） 主语是古人，译 The ancient people／Ancient Chinese people。核心动作是记录日期、安排农活两个并列动词，定谓语为 recorded dates and arranged farm work。主干立成 Ancient people recorded dates and arranged farm work according to the lunar calendar。后半「以便…」是目的，留给降级。",
+          "downgrade": "目的句用不定式，再降一层分词以便最有效地利用自然资源和气候条件是目的状语，用 (in order) to 引出：to make the most effective use of natural resources and climatic conditions。其后提高农作物的产量和质量是 「利用资源」带来的进一步结果，可降为现在分词短语 thereby improving the yield and quality of crops，挂在目的状语后，避免再用一个 and 平铺。「依据农历」用介词短语 according to the lunar calendar 安放。",
+          "grammar": "时态本句讲古人过去的做法，偏离现在时基调，谓语用一般过去时 recorded、arranged。 单复数 「日期」不止一个→dates 复数；「自然资源」natural resources 习惯用复数；「农作物」crops 复数；「产量和质量」yield、quality 为不可数，保持单数。 介词搭配 「依据／根据」农历用 according to；「利用」用 make use of 或 make the most of；「农作物的产量」用 the yield of crops，of 表所属。",
+          "target": "Ancient people recorded dates and arranged farm work according to the lunar calendar, in order to make the most effective use of natural resources and climatic conditions, thereby improving the yield and quality of crops.",
+          "zh": "古人依据农历记录日期、安排农活，以便最有效地利用自然资源和气候条件，提高农作物的产量和质量。"
         },
         {
-          "trunk": "传统节日的日期作主语，基于作谓语（主语策略：原句主语） 主语是 中国的春节、中秋节等传统节日的日期，中心词是「日期」，译 The dates of China's traditional festivals。核心动作是 基于农历 的「基于」，定谓语为 are based on，宾语是 the lunar calendar。主干立成 The dates of ... traditional festivals are based on the lunar calendar。「春节、中秋节」作举例修饰中心词。",
-          "downgrade": "举例用 such as 作插入定语 春节、中秋节等 是对「传统节日」的举例，用 such as the Spring Festival and the Mid- Autumn Festival 作插入成分，放在 traditional festivals 之后；「中国的」作定语用 China's 或 Chinese 置于 traditional festivals 之前。本句主干简单，只需把举例和定语安放妥当即可。",
-          "grammar": "时态 讲节日日期与农历的固定关系，是客观事实，回指全篇基调用一般现在时 are based on。 主谓一致 主语中心词是复数 the dates，谓语 be 动词须用 are（are based on），不能受邻近的 festivals 或单数 calendar 干扰写成 is。 单复数与专名 「日期」多个→dates 复数；「节日」复数 festivals；专名 the Spring Festival、the Mid- Autumn Festival 须沿用 glossary 定法，首字母大写、连字符不漏。",
-          "target": "The dates of China's traditional festivals, such as the Spring Festival and the Mid- Autumn Festival, are based on the lunar calendar."
+          "trunk": "传统节日的日期作主语，基于作谓语（主语策略：原句主语） 主语是中国的春节、中秋节等传统节日的日期，中心词是「日期」，译 The dates of China's traditional festivals。核心动作是基于农历的「基于」，定谓语为 are based on，宾语是 the lunar calendar。主干立成 The dates of ... traditional festivals are based on the lunar calendar。「春节、中秋节」作举例修饰中心词。",
+          "downgrade": "举例用 such as 作插入定语春节、中秋节等是对「传统节日」的举例，用 such as the Spring Festival and the Mid- Autumn Festival 作插入成分，放在 traditional festivals 之后；「中国的」作定语用 China's 或 Chinese 置于 traditional festivals 之前。本句主干简单，只需把举例和定语安放妥当即可。",
+          "grammar": "时态讲节日日期与农历的固定关系，是客观事实，回指全篇基调用一般现在时 are based on。 主谓一致主语中心词是复数 the dates，谓语 be 动词须用 are（are based on），不能受邻近的 festivals 或单数 calendar 干扰写成 is。 单复数与专名 「日期」多个→dates 复数；「节日」复数 festivals；专名 the Spring Festival、the Mid- Autumn Festival 须沿用 glossary 定法，首字母大写、连字符不漏。",
+          "target": "The dates of China's traditional festivals, such as the Spring Festival and the Mid- Autumn Festival, are based on the lunar calendar.",
+          "zh": "中国的春节、中秋节等传统节日的日期都基于农历。"
         },
         {
-          "trunk": "农历作主语，是作系动词（主语策略：原句主语） 主语仍是 农历（可用 it 承接前文），前半 农历是中国传统文化的重要组成部分 是典型主系表，谓 语 is、表语 an important part of traditional Chinese culture，主干立成 The lunar calendar is an important part of ...。后半 当今依然广为使用 没有新主语，逻辑主语还是农历且是被使用，留 给降级处理。",
-          "downgrade": "后半转被动并列谓语 当今依然广为使用 的逻辑主语是农历、且农历是「被使用」，故转被动 is still widely used today，与前半 is 构成并列谓语，用 and 连接：is an important part of ... and is still widely used today。也可拆成 which is still widely used 定语从句，但并列谓语更简洁。",
-          "grammar": "时态 讲农历今日的地位与使用现状，是当前事实，回指全篇基调用一般现在时 is、is used。 语态 当今依然广为使用 农历是被使用的对象→用被动 is widely used，不可写成农历自己 use。 副词与搭配 「广为」用 widely 修饰 used；「依然」用 still；「当今」用 today／nowadays 作时间状语置于 句末。an important part 的不定冠词 an 不可漏。",
-          "target": "The lunar calendar is an important part of traditional Chinese culture and is still widely used today."
+          "trunk": "农历作主语，是作系动词（主语策略：原句主语） 主语仍是农历（可用 it 承接前文），前半农历是中国传统文化的重要组成部分是典型主系表，谓语 is、表语 an important part of traditional Chinese culture，主干立成 The lunar calendar is an important part of ...。后半当今依然广为使用没有新主语，逻辑主语还是农历且是被使用，留给降级处理。",
+          "downgrade": "后半转被动并列谓语当今依然广为使用的逻辑主语是农历、且农历是「被使用」，故转被动 is still widely used today，与前半 is 构成并列谓语，用 and 连接：is an important part of ... and is still widely used today。也可拆成 which is still widely used 定语从句，但并列谓语更简洁。",
+          "grammar": "时态讲农历今日的地位与使用现状，是当前事实，回指全篇基调用一般现在时 is、is used。 语态当今依然广为使用农历是被使用的对象→用被动 is widely used，不可写成农历自己 use。 副词与搭配 「广为」用 widely 修饰 used；「依然」用 still；「当今」用 today／nowadays 作时间状语置于句末。an important part 的不定冠词 an 不可漏。",
+          "target": "The lunar calendar is an important part of traditional Chinese culture and is still widely used today.",
+          "zh": "农历是中国传统文化的重要组成部分，当今依然广为使用。"
         }
       ]
     },
@@ -10290,34 +10312,39 @@
       "reference": "The Chinese character \"Fu\" means happiness and good fortune, and is one of the most commonly used auspicious symbols in traditional Chinese culture. People usually write a large character \"Fu\" on red paper, expressing their wish for family happiness, social stability and national prosperity. Pasting the character \"Fu\" during the Spring Festival is a long-standing folk custom. To celebrate the Spring Festival, every household pastes the character \"Fu\" on doors or walls, expressing their longing for a happy life and their expectation for a better future. Sometimes people also paste the character \"Fu\" upside down to indicate that happiness and good fortune have arrived.",
       "sentences": [
         {
-          "trunk": "福字 means... and is one of...（一个主语带两个并列谓语）（主语策略：原句主语） 中文 \"福\"字 (the character fu)表示幸福和好运,是中国传统文化中最常用的吉祥(auspicious) 符号 之一 主语很明确就是\"福字\"，它后面挂了两件事：\"表示…\"和\"是…之一\"。所以英文主干立成 The Chinese character \"Fu\" means happiness and good fortune, and is one of the most... auspicious symbols，一个主语 the character \"Fu\"，用 and 连两个并列谓语 means 和 is。",
-          "downgrade": "\"最常用的吉祥符号之一\"→ one of the most + 最高级 + 复数名词 \"…之一\"是中文最高频的结构，英文固定译 one of the + 形容词最高级 + 复数名词：最常用的吉 祥(auspicious) 符号之一 → one of the most commonly used auspicious symbols。\"中国传统 文化中\"是范围状语，降级成介词短语 in traditional Chinese culture 后置。整句不必拆分，一句 简单句就装得下。",
-          "grammar": "时态 回指全篇基调用一般现在时：means、is 都用现在时，因为这是\"福字\"一直成立的含义，不是过去 某次。 单复数 符号之一 → one of the ... symbols，symbols 必须复数；主语 the character \"Fu\" 是单数第三人 称，所以谓语用 means / is（不是 mean / are）。 冠词 特指汉语里那个独一无二的福字，用定冠词 the character \"Fu\"；\"最常用的…之一\"前的 the 也不 能漏：one of the most...。",
-          "target": "The Chinese character \"Fu\" means happiness and good fortune, and is one of the most commonly used auspicious symbols in traditional Chinese culture."
+          "trunk": "福字 means... and is one of...（一个主语带两个并列谓语）（主语策略：原句主语） 中文 \"福\"字 (the character fu)表示幸福和好运,是中国传统文化中最常用的吉祥(auspicious) 符号之一主语很明确就是\"福字\"，它后面挂了两件事：\"表示…\"和\"是…之一\"。所以英文主干立成 The Chinese character \"Fu\" means happiness and good fortune, and is one of the most... auspicious symbols，一个主语 the character \"Fu\"，用 and 连两个并列谓语 means 和 is。",
+          "downgrade": "\"最常用的吉祥符号之一\"→ one of the most + 最高级 + 复数名词 \"…之一\"是中文最高频的结构，英文固定译 one of the + 形容词最高级 + 复数名词：最常用的吉祥(auspicious) 符号之一 → one of the most commonly used auspicious symbols。\"中国传统文化中\"是范围状语，降级成介词短语 in traditional Chinese culture 后置。整句不必拆分，一句简单句就装得下。",
+          "grammar": "时态回指全篇基调用一般现在时：means、is 都用现在时，因为这是\"福字\"一直成立的含义，不是过去某次。 单复数符号之一 → one of the ... symbols，symbols 必须复数；主语 the character \"Fu\" 是单数第三人称，所以谓语用 means / is（不是 mean / are）。 冠词特指汉语里那个独一无二的福字，用定冠词 the character \"Fu\"；\"最常用的…之一\"前的 the 也不能漏：one of the most...。",
+          "target": "The Chinese character \"Fu\" means happiness and good fortune, and is one of the most commonly used auspicious symbols in traditional Chinese culture.",
+          "zh": "汉语中的 \"福\"字 (the character fu)表示幸福和好运,是中国传统文化中最常用的吉祥(auspicious) 符号之一。"
         },
         {
-          "trunk": "People write a big character \"Fu\" on red paper（人们 写 福字）（主语策略：原句主语） 中文 人们通常将一个大大的福字写在红纸上 主语是\"人们\"，核心动作是\"写\"，对象是\"福字\"。主干 立成 People usually write a large character \"Fu\" on red paper。后半 寓意期盼家庭幸福、社会 安定、国家昌盛 不是新主干，而是对前半的解释，要降级处理。",
-          "downgrade": "\"寓意期盼…\"→ 现在分词 expressing... 作伴随状语 寓意期盼家庭幸福、社会安定、国家昌盛 是\"写福字\"这个动作所表达的愿望，降级成现在分词短语 expressing their wish for... 挂在主干后；三个并列名词\"家庭幸福、社会安定、国家昌盛\"统一译 成 \"adj.+n.\" 名词短语并列：family happiness, social stability and national prosperity，用 wish for 引出。这样避免照中文\"寓意、期盼\"逐字堆成两层动词。",
-          "grammar": "时态 通常 提示这是习惯性动作，回指基调用一般现在时 write，并配 usually。 冠词与单复数 \"一个大大的福字\"特指一个，用不定冠词 a large character \"Fu\"；red paper 作材料是不可数名 词，不加 a、不加 s。 搭配 \"写在…上\"用 write... on red paper（介词 on）；\"期盼\"用名词搭配 wish for / hope for 引出愿 望对象，比硬译动词更顺。",
-          "target": "People usually write a large character \"Fu\" on red paper, expressing their wish for family happiness, social stability and national prosperity."
+          "trunk": "People write a big character \"Fu\" on red paper（人们写福字）（主语策略：原句主语） 中文人们通常将一个大大的福字写在红纸上主语是\"人们\"，核心动作是\"写\"，对象是\"福字\"。主干立成 People usually write a large character \"Fu\" on red paper。后半寓意期盼家庭幸福、社会安定、国家昌盛不是新主干，而是对前半的解释，要降级处理。",
+          "downgrade": "\"寓意期盼…\"→ 现在分词 expressing... 作伴随状语寓意期盼家庭幸福、社会安定、国家昌盛是\"写福字\"这个动作所表达的愿望，降级成现在分词短语 expressing their wish for... 挂在主干后；三个并列名词\"家庭幸福、社会安定、国家昌盛\"统一译成 \"adj.+n.\" 名词短语并列：family happiness, social stability and national prosperity，用 wish for 引出。这样避免照中文\"寓意、期盼\"逐字堆成两层动词。",
+          "grammar": "时态通常提示这是习惯性动作，回指基调用一般现在时 write，并配 usually。 冠词与单复数 \"一个大大的福字\"特指一个，用不定冠词 a large character \"Fu\"；red paper 作材料是不可数名词，不加 a、不加 s。 搭配 \"写在…上\"用 write... on red paper（介词 on）；\"期盼\"用名词搭配 wish for / hope for 引出愿望对象，比硬译动词更顺。",
+          "target": "People usually write a large character \"Fu\" on red paper, expressing their wish for family happiness, social stability and national prosperity.",
+          "zh": "人们通常将一个大大的福字写在红纸上, 寓意期盼家庭幸福、社会安定、国家昌盛。"
         },
         {
-          "trunk": "Pasting the character \"Fu\"... is a custom（贴福字 是 习俗）（主语策略：原句主语） 中文 春节贴福字是民间由来已久的习俗 是个判断句\"A 是 B\"：主语 A=\"贴福字\"这件事，谓语 =\"是\"，表语 B=\"由来已久的习俗\"。\"贴福字\"这个动作要当主语，英文用动名词 Pasting the character \"Fu\"。主干立成 Pasting the character \"Fu\" during the Spring Festival is a long- standing folk custom。",
-          "downgrade": "\"春节\"\"民间\"\"由来已久\"全降级成修饰 本句是简单判断句，主干外的成分各就各位即可：春节 降级成时间状语 during the Spring Festival 接在主语后；民间、由来已久 都降级成表语前的形容词定语 a long-standing folk custom。无需拆句、无需从句。",
-          "grammar": "时态 回指基调用一般现在时 is——这是当下仍成立的习俗，不是过去的事。\"由来已久\"靠形容词 long- standing 表达，不必为它改成完成时。 主谓一致 主语是动名词短语 Pasting...（视作单数），谓语用 is，不是 are。 冠词 \"一种习俗\"译 a long-standing folk custom，custom 可数、泛指一种，用不定冠词 a；the Spring Festival 是约定俗成的专名，固定带 the。",
-          "target": "Pasting the character \"Fu\" during the Spring Festival is a long-standing folk custom."
+          "trunk": "Pasting the character \"Fu\"... is a custom（贴福字是习俗）（主语策略：原句主语） 中文春节贴福字是民间由来已久的习俗是个判断句\"A 是 B\"：主语 A=\"贴福字\"这件事，谓语 =\"是\"，表语 B=\"由来已久的习俗\"。\"贴福字\"这个动作要当主语，英文用动名词 Pasting the character \"Fu\"。主干立成 Pasting the character \"Fu\" during the Spring Festival is a long- standing folk custom。",
+          "downgrade": "\"春节\"\"民间\"\"由来已久\"全降级成修饰本句是简单判断句，主干外的成分各就各位即可：春节降级成时间状语 during the Spring Festival 接在主语后；民间、由来已久都降级成表语前的形容词定语 a long-standing folk custom。无需拆句、无需从句。",
+          "grammar": "时态回指基调用一般现在时 is——这是当下仍成立的习俗，不是过去的事。\"由来已久\"靠形容词 long- standing 表达，不必为它改成完成时。 主谓一致主语是动名词短语 Pasting...（视作单数），谓语用 is，不是 are。 冠词 \"一种习俗\"译 a long-standing folk custom，custom 可数、泛指一种，用不定冠词 a；the Spring Festival 是约定俗成的专名，固定带 the。",
+          "target": "Pasting the character \"Fu\" during the Spring Festival is a long-standing folk custom.",
+          "zh": "春节贴福字是民间由来已久的习俗。"
         },
         {
-          "trunk": "every household pastes the character \"Fu\" on doors or walls（家家户户 贴 福字）（主语 策略：原句主语） 中文 家家户户都会将福字贴在门上或墙上 主语\"家家户户\"，核心动作\"贴\"，对象\"福字\"。主干立成 every household pastes the character \"Fu\" on doors or walls。句首 为了欢庆春节 是目的状 语、句尾 表达对幸福生活的向往、对美好未来的期待 是用意，都不是主干，要降级。",
-          "downgrade": "头\"为了\"→To...不定式；尾\"表达\"→expressing分词 为了欢庆春节 降级成目的状语 To celebrate the Spring Festival 放句首；表达对幸福生活的向 往、对美好未来的期待 降级成现在分词 expressing their longing for a happy life and their expectation for a better future 挂句尾；两处并列\"向往、期待\"用 their longing for... and their expectation for... 平行结构译出。整句一主句 + 前后各一个修饰，不平铺成流水句。",
-          "grammar": "时态 都会 表习惯性，回指基调用一般现在时 pastes，不必硬译成 will。 主谓一致 \"家家户户\" 用 every household（every + 单数名词），谓语第三人称单数 pastes；后面物主代 词为统一可用 their（指 households/people），或主语改 all households 用 paste。本句选 every household... pastes... 时主谓须配单数。 单复数与搭配 \"门上或墙上\"门、墙不止一处，用复数 on doors or walls；\"对…的向往/期待\"搭配用 longing for / expectation for（介词 for）。",
-          "target": "To celebrate the Spring Festival, every household pastes the character \"Fu\" on doors or walls, expressing their longing for a happy life and their expectation for a better future."
+          "trunk": "every household pastes the character \"Fu\" on doors or walls（家家户户贴福字）（主语策略：原句主语） 中文家家户户都会将福字贴在门上或墙上主语\"家家户户\"，核心动作\"贴\"，对象\"福字\"。主干立成 every household pastes the character \"Fu\" on doors or walls。句首为了欢庆春节是目的状语、句尾表达对幸福生活的向往、对美好未来的期待是用意，都不是主干，要降级。",
+          "downgrade": "头\"为了\"→To...不定式；尾\"表达\"→expressing分词为了欢庆春节降级成目的状语 To celebrate the Spring Festival 放句首；表达对幸福生活的向往、对美好未来的期待降级成现在分词 expressing their longing for a happy life and their expectation for a better future 挂句尾；两处并列\"向往、期待\"用 their longing for... and their expectation for... 平行结构译出。整句一主句 + 前后各一个修饰，不平铺成流水句。",
+          "grammar": "时态都会表习惯性，回指基调用一般现在时 pastes，不必硬译成 will。 主谓一致 \"家家户户\" 用 every household（every + 单数名词），谓语第三人称单数 pastes；后面物主代词为统一可用 their（指 households/people），或主语改 all households 用 paste。本句选 every household... pastes... 时主谓须配单数。 单复数与搭配 \"门上或墙上\"门、墙不止一处，用复数 on doors or walls；\"对…的向往/期待\"搭配用 longing for / expectation for（介词 for）。",
+          "target": "To celebrate the Spring Festival, every household pastes the character \"Fu\" on doors or walls, expressing their longing for a happy life and their expectation for a better future.",
+          "zh": "为了欢庆春节, 家家户户都会将福字贴在门上或墙上, 表达对幸福生活的向往、对美好未来的期待。"
         },
         {
-          "trunk": "people sometimes paste the character \"Fu\" upside down（人们 倒贴 福字）（主语策略： 原句主语） 中文 人们有时还将福字倒过来贴 主语\"人们\"，动作\"贴\"，方式\"倒过来\"。主干立成 People sometimes paste the character \"Fu\" upside down。后半 表示幸福已到、好运已到 是这个做法 的寓意，降级处理。",
-          "downgrade": "\"表示幸福已到\"→ to indicate that... 或 indicating... 表示幸福已到、好运已到 是\"倒贴\"这一做法的寓意，降级成现在分词 indicating that happiness and good fortune have arrived，或用不定式 to indicate that...。\"幸福已到、好运已到\"两 个并列，合并主语 happiness and good fortune 共用一个谓语 have arrived，不必重复两 遍 arrived。",
-          "grammar": "时态 主句 paste 跟基调用一般现在时；但\"幸福已到、好运已到\"含\"已经完成、到了\"的语义，这里偏离 基调用现在完成时 have arrived——这正是 globalPlan 里预留的\"已完成处偏离\"。 主谓一致 合并主语 happiness and good fortune 是两样、视作复数，谓语用 have arrived（不是 has）。 搭配 \"倒过来\"地道说法是 upside down；\"贴\"承接前文统一用 paste，不要换成别的词。",
-          "target": "Sometimes people also paste the character \"Fu\" upside down to indicate that happiness and good fortune have arrived."
+          "trunk": "people sometimes paste the character \"Fu\" upside down（人们倒贴福字）（主语策略： 原句主语） 中文人们有时还将福字倒过来贴主语\"人们\"，动作\"贴\"，方式\"倒过来\"。主干立成 People sometimes paste the character \"Fu\" upside down。后半表示幸福已到、好运已到是这个做法的寓意，降级处理。",
+          "downgrade": "\"表示幸福已到\"→ to indicate that... 或 indicating... 表示幸福已到、好运已到是\"倒贴\"这一做法的寓意，降级成现在分词 indicating that happiness and good fortune have arrived，或用不定式 to indicate that...。\"幸福已到、好运已到\"两个并列，合并主语 happiness and good fortune 共用一个谓语 have arrived，不必重复两遍 arrived。",
+          "grammar": "时态主句 paste 跟基调用一般现在时；但\"幸福已到、好运已到\"含\"已经完成、到了\"的语义，这里偏离基调用现在完成时 have arrived——这正是 globalPlan 里预留的\"已完成处偏离\"。 主谓一致合并主语 happiness and good fortune 是两样、视作复数，谓语用 have arrived（不是 has）。 搭配 \"倒过来\"地道说法是 upside down；\"贴\"承接前文统一用 paste，不要换成别的词。",
+          "target": "Sometimes people also paste the character \"Fu\" upside down to indicate that happiness and good fortune have arrived.",
+          "zh": "人们有时还将福字倒过来贴，表示幸福已到、好运已到。"
         }
       ]
     },
@@ -12298,34 +12325,39 @@
       "reference": "The Chinese government attaches great importance to environmental protection. In recent years, China has made remarkable progress in reducing air, water and soil pollution. To continuously improve people's living environment, China has taken a series of effective measures, including developing clean energy, improving public transportation, promoting shared bikes and implementing garbage classification. Thanks to these measures, both urban and rural areas in China are becoming greener and more beautiful. China also actively participates in international cooperation, making important contributions to global environmental protection.",
       "sentences": [
         {
-          "trunk": "主语中国政府+谓语重视+宾语环保（主语策略：原句主语） 中文已有明确主语 中国政府，直接作英文主语 The Chinese government；核心动词 重视 作谓语 attaches great importance to / values；宾语是 环境保护 → environmental protection。主干 即 The Chinese government attaches great importance to environmental protection。",
-          "downgrade": "本句即简单主谓宾，无需降级 全句只有一个动作 重视，没有额外的分句或修饰成分要安放，是天然的「主语+谓语+宾语」简单 句，直接成句即可。",
-          "grammar": "时态 回指全篇基调用一般现在时：陈述「中国政府一贯重视」这一持续事实，谓语用 attaches（第三人 称单数）。 主谓一致 主语 The Chinese government 是单数第三人称，谓语动词须加 s → attaches / values，别漏掉 这个 s。 搭配 「重视」的地道搭配是 attach importance to（to 后接名词）或直接用 value；用 attach 时勿丢 介词 to。",
-          "target": "The Chinese government attaches great importance to environmental protection."
+          "trunk": "主语中国政府+谓语重视+宾语环保（主语策略：原句主语） 中文已有明确主语中国政府，直接作英文主语 The Chinese government；核心动词重视作谓语 attaches great importance to / values；宾语是环境保护 → environmental protection。主干即 The Chinese government attaches great importance to environmental protection。",
+          "downgrade": "本句即简单主谓宾，无需降级全句只有一个动作重视，没有额外的分句或修饰成分要安放，是天然的「主语+谓语+宾语」简单句，直接成句即可。",
+          "grammar": "时态回指全篇基调用一般现在时：陈述「中国政府一贯重视」这一持续事实，谓语用 attaches（第三人称单数）。 主谓一致主语 The Chinese government 是单数第三人称，谓语动词须加 s → attaches / values，别漏掉这个 s。 搭配 「重视」的地道搭配是 attach importance to（to 后接名词）或直接用 value；用 attach 时勿丢介词 to。",
+          "target": "The Chinese government attaches great importance to environmental protection.",
+          "zh": "中国政府十分重视环境保护。"
         },
         {
-          "trunk": "主语中国+谓语取得+宾语显著成效（主语策略：原句主语） 主语是 中国 → China；核心动词 取得了 作谓语 has made / has achieved；宾语是 显著成效 → remarkable progress / great achievements。主干为 China has made remarkable progress。",
-          "downgrade": "近年来作状语＋在减少污染上作介词短语 近年来 降级为时间状语 In recent years 置于句首；在减少空气、水和土壤污染上 这层「在…方 面」降级为介词短语 in reducing air, water and soil pollution（in + 动名词），作 made progress 的范围状语挂到主干后。这样主干干净、修饰后置，不照中文一路平铺。",
-          "grammar": "时态 偏离基调改用现在完成时：近年来 配 取得了，是「过去到现在已经取得、且影响延续至今」，标 准用 has made / has achieved，不能用一般过去时 made。 名词并列 「空气、水和土壤污染」是三类污染共用一个 pollution → air, water and soil pollution，三个修 饰词并列、pollution 不可数不加 s。 搭配 「取得成效/进展」固定搭配 make progress（progress 不可数）或 achieve achievements；用 make progress 时 progress 前不加 a、不加 s。",
-          "target": "In recent years, China has made remarkable progress in reducing air, water and soil pollution."
+          "trunk": "主语中国+谓语取得+宾语显著成效（主语策略：原句主语） 主语是中国 → China；核心动词取得了作谓语 has made / has achieved；宾语是显著成效 → remarkable progress / great achievements。主干为 China has made remarkable progress。",
+          "downgrade": "近年来作状语＋在减少污染上作介词短语近年来降级为时间状语 In recent years 置于句首；在减少空气、水和土壤污染上这层「在…方面」降级为介词短语 in reducing air, water and soil pollution（in + 动名词），作 made progress 的范围状语挂到主干后。这样主干干净、修饰后置，不照中文一路平铺。",
+          "grammar": "时态偏离基调改用现在完成时：近年来配取得了，是「过去到现在已经取得、且影响延续至今」，标准用 has made / has achieved，不能用一般过去时 made。 名词并列 「空气、水和土壤污染」是三类污染共用一个 pollution → air, water and soil pollution，三个修饰词并列、pollution 不可数不加 s。 搭配 「取得成效/进展」固定搭配 make progress（progress 不可数）或 achieve achievements；用 make progress 时 progress 前不加 a、不加 s。",
+          "target": "In recent years, China has made remarkable progress in reducing air, water and soil pollution.",
+          "zh": "近年来,中国在减少空气、水和土壤污染上取得了显著成效。"
         },
         {
-          "trunk": "主语中国+谓语采取+宾语一系列措施（主语策略：原句主语） 主语是 中国 → China；核心动词 采取了 作谓语 has taken / has adopted；宾语是 一系列有效措 施 → a series of effective measures。主干为 China has taken a series of effective measures。「为了…」与「包括…」都不进主干。",
-          "downgrade": "目的状语＋including引出的并列动名词列举 为了不断改善人们的生活环境 降级为目的状语 To continuously improve people's living environment 置于句首；后面 包括大力发展清洁能源,改善公共交通,推广共享单车,实施垃圾分类 用 including 引出，四个动作并列改写成四个动名词短语 developing clean energy, improving public transportation, promoting shared bikes and implementing garbage classification， 作 measures 的同位/补充说明，而不是写成四个并列句子。",
-          "grammar": "时态 采取了 是已完成并影响至今，用现在完成时 has taken；与第2句的 has made 保持一致。 非谓语一致 including 后四个动作必须同为动名词且形式整齐：developing / improving / promoting / implementing，不可混入 to develop 或原形 develop。 单复数 measures 是可数复数（一系列措施）→ measures 加 s；shared bikes 表泛指用复数；clean energy、public transportation、garbage classification 均不可数，不加 s。",
-          "target": "To continuously improve people's living environment, China has taken a series of effective measures, including developing clean energy, improving public transportation, promoting shared bikes and implementing garbage classification."
+          "trunk": "主语中国+谓语采取+宾语一系列措施（主语策略：原句主语） 主语是中国 → China；核心动词采取了作谓语 has taken / has adopted；宾语是一系列有效措施 → a series of effective measures。主干为 China has taken a series of effective measures。「为了…」与「包括…」都不进主干。",
+          "downgrade": "目的状语＋including引出的并列动名词列举为了不断改善人们的生活环境降级为目的状语 To continuously improve people's living environment 置于句首；后面包括大力发展清洁能源,改善公共交通,推广共享单车,实施垃圾分类用 including 引出，四个动作并列改写成四个动名词短语 developing clean energy, improving public transportation, promoting shared bikes and implementing garbage classification， 作 measures 的同位/补充说明，而不是写成四个并列句子。",
+          "grammar": "时态采取了是已完成并影响至今，用现在完成时 has taken；与第2句的 has made 保持一致。 非谓语一致 including 后四个动作必须同为动名词且形式整齐：developing / improving / promoting / implementing，不可混入 to develop 或原形 develop。 单复数 measures 是可数复数（一系列措施）→ measures 加 s；shared bikes 表泛指用复数；clean energy、public transportation、garbage classification 均不可数，不加 s。",
+          "target": "To continuously improve people's living environment, China has taken a series of effective measures, including developing clean energy, improving public transportation, promoting shared bikes and implementing garbage classification.",
+          "zh": "为了不断改善人们的生活环境,中国采取了一系列有效措施,包括大力发展清洁能源,改善公共交通,推广共享单车,实施垃圾分类。"
         },
         {
-          "trunk": "主语城市和农村+谓语正在变绿变美（主语策略：原句主语） 主语是 中国的城市和农村 → China's cities and rural areas；正在绿起来、美起来 是「正在变得 更绿更美」，谓语用系动词 are becoming + 表语 greener and more beautiful。主干为 China's cities and rural areas are becoming greener and more beautiful。",
-          "downgrade": "通过这些措施作介词短语＋两个表语并列 通过这些措施 降级为介词短语 Thanks to / Through these measures 置于句首作方式状语，顺带 承接上一句；绿起来、美起来 两个变化合并为并列表语 greener and more beautiful，共用一个 系动词 are becoming，不必拆成两句。",
-          "grammar": "时态 正在 明确表「此刻正在进行的变化」，用现在进行时 are becoming，这是本句正当偏离一般现在 时基调之处。 比较级 「绿起来、美起来」表程度加深：green → greener（短词加 er），beautiful → more beautiful （长词加 more），别写成 more greener 之类双重比较。 主谓一致 主语 cities and rural areas 是复数，系动词用 are，不用 is。",
-          "target": "Thanks to these measures, both urban and rural areas in China are becoming greener and more beautiful."
+          "trunk": "主语城市和农村+谓语正在变绿变美（主语策略：原句主语） 主语是中国的城市和农村 → China's cities and rural areas；正在绿起来、美起来是「正在变得更绿更美」，谓语用系动词 are becoming + 表语 greener and more beautiful。主干为 China's cities and rural areas are becoming greener and more beautiful。",
+          "downgrade": "通过这些措施作介词短语＋两个表语并列通过这些措施降级为介词短语 Thanks to / Through these measures 置于句首作方式状语，顺带承接上一句；绿起来、美起来两个变化合并为并列表语 greener and more beautiful，共用一个系动词 are becoming，不必拆成两句。",
+          "grammar": "时态正在明确表「此刻正在进行的变化」，用现在进行时 are becoming，这是本句正当偏离一般现在时基调之处。 比较级 「绿起来、美起来」表程度加深：green → greener（短词加 er），beautiful → more beautiful （长词加 more），别写成 more greener 之类双重比较。 主谓一致主语 cities and rural areas 是复数，系动词用 are，不用 is。",
+          "target": "Thanks to these measures, both urban and rural areas in China are becoming greener and more beautiful.",
+          "zh": "通过这些措施,中国的城市和农村正在绿起来、美起来。"
         },
         {
-          "trunk": "主语中国+谓语参与国际合作（主语策略：原句主语） 主语是 中国 → China；本句有两个动作 参与 和 做出了，选第一个 积极参与国际合作 作主干谓语 actively participates in international cooperation；第二个动作降级处理。主干为 China actively participates in international cooperation。",
-          "downgrade": "做出重要贡献降级为现在分词状语 第二个动作 为全球环境保护做出了重要贡献 降级为现在分词短语 making important contributions to global environmental protection，作伴随/结果状语挂在主干后；其中「为… 做出贡献」用 make contributions to。这样两动作主次分明，而非并列堆砌。",
-          "grammar": "时态 主干 积极参与 是持续性事实，用一般现在时 participates（回归全篇基调）；分词 making 不带 时态，但其内含的 做出了 是已完成结果，分词形式 making contributions 不与主句时态冲突，自 然衔接。 主谓一致 主语 China 单数第三人称，主干谓语 participates 加 s。 搭配与单复数 「参与」用 participate in（勿丢 in）；「做出贡献」用 make contributions to，contribution 可数、贡献不止一项可用复数 contributions。",
-          "target": "China also actively participates in international cooperation, making important contributions to global environmental protection."
+          "trunk": "主语中国+谓语参与国际合作（主语策略：原句主语） 主语是中国 → China；本句有两个动作参与和做出了，选第一个积极参与国际合作作主干谓语 actively participates in international cooperation；第二个动作降级处理。主干为 China actively participates in international cooperation。",
+          "downgrade": "做出重要贡献降级为现在分词状语第二个动作为全球环境保护做出了重要贡献降级为现在分词短语 making important contributions to global environmental protection，作伴随/结果状语挂在主干后；其中「为… 做出贡献」用 make contributions to。这样两动作主次分明，而非并列堆砌。",
+          "grammar": "时态主干积极参与是持续性事实，用一般现在时 participates（回归全篇基调）；分词 making 不带时态，但其内含的做出了是已完成结果，分词形式 making contributions 不与主句时态冲突，自然衔接。 主谓一致主语 China 单数第三人称，主干谓语 participates 加 s。 搭配与单复数 「参与」用 participate in（勿丢 in）；「做出贡献」用 make contributions to，contribution 可数、贡献不止一项可用复数 contributions。",
+          "target": "China also actively participates in international cooperation, making important contributions to global environmental protection.",
+          "zh": "中国还积极参与国际合作,为全球环境保护做出了重要贡献。"
         }
       ]
     },
@@ -14326,28 +14358,32 @@
       "reference": "In recent years, China's new energy vehicle industry has developed rapidly. At present, China's annual output of new energy vehicles has reached nearly 10 million units, accounting for over 60% of the global market share, while its exports keep hitting new highs. To achieve this, the Chinese government, by increasing funding and providing policy guidance, encourages new energy vehicle enterprises to make technological innovations and continuously enhance the market competitiveness of their products. As a result, the development of this industry has not only powerfully boosted domestic economic growth, but also made positive contributions to the global use of new energy and environmental protection.",
       "sentences": [
         {
-          "trunk": "主语=产业，谓语=发展，方式=迅速（主语策略：原句主语） 中文已有明确主语 中国新能源汽车产业，直接作英文主语 China's new energy vehicle industry；核心动词 发展 作谓语 develop / grow；\"迅速\"作状语 rapidly。主干即 China's new energy vehicle industry has developed rapidly。",
-          "downgrade": "本就是简单句，无需降级 全句只有一个动作\"发展迅速\"，结构简单，主谓状一字排开即可，无需把任何成分降级成从句或非 谓语。只需把时间状语 近年来 译作 in recent years，按英文习惯置于句首或句末。",
-          "grammar": "时态 近年来 表示\"过去几年延续到现在\"的发展，最贴切的是现在完成时 has developed，强调\"至今已 经发展起来\"；若用一般现在时 develops rapidly 也可接受。和 in recent years 搭配时，现在完成 时最稳。 主谓一致 主语 industry 是单数第三人称，故助动词用 has（has developed），不是 have。",
-          "target": "In recent years, China's new energy vehicle industry has developed rapidly."
+          "trunk": "主语=产业，谓语=发展，方式=迅速（主语策略：原句主语） 中文已有明确主语中国新能源汽车产业，直接作英文主语 China's new energy vehicle industry；核心动词发展作谓语 develop / grow；\"迅速\"作状语 rapidly。主干即 China's new energy vehicle industry has developed rapidly。",
+          "downgrade": "本就是简单句，无需降级全句只有一个动作\"发展迅速\"，结构简单，主谓状一字排开即可，无需把任何成分降级成从句或非谓语。只需把时间状语近年来译作 in recent years，按英文习惯置于句首或句末。",
+          "grammar": "时态近年来表示\"过去几年延续到现在\"的发展，最贴切的是现在完成时 has developed，强调\"至今已经发展起来\"；若用一般现在时 develops rapidly 也可接受。和 in recent years 搭配时，现在完成时最稳。 主谓一致主语 industry 是单数第三人称，故助动词用 has（has developed），不是 have。",
+          "target": "In recent years, China's new energy vehicle industry has developed rapidly.",
+          "zh": "近年来，中国新能源汽车产业发展迅速。"
         },
         {
-          "trunk": "以\"年产量\"领起，三个分句各立主谓（主语策略：原句主语） 本句是三个并列信息：年产量、市场份额、出口量。可让 中国新能源汽车年产量 作首分句主语 China's annual output of new energy vehicles，谓语\"高达\" has reached；后两个分句 占全球 市场份额超过 60%、出口量不断创出新高 各自另立主谓，避免一个主语硬带三套谓语。",
-          "downgrade": "拆成主句+分词状语+独立分句 占全球市场份额超过 60% 与年产量是\"同一主体的伴随说明\"，可降级成现在分词状语 accounting for over 60% of the global market share 挂在主句后，避免再起一句重复主语；出口量不断创出 新高 主体换成\"出口量\"，另起一句 while exports keep hitting new highs，用 while 连接，而非 用 and 平铺三件事。",
-          "grammar": "时态 目前 标志现状，主体用一般现在时；\"已高达\"含\"已经达到\"语气，可用现在完成时 has reached， 与\"目前\"并不冲突。\"不断创出新高\"是持续状态，用一般现在时 keep hitting。 数字与单位 近千万辆 译作 nearly 10 million units（\"万\"换算成 million：千万=10 million；\"辆\"用 units 或 省略）。超过 60% 译 over 60% / more than 60%。注意\"近\"用 nearly/almost 修饰，别漏。 单复数 \"出口量\"取 exports（复数，泛指出口的货物总量）；market share 为不可数，前加 the global market share。 介词搭配 \"占……份额\"固定搭配 account for（accounting for over 60% of …），不是 occupy；\"创出新 高\"用 hit/reach new highs。",
-          "target": "At present, China's annual output of new energy vehicles has reached nearly 10 million units, accounting for over 60% of the global market share, while its exports keep hitting new highs."
+          "trunk": "以\"年产量\"领起，三个分句各立主谓（主语策略：原句主语） 本句是三个并列信息：年产量、市场份额、出口量。可让中国新能源汽车年产量作首分句主语 China's annual output of new energy vehicles，谓语\"高达\" has reached；后两个分句占全球市场份额超过 60%、出口量不断创出新高各自另立主谓，避免一个主语硬带三套谓语。",
+          "downgrade": "拆成主句+分词状语+独立分句占全球市场份额超过 60% 与年产量是\"同一主体的伴随说明\"，可降级成现在分词状语 accounting for over 60% of the global market share 挂在主句后，避免再起一句重复主语；出口量不断创出新高主体换成\"出口量\"，另起一句 while exports keep hitting new highs，用 while 连接，而非用 and 平铺三件事。",
+          "grammar": "时态目前标志现状，主体用一般现在时；\"已高达\"含\"已经达到\"语气，可用现在完成时 has reached， 与\"目前\"并不冲突。\"不断创出新高\"是持续状态，用一般现在时 keep hitting。 数字与单位近千万辆译作 nearly 10 million units（\"万\"换算成 million：千万=10 million；\"辆\"用 units 或省略）。超过 60% 译 over 60% / more than 60%。注意\"近\"用 nearly/almost 修饰，别漏。 单复数 \"出口量\"取 exports（复数，泛指出口的货物总量）；market share 为不可数，前加 the global market share。 介词搭配 \"占……份额\"固定搭配 account for（accounting for over 60% of …），不是 occupy；\"创出新高\"用 hit/reach new highs。",
+          "target": "At present, China's annual output of new energy vehicles has reached nearly 10 million units, accounting for over 60% of the global market share, while its exports keep hitting new highs.",
+          "zh": "目前，中国新能源汽车年产量已高达近千万辆，占全球市场份额超过 60%，出口量不断创出新高。"
         },
         {
-          "trunk": "主语=中国政府，主谓=政府 鼓励 企业（主语策略：原句主语） 中文主语明确为 中国政府，作英文主语 the Chinese government；核心动作是 鼓励新能源汽车 企业进行技术创新，用 encourage…to do 作主干谓语 encourages NEV enterprises to make technological innovations。",
-          "downgrade": "\"通过……\"作方式状语，\"不断提高竞争力\"作目的/结果 通过加大资金投入和政策引导 是方式，降级成介词短语 by increasing funding and providing policy guidance 作方式状语；不断提高产品在市场上的竞争力 是这一鼓励带来的目的/结果，降 级成不定式 to continuously enhance the market competitiveness of their products，而不是 再用 and 平接第三个谓语。",
-          "grammar": "时态 本句陈述政府一贯做法，回指全篇基调用一般现在时：encourages（主语 the government 单 数，动词加 s）。 主谓一致 主语 the Chinese government 视作单数，谓语 encourages 加 s；后接的 enterprises 是复数 （不止一家企业）。 单复数与冠词 \"企业\"泛指一类、不止一家，用复数 enterprises（不加 the）；\"技术创新\"译 technological innovation(s) 均可；\"产品\"用 their products 复数，their 指代企业。 介词搭配 \"通过……\"用 by + doing；\"加大投入\"用 increase funding / increase investment；\"政策引 导\"用 policy guidance。",
-          "target": "The Chinese government, by increasing funding and providing policy guidance, encourages new energy vehicle enterprises to make technological innovations and continuously enhance the market competitiveness of their products."
+          "trunk": "主语=中国政府，主谓=政府鼓励企业（主语策略：原句主语） 中文主语明确为中国政府，作英文主语 the Chinese government；核心动作是鼓励新能源汽车企业进行技术创新，用 encourage…to do 作主干谓语 encourages NEV enterprises to make technological innovations。",
+          "downgrade": "\"通过……\"作方式状语，\"不断提高竞争力\"作目的/结果通过加大资金投入和政策引导是方式，降级成介词短语 by increasing funding and providing policy guidance 作方式状语；不断提高产品在市场上的竞争力是这一鼓励带来的目的/结果，降级成不定式 to continuously enhance the market competitiveness of their products，而不是再用 and 平接第三个谓语。",
+          "grammar": "时态本句陈述政府一贯做法，回指全篇基调用一般现在时：encourages（主语 the government 单数，动词加 s）。 主谓一致主语 the Chinese government 视作单数，谓语 encourages 加 s；后接的 enterprises 是复数 （不止一家企业）。 单复数与冠词 \"企业\"泛指一类、不止一家，用复数 enterprises（不加 the）；\"技术创新\"译 technological innovation(s) 均可；\"产品\"用 their products 复数，their 指代企业。 介词搭配 \"通过……\"用 by + doing；\"加大投入\"用 increase funding / increase investment；\"政策引导\"用 policy guidance。",
+          "target": "The Chinese government, by increasing funding and providing policy guidance, encourages new energy vehicle enterprises to make technological innovations and continuously enhance the market competitiveness of their products.",
+          "zh": "中国政府通过加大资金投入和政策引导，鼓励新能源汽车企业进行技术创新，不断提高产品在市场上的竞争力。"
         },
         {
-          "trunk": "主语=产业的发展，谓语=推动/做出贡献（主语策略：原句主语） 中文主语为 中国新能源汽车产业的发展，作英文主语 The development of China's new energy vehicle industry；两个并列谓语 有力推动了国内经济发展 has powerfully boosted… 与 也为全 球新能源利用和环境保护做出了积极贡献 has also made positive contributions…，由 not only… but also… 关联。",
-          "downgrade": "\"不仅……也……\"对应 not only… but also… 中文 不仅……也…… 是典型递进并列，直接对应固定关联结构 not only… but (also)…，把两个谓 语 boosted… 和 made contributions… 分别接在 not only 与 but also 之后，无需拆成两句。",
-          "grammar": "时态 推动了、做出了 含\"已经……并产生影响\"的语气，用现在完成时 has boosted / has made，与全 篇现在时基调相容（表已发生且影响延续）。 主谓一致 主语中心词是 development（单数），故用 has，不是 have——别被后面 industry、economy 等名词带偏。 固定搭配 \"做出贡献\"固定搭配 make contributions to（介词 to 后接名词/动名词）；\"推动经济发展\"用 boost / promote economic development。 单复数 \"贡献\"用复数 contributions（搭配 positive contributions）；\"新能源利用\"the use of new energy；\"环境保护\"environmental protection（不可数，不加 s）。",
-          "target": "The development of China's new energy vehicle industry has not only powerfully boosted domestic economic growth, but also made positive contributions to the global use of new energy and environmental protection."
+          "trunk": "主语=产业的发展，谓语=推动/做出贡献（主语策略：原句主语） 中文主语为中国新能源汽车产业的发展，作英文主语 The development of China's new energy vehicle industry；两个并列谓语有力推动了国内经济发展 has powerfully boosted… 与也为全球新能源利用和环境保护做出了积极贡献 has also made positive contributions…，由 not only… but also… 关联。",
+          "downgrade": "\"不仅……也……\"对应 not only… but also… 中文不仅……也…… 是典型递进并列，直接对应固定关联结构 not only… but (also)…，把两个谓语 boosted… 和 made contributions… 分别接在 not only 与 but also 之后，无需拆成两句。",
+          "grammar": "时态推动了、做出了含\"已经……并产生影响\"的语气，用现在完成时 has boosted / has made，与全篇现在时基调相容（表已发生且影响延续）。 主谓一致主语中心词是 development（单数），故用 has，不是 have——别被后面 industry、economy 等名词带偏。 固定搭配 \"做出贡献\"固定搭配 make contributions to（介词 to 后接名词/动名词）；\"推动经济发展\"用 boost / promote economic development。 单复数 \"贡献\"用复数 contributions（搭配 positive contributions）；\"新能源利用\"the use of new energy；\"环境保护\"environmental protection（不可数，不加 s）。",
+          "target": "The development of China's new energy vehicle industry has not only powerfully boosted domestic economic growth, but also made positive contributions to the global use of new energy and environmental protection.",
+          "zh": "中国新能源汽车产业的发展不仅有力推动了国内经济发展，也为全球新能源利用和环境保护做出了积极贡献。"
         }
       ]
     },
@@ -16359,22 +16395,25 @@
       "reference": "The Mogao Grottoes Digital Exhibition Center, which opened in 2014, is an important part of the project for the protection and utilization of the Mogao Grottoes. The center adopts digital technology and multimedia means, enabling visitors to learn about the history and culture of the Mogao Grottoes and appreciate its artistic classics before they enter the caves. This will reduce the number of open caves, shorten the time visitors stay inside, and lessen the impact of visits on the Mogao Grottoes, so that this World Cultural Heritage site can be properly protected and used over the long term.",
       "sentences": [
         {
-          "trunk": "中心于2014年开放、是工程组成部分（主语策略：原句主语） 中文主语明确就是敦煌莫高窟 (Mogao Grottoes) 数字展示中心。这句其实有两层意思：\"开放启 用\"和\"是……组成部分\"。挑\"是……重要组成部分\"作主干（主系表：The Digital Exhibition Center is an important part of...），把\"于2014年开放启用\"降级处理；也可反过来。主语英文定为 The Mogao Grottoes Digital Exhibition Center。",
-          "downgrade": "开放启用降级为状语从句 把于2014年开放启用降级成时间/插入信息，有两种地道办法：① 用同位语或定语从句——The Center, which opened in 2014, is an important part...；② 拆成两个并列分句但用从属关系而非 纯 and。推荐用 which 引导的非限制性定语从句，既交代了开放时间，又让\"是……组成部分\"稳稳 作主干，避免写成 The Center opened in 2014 and is an important part 这种松散平接。",
-          "grammar": "时态 \"开放启用\"是2014年已完成的动作→用一般过去时 opened in 2014；主句\"是……组成部分\"是延 续至今的事实→用一般现在时 is。一句之内两个时态各有所指，不矛盾。 冠词 展示中心是特指的唯一机构→前面加定冠词 the；an important part 中\"重要组成部分\"是泛指其 中一个部分→用不定冠词 an（part 以元音音素开头前面用 a 不用 an？part 以辅音 /p/ 开头，故 是 an important 因 important 以元音开头）。 单复数 Grottoes 本身是\"洞窟\"的复数（grotto→grottoes），是约定俗成的专名一部分，照抄即可，不要 误写成单数 grotto。",
-          "target": "The Mogao Grottoes Digital Exhibition Center, which opened in 2014, is an important part of the project for the protection and utilization of the Mogao Grottoes."
+          "trunk": "中心于2014年开放、是工程组成部分（主语策略：原句主语） 中文主语明确就是敦煌莫高窟 (Mogao Grottoes) 数字展示中心。这句其实有两层意思：\"开放启用\"和\"是……组成部分\"。挑\"是……重要组成部分\"作主干（主系表：The Digital Exhibition Center is an important part of...），把\"于2014年开放启用\"降级处理；也可反过来。主语英文定为 The Mogao Grottoes Digital Exhibition Center。",
+          "downgrade": "开放启用降级为状语从句把于2014年开放启用降级成时间/插入信息，有两种地道办法：① 用同位语或定语从句——The Center, which opened in 2014, is an important part...；② 拆成两个并列分句但用从属关系而非纯 and。推荐用 which 引导的非限制性定语从句，既交代了开放时间，又让\"是……组成部分\"稳稳作主干，避免写成 The Center opened in 2014 and is an important part 这种松散平接。",
+          "grammar": "时态 \"开放启用\"是2014年已完成的动作→用一般过去时 opened in 2014；主句\"是……组成部分\"是延续至今的事实→用一般现在时 is。一句之内两个时态各有所指，不矛盾。 冠词展示中心是特指的唯一机构→前面加定冠词 the；an important part 中\"重要组成部分\"是泛指其中一个部分→用不定冠词 an（part 以元音音素开头前面用 a 不用 an？part 以辅音 /p/ 开头，故是 an important 因 important 以元音开头）。 单复数 Grottoes 本身是\"洞窟\"的复数（grotto→grottoes），是约定俗成的专名一部分，照抄即可，不要误写成单数 grotto。",
+          "target": "The Mogao Grottoes Digital Exhibition Center, which opened in 2014, is an important part of the project for the protection and utilization of the Mogao Grottoes.",
+          "zh": "敦煌莫高窟 (Mogao Grottoes) 数字展示中心于2014年开放启用, 是莫高窟保护利用工程的重要组成部分。"
         },
         {
-          "trunk": "中心采用技术，使游客能了解、鉴赏（主语策略：原句主语） 中文主语是展示中心。主干动词是\"采用\"——The center adopts digital technology and multimedia means。后面\"使游客……了解……鉴赏……\"是\"采用\"带来的结果，用 enable/allow 句 型挂接：...adopts..., enabling visitors to learn... and appreciate...。",
-          "downgrade": "使...降级为enable句型与现在分词 \"使游客进入洞窟参观之前就能了解莫高窟的历史文化, 鉴赏莫高窟的艺术经典\"整体是\"采用\"的结 果，用现在分词 enabling 引导作结果状语：enabling visitors to learn about the history and culture and appreciate the artistic classics。\"进入洞窟参观之前\"是时间，用 before 状语从句降 级：before they enter the caves。三个动作（了解、鉴赏）并列时，由 enable sb. to do 统辖： to learn... and appreciate...，共用一个 to。",
-          "grammar": "时态 回指全篇基调一般现在时：中心\"采用\"技术是现在持续的常态→adopts；时间状语从句 before they enter 也用现在时。 主谓一致 主语 The center 是第三人称单数→谓语用 adopts，别漏掉词尾 s。 介词搭配 \"了解某事物\"用 learn about/understand；\"鉴赏艺术\"用 appreciate（及物，直接跟宾语，不加 介词）。\"进入洞窟\"是 enter the caves，enter 及物不加 into。 单复数 \"游客\"泛指一类人→用复数 visitors，相应代词用 they；\"洞窟\"不止一个→caves 复数；\"艺术经 典\"是多件作品→the artistic classics 复数。",
-          "target": "The center adopts digital technology and multimedia means, enabling visitors to learn about the history and culture of the Mogao Grottoes and appreciate its artistic classics before they enter the caves."
+          "trunk": "中心采用技术，使游客能了解、鉴赏（主语策略：原句主语） 中文主语是展示中心。主干动词是\"采用\"——The center adopts digital technology and multimedia means。后面\"使游客……了解……鉴赏……\"是\"采用\"带来的结果，用 enable/allow 句型挂接：...adopts..., enabling visitors to learn... and appreciate...。",
+          "downgrade": "使...降级为enable句型与现在分词 \"使游客进入洞窟参观之前就能了解莫高窟的历史文化, 鉴赏莫高窟的艺术经典\"整体是\"采用\"的结果，用现在分词 enabling 引导作结果状语：enabling visitors to learn about the history and culture and appreciate the artistic classics。\"进入洞窟参观之前\"是时间，用 before 状语从句降级：before they enter the caves。三个动作（了解、鉴赏）并列时，由 enable sb. to do 统辖： to learn... and appreciate...，共用一个 to。",
+          "grammar": "时态回指全篇基调一般现在时：中心\"采用\"技术是现在持续的常态→adopts；时间状语从句 before they enter 也用现在时。 主谓一致主语 The center 是第三人称单数→谓语用 adopts，别漏掉词尾 s。 介词搭配 \"了解某事物\"用 learn about/understand；\"鉴赏艺术\"用 appreciate（及物，直接跟宾语，不加介词）。\"进入洞窟\"是 enter the caves，enter 及物不加 into。 单复数 \"游客\"泛指一类人→用复数 visitors，相应代词用 they；\"洞窟\"不止一个→caves 复数；\"艺术经典\"是多件作品→the artistic classics 复数。",
+          "target": "The center adopts digital technology and multimedia means, enabling visitors to learn about the history and culture of the Mogao Grottoes and appreciate its artistic classics before they enter the caves.",
+          "zh": "展示中心采用数字技术和多媒体展示手段, 使游客进入洞窟参观之前就能了解莫高窟的历史文化, 鉴赏莫高窟的艺术经典。"
         },
         {
-          "trunk": "这将减少数量、缩短时间、减轻影响（主语策略：原句主语） 中文主语是\"这\"（指代上句展示中心的做法），译为 This/This approach。主干是\"这将减 少……\"——This will reduce...，谓语\"减少\"\"缩短\"\"减轻\"是三个并列动作，共用主语 This will，用 reduce..., shorten..., and lessen... 三个动词并列。\"以使……\"是目的，单独降级。",
-          "downgrade": "以使...降级为so as to目的状语 前三项\"减少开放洞窟的数量, 缩短游客在洞窟内的逗留时间, 减轻参观对莫高窟造成的影响\"作并列 谓语。末尾以使这一世界文化遗产得到妥善保护、长久利用是目的，降级为目的状语：so that this World Cultural Heritage site can be properly protected and used for a long time， 或 so as to ensure...。\"参观造成的影响\"中\"参观造成的\"作定语：the impact of visits on the Mogao Grottoes。",
-          "grammar": "时态 \"这将……\"明确表对未来的预期/效果→用 will + 动词原形 reduce/shorten/lessen，这是基调一般 现在时之外的合理偏离。 语态 \"遗产得到妥善保护、长久利用\"——遗产是\"被保护、被利用\"的承受者，中文的\"得到\"提示这里要 用英文被动：can be properly protected and used。这是汉译英最易漏的点：中文不显的被动， 英文要显化。 单复数 \"开放洞窟的数量\"→the number of open caves（caves 复数）；\"逗留时间\"是不可数→the time visitors stay，不加复数。 介词搭配 \"参观对莫高窟造成的影响\"用 the impact of... on...（impact on 固定搭配）；\"减少……的数量\"用 reduce the number of...。",
-          "target": "This will reduce the number of open caves, shorten the time visitors stay inside, and lessen the impact of visits on the Mogao Grottoes, so that this World Cultural Heritage site can be properly protected and used over the long term."
+          "trunk": "这将减少数量、缩短时间、减轻影响（主语策略：原句主语） 中文主语是\"这\"（指代上句展示中心的做法），译为 This/This approach。主干是\"这将减少……\"——This will reduce...，谓语\"减少\"\"缩短\"\"减轻\"是三个并列动作，共用主语 This will，用 reduce..., shorten..., and lessen... 三个动词并列。\"以使……\"是目的，单独降级。",
+          "downgrade": "以使...降级为so as to目的状语前三项\"减少开放洞窟的数量, 缩短游客在洞窟内的逗留时间, 减轻参观对莫高窟造成的影响\"作并列谓语。末尾以使这一世界文化遗产得到妥善保护、长久利用是目的，降级为目的状语：so that this World Cultural Heritage site can be properly protected and used for a long time， 或 so as to ensure...。\"参观造成的影响\"中\"参观造成的\"作定语：the impact of visits on the Mogao Grottoes。",
+          "grammar": "时态 \"这将……\"明确表对未来的预期/效果→用 will + 动词原形 reduce/shorten/lessen，这是基调一般现在时之外的合理偏离。 语态 \"遗产得到妥善保护、长久利用\"——遗产是\"被保护、被利用\"的承受者，中文的\"得到\"提示这里要用英文被动：can be properly protected and used。这是汉译英最易漏的点：中文不显的被动， 英文要显化。 单复数 \"开放洞窟的数量\"→the number of open caves（caves 复数）；\"逗留时间\"是不可数→the time visitors stay，不加复数。 介词搭配 \"参观对莫高窟造成的影响\"用 the impact of... on...（impact on 固定搭配）；\"减少……的数量\"用 reduce the number of...。",
+          "target": "This will reduce the number of open caves, shorten the time visitors stay inside, and lessen the impact of visits on the Mogao Grottoes, so that this World Cultural Heritage site can be properly protected and used over the long term.",
+          "zh": "这将减少开放洞窟的数量, 缩短游客在洞窟内的逗留时间, 减轻参观对莫高窟造成的影响, 以使这一世界文化遗产得到妥善保护、长久利用。"
         }
       ]
     },
@@ -18372,34 +18411,39 @@
       "reference": "Yuan Longping, known as the father of hybrid rice, and his research team, overcoming numerous difficulties, developed a super hybrid rice. This technology has achieved great success recognized worldwide. With the application of this technology, the rice has stronger resistance to drought and disease and can adapt to different climates and soil conditions, and its yield can increase by 20 to 30 percent. In addition, super hybrid rice is rich in nutrition and tastes better. Currently, this technology has been widely applied in many countries, making great contributions to global food security.",
       "sentences": [
         {
-          "trunk": "主干 = 袁隆平和团队 + 研发出 + 超级杂交水稻（主语策略：原句主语） 中文核心动词是 研发出了一种超级杂交水稻，所以谓语取 developed，宾语 a super hybrid rice；主语是动作发出者 袁隆平和他的科研团队→Yuan Longping and his research team。中文 里「克服重重困难」也是个动词短语，但它从属于「研发」这个主事件，不该和它并列成第二个主 干谓语。",
-          "downgrade": "誉称降为定语、克服困难降为状语 把主干之外两块各自降级：① 被誉为\"杂交水稻(hybrid rice)之父\"的是修饰袁隆平的，降成过去分 词后置定语 known as the father of hybrid rice，紧贴 Yuan Longping；② 克服重重困难是「研 发」的伴随/方式，降成现在分词短语 overcoming numerous difficulties 作状语，挂在主句后。 这样一个主句带一个定语、一个状语，不再是三个动词平铺。",
-          "grammar": "时态 研发出是已完成的历史动作，偏离全篇现在时基调，用一般过去时 developed。研发出了的「了」 也提示动作已完成。 语态 「被誉为」是被动，但降级成定语后用过去分词 known as 表被动含义，无需写成完整被动从句 who is known as。 单复数与冠词 一种超级杂交水稻的「一种」→不定冠词 a，a super hybrid rice；father 作独一无二的称号，前 加定冠词 the father of hybrid rice。 搭配 「克服困难」固定搭配 overcome difficulties；「重重困难」用 numerous / many difficulties， 不要逐字译成 heavy difficulties。",
-          "target": "Yuan Longping, known as the father of hybrid rice, and his research team, overcoming numerous difficulties, developed a super hybrid rice."
+          "trunk": "主干 = 袁隆平和团队 + 研发出 + 超级杂交水稻（主语策略：原句主语） 中文核心动词是研发出了一种超级杂交水稻，所以谓语取 developed，宾语 a super hybrid rice；主语是动作发出者袁隆平和他的科研团队→Yuan Longping and his research team。中文里「克服重重困难」也是个动词短语，但它从属于「研发」这个主事件，不该和它并列成第二个主干谓语。",
+          "downgrade": "誉称降为定语、克服困难降为状语把主干之外两块各自降级：① 被誉为\"杂交水稻(hybrid rice)之父\"的是修饰袁隆平的，降成过去分词后置定语 known as the father of hybrid rice，紧贴 Yuan Longping；② 克服重重困难是「研发」的伴随/方式，降成现在分词短语 overcoming numerous difficulties 作状语，挂在主句后。 这样一个主句带一个定语、一个状语，不再是三个动词平铺。",
+          "grammar": "时态研发出是已完成的历史动作，偏离全篇现在时基调，用一般过去时 developed。研发出了的「了」 也提示动作已完成。 语态 「被誉为」是被动，但降级成定语后用过去分词 known as 表被动含义，无需写成完整被动从句 who is known as。 单复数与冠词一种超级杂交水稻的「一种」→不定冠词 a，a super hybrid rice；father 作独一无二的称号，前加定冠词 the father of hybrid rice。 搭配 「克服困难」固定搭配 overcome difficulties；「重重困难」用 numerous / many difficulties， 不要逐字译成 heavy difficulties。",
+          "target": "Yuan Longping, known as the father of hybrid rice, and his research team, overcoming numerous difficulties, developed a super hybrid rice.",
+          "zh": "被誉为\"杂交水稻(hybrid rice)之父\"的袁隆平和他的科研团队克服重重困难,研发出了一种超级杂交水稻。"
         },
         {
-          "trunk": "主干 = 这项技术 + 获得 + 巨大成功（主语策略：原句主语） 主语 这项技术→This technology，承接上句的超级杂交水稻；谓语 获得了→has achieved / achieved；宾语 巨大成功→great success。",
-          "downgrade": "举世公认降为定语修饰 success 举世公认的是修饰「成功」的，降成形容词作前置定语 worldwide-recognized success，或用 recognized worldwide 后置；本句结构简单，主干立好后只需把这一个修饰语挂到 success 上 即可。",
-          "grammar": "时态 「获得成功」是已取得并延续至今的结果，宜用现在完成时 has achieved，强调对现在的影响；用 一般过去时 achieved 亦可。这是合理偏离现在时基调的一处。 主谓一致 主语 This technology 是单数第三人称，完成时助动词用 has 不用 have。 单复数与冠词 success 在此表「一次成功（成就）」可数化，配 a great success；若视作抽象不可数则用 great success 不加冠词，二者均可，但需自洽。",
-          "target": "This technology has achieved great success recognized worldwide."
+          "trunk": "主干 = 这项技术 + 获得 + 巨大成功（主语策略：原句主语） 主语这项技术→This technology，承接上句的超级杂交水稻；谓语获得了→has achieved / achieved；宾语巨大成功→great success。",
+          "downgrade": "举世公认降为定语修饰 success 举世公认的是修饰「成功」的，降成形容词作前置定语 worldwide-recognized success，或用 recognized worldwide 后置；本句结构简单，主干立好后只需把这一个修饰语挂到 success 上即可。",
+          "grammar": "时态 「获得成功」是已取得并延续至今的结果，宜用现在完成时 has achieved，强调对现在的影响；用一般过去时 achieved 亦可。这是合理偏离现在时基调的一处。 主谓一致主语 This technology 是单数第三人称，完成时助动词用 has 不用 have。 单复数与冠词 success 在此表「一次成功（成就）」可数化，配 a great success；若视作抽象不可数则用 great success 不加冠词，二者均可，但需自洽。",
+          "target": "This technology has achieved great success recognized worldwide.",
+          "zh": "这项技术获得了举世公认的巨大成功。"
         },
         {
-          "trunk": "主干 = 水稻 + 抗旱抗病力更强（并列三个谓语）（主语策略：原句主语） 这句信息多，主语是 水稻→the rice，三个并列陈述共享它：抗旱抗病能力更强（has stronger resistance）、能适应不同的气候和土壤条件（can adapt to…）、产量可提高20-30%（其 yield can increase…）。主干先立「the rice has stronger resistance to drought and disease」。",
-          "downgrade": "状语前置 + 并列谓语 + 产量另起小主语 把三块安放好：① 通过这项技术的应用是方式状语，前置成 With the application of this technology；② 「抗旱抗病更强」「能适应气候土壤」两块同主语 the rice，用 and 连成并列谓 语 has stronger resistance… and can adapt to…；③ 产量可提高20-30%主语变成「产量」而非 「水稻」，单独起一个小分句 its yield can increase by 20 to 30 percent，用 and 接上或分号隔 开，避免和前面强行共用主语。",
-          "grammar": "时态 全句陈述技术带来的当前普遍效果，回指全篇基调用一般现在时：has、can adapt、can increase。 单复数与冠词 不同的气候和土壤条件→different climates and soil conditions，conditions 用复数表「各种条 件」；抗病的「病」泛指各类病害，disease 用不可数或 diseases 均可。 数字与百分比 产量可提高20-30%译为 increase by 20 to 30 percent。提高「幅度」用 increase by（不是 increase to「提高到」）；20-30% 写成 20 to 30 percent 或 20%-30%，区间用 to 连接。 搭配 「抗……能力」用 resistance to drought and disease（resistance 后接 to）；「适应……条件」 用 adapt to conditions。",
-          "target": "With the application of this technology, the rice has stronger resistance to drought and disease and can adapt to different climates and soil conditions, and its yield can increase by 20 to 30 percent."
+          "trunk": "主干 = 水稻 + 抗旱抗病力更强（并列三个谓语）（主语策略：原句主语） 这句信息多，主语是水稻→the rice，三个并列陈述共享它：抗旱抗病能力更强（has stronger resistance）、能适应不同的气候和土壤条件（can adapt to…）、产量可提高20-30%（其 yield can increase…）。主干先立「the rice has stronger resistance to drought and disease」。",
+          "downgrade": "状语前置 + 并列谓语 + 产量另起小主语把三块安放好：① 通过这项技术的应用是方式状语，前置成 With the application of this technology；② 「抗旱抗病更强」「能适应气候土壤」两块同主语 the rice，用 and 连成并列谓语 has stronger resistance… and can adapt to…；③ 产量可提高20-30%主语变成「产量」而非 「水稻」，单独起一个小分句 its yield can increase by 20 to 30 percent，用 and 接上或分号隔开，避免和前面强行共用主语。",
+          "grammar": "时态全句陈述技术带来的当前普遍效果，回指全篇基调用一般现在时：has、can adapt、can increase。 单复数与冠词不同的气候和土壤条件→different climates and soil conditions，conditions 用复数表「各种条件」；抗病的「病」泛指各类病害，disease 用不可数或 diseases 均可。 数字与百分比产量可提高20-30%译为 increase by 20 to 30 percent。提高「幅度」用 increase by（不是 increase to「提高到」）；20-30% 写成 20 to 30 percent 或 20%-30%，区间用 to 连接。 搭配 「抗……能力」用 resistance to drought and disease（resistance 后接 to）；「适应……条件」 用 adapt to conditions。",
+          "target": "With the application of this technology, the rice has stronger resistance to drought and disease and can adapt to different climates and soil conditions, and its yield can increase by 20 to 30 percent.",
+          "zh": "通过这项技术的应用,水稻抗旱抗病能力更强,能适应不同的气候和土壤条件,产量可提高20-30%。"
         },
         {
-          "trunk": "主干 = 超级杂交水稻 + is rich in nutrition + tastes better（主语策略：原句主语） 主语 超级杂交水稻→Super hybrid rice（或承接上文用 It）；两个并列陈述：营养丰富→is rich in nutrition / nutritious，口感更佳→tastes better。",
-          "downgrade": "两个并列表语用 and 连接 本句结构简单，两个陈述同主语，直接用 and 并成 is nutritious and tastes better 即可，无需进 一步降级。点明即可。",
-          "grammar": "时态 陈述水稻当前固有特性，用一般现在时 is、tastes，回指全篇基调。 主谓一致与第三人称单数 Super hybrid rice 视作不可数/单数，谓语 tastes 加 -s（第三人称单数），别漏掉这个 s。 搭配 「营养丰富」用 be rich in nutrition 或形容词 nutritious；「口感更佳」用 taste better，taste 此处是连系动词后接形容词 better，不用 well。",
-          "target": "Super hybrid rice is rich in nutrition and tastes better."
+          "trunk": "主干 = 超级杂交水稻 + is rich in nutrition + tastes better（主语策略：原句主语） 主语超级杂交水稻→Super hybrid rice（或承接上文用 It）；两个并列陈述：营养丰富→is rich in nutrition / nutritious，口感更佳→tastes better。",
+          "downgrade": "两个并列表语用 and 连接本句结构简单，两个陈述同主语，直接用 and 并成 is nutritious and tastes better 即可，无需进一步降级。点明即可。",
+          "grammar": "时态陈述水稻当前固有特性，用一般现在时 is、tastes，回指全篇基调。 主谓一致与第三人称单数 Super hybrid rice 视作不可数/单数，谓语 tastes 加 -s（第三人称单数），别漏掉这个 s。 搭配 「营养丰富」用 be rich in nutrition 或形容词 nutritious；「口感更佳」用 taste better，taste 此处是连系动词后接形容词 better，不用 well。",
+          "target": "Super hybrid rice is rich in nutrition and tastes better.",
+          "zh": "超级杂交水稻营养丰富,口感更佳。"
         },
         {
-          "trunk": "主干 = 这项技术 + has been widely applied（被动）（主语策略：转被动） 这项技术已经在许多国家得到广泛应用中，技术是被「应用」的承受者，「得到广泛应用」本身就 是被动语义→主语 This technology，谓语转被动 has been widely applied。后半 为全球粮食安 全做出了重大贡献主语仍是这项技术（主动），并列接上。",
-          "downgrade": "时间状语前置 + 被动主句 + 贡献作并列谓语 三块安放：① 目前时间状语前置 Currently / At present；② 被动主句 this technology has been widely applied in many countries；③ 为全球粮食安全做出了重大贡献与主句同主语，用 and 并成并列谓语 and has made great contributions to global food security，或改用现在分 词 making great contributions… 作结果状语，更显「应用→带来贡献」的因果。",
-          "grammar": "时态 目前+已经提示动作完成并延续到现在，用现在完成时：has been applied、has made。这是合 理偏离现在时基调处。 语态 「得到广泛应用」用被动 has been widely applied；副词 widely 放在 been 与 applied 之间。 搭配 「做出贡献」固定搭配 make a contribution / make contributions to sth；contribution 后接 to + 名词（to food security），别用 for。 术语 全球粮食安全→global food security，务必是 food security（粮食供给安全）不是 food safety （食品卫生安全）。",
-          "target": "Currently, this technology has been widely applied in many countries, making great contributions to global food security."
+          "trunk": "主干 = 这项技术 + has been widely applied（被动）（主语策略：转被动） 这项技术已经在许多国家得到广泛应用中，技术是被「应用」的承受者，「得到广泛应用」本身就是被动语义→主语 This technology，谓语转被动 has been widely applied。后半为全球粮食安全做出了重大贡献主语仍是这项技术（主动），并列接上。",
+          "downgrade": "时间状语前置 + 被动主句 + 贡献作并列谓语三块安放：① 目前时间状语前置 Currently / At present；② 被动主句 this technology has been widely applied in many countries；③ 为全球粮食安全做出了重大贡献与主句同主语，用 and 并成并列谓语 and has made great contributions to global food security，或改用现在分词 making great contributions… 作结果状语，更显「应用→带来贡献」的因果。",
+          "grammar": "时态目前+已经提示动作完成并延续到现在，用现在完成时：has been applied、has made。这是合理偏离现在时基调处。 语态 「得到广泛应用」用被动 has been widely applied；副词 widely 放在 been 与 applied 之间。 搭配 「做出贡献」固定搭配 make a contribution / make contributions to sth；contribution 后接 to + 名词（to food security），别用 for。 术语全球粮食安全→global food security，务必是 food security（粮食供给安全）不是 food safety （食品卫生安全）。",
+          "target": "Currently, this technology has been widely applied in many countries, making great contributions to global food security.",
+          "zh": "目前,这项技术已经在许多国家得到广泛应用,为全球粮食安全做出了重大贡献。"
         }
       ]
     },
@@ -20421,28 +20465,32 @@
       "reference": "In recent years, Northeast China has been vigorously developing its ice and snow resources. For example, Harbin has built the Ice and Snow World with strong local characteristics by making full use of its rich ice and snow resources, allowing tourists to experience the unique local folk culture while enjoying the beauty of ice and snow. Today, the once-feared land of ice and snow is attracting tourists from all directions and has become a popular tourist destination. Ice and snow tourism is making an increasingly great contribution to the local economic development.",
       "sentences": [
         {
-          "trunk": "东北地区(主)+开发(谓)+冰雪资源(宾)（主语策略：原句主语） 中文已有明确主语 中国东北地区，直接作英文主语 Northeast China；核心动词 开发 作谓语 develop；冰雪资源 作宾语 its ice and snow resources。主干即 Northeast China is vigorously developing its ice and snow resources。",
-          "downgrade": "时间状语+程度副词降级安放 主干外只有两个修饰成分：近年来 是时间状语，译成 In recent years 放句首；大力 是程度修饰， 译成副词 vigorously 放在谓语前。本句结构简单，不需要从句或非谓语，按\"状语归状语、副词贴 动词\"安放即可。",
-          "grammar": "时态 回指全篇基调，但本句\"正在大力开发\"强调当下持续进行，用现在进行时 is developing 比一般现 在时更贴 正在大力开发 的\"正在\"义；这是对基调的合理局部偏离。 单复数 resources 用复数：\"冰雪资源\"指成片、多种的资源，不可数化为单数会失\"丰富\"之意，统一用 ice and snow resources。 时间状语搭配 \"近年来\"固定搭配 in recent years（recent + years 复数），别误写成 in recent year 或 these years 单独成句。",
-          "target": "In recent years, Northeast China has been vigorously developing its ice and snow resources."
+          "trunk": "东北地区(主)+开发(谓)+冰雪资源(宾)（主语策略：原句主语） 中文已有明确主语中国东北地区，直接作英文主语 Northeast China；核心动词开发作谓语 develop；冰雪资源作宾语 its ice and snow resources。主干即 Northeast China is vigorously developing its ice and snow resources。",
+          "downgrade": "时间状语+程度副词降级安放主干外只有两个修饰成分：近年来是时间状语，译成 In recent years 放句首；大力是程度修饰， 译成副词 vigorously 放在谓语前。本句结构简单，不需要从句或非谓语，按\"状语归状语、副词贴动词\"安放即可。",
+          "grammar": "时态回指全篇基调，但本句\"正在大力开发\"强调当下持续进行，用现在进行时 is developing 比一般现在时更贴正在大力开发的\"正在\"义；这是对基调的合理局部偏离。 单复数 resources 用复数：\"冰雪资源\"指成片、多种的资源，不可数化为单数会失\"丰富\"之意，统一用 ice and snow resources。 时间状语搭配 \"近年来\"固定搭配 in recent years（recent + years 复数），别误写成 in recent year 或 these years 单独成句。",
+          "target": "In recent years, Northeast China has been vigorously developing its ice and snow resources.",
+          "zh": "近年来,中国东北地区正在大力开发冰雪资源。"
         },
         {
-          "trunk": "哈尔滨(主)+打造了(谓)+冰雪大世界(宾)（主语策略：原句主语） 本句最主要的动作是 打造，施动者 哈尔滨 作主语，核心宾语是 \"冰雪大世界\"。主干立为 Harbin has built the Ice and Snow World。\"利用丰富的冰雪资源\"和\"让游客……\"都不是主干，留到下一 步降级。",
-          "downgrade": "其余三个动作分别降级成状语/定语/从句 利用丰富的冰雪资源 降级成介词短语状语 by making use of its rich ice and snow resources； 极具地方特色的 降级成后置定语 with strong local characteristics（贴在 Ice and Snow World 后）；让游客在欣赏冰雪之美的同时也能体验当地独特的民俗文化 降级成 where 引导的定语从句 或 allowing… 非谓语，\"在……的同时\"用 while 连接 enjoying 与 experiencing 两个动作。整句 不照中文用 and 平铺，而是一主句套若干修饰。",
-          "grammar": "时态 \"打造了\"是已完成的动作（景区已建成并仍在运营），用现在完成时 has built，对全篇一般现在时 基调的合理偏离；从句内\"欣赏、体验\"是泛指经常性体验，用一般现在时 enjoy / experience。 单复数与冠词 tourists 用复数（泛指游客群体）；专名前 the Ice and Snow World 加定冠词 the（特指那一个 景区）；民俗文化 local folk culture 作不可数名词，不加 s。 介词搭配 \"利用\"用 by making use of / by using；\"在……的同时\"用 while + doing；\"体验……文化\"用 experience the culture，别搭 feel。 主谓一致 主语 Harbin 是单数第三人称，助动词用 has built；若用 allowing 非谓语则不涉及与主语数的一 致问题。",
-          "target": "For example, Harbin has built the Ice and Snow World with strong local characteristics by making full use of its rich ice and snow resources, allowing tourists to experience the unique local folk culture while enjoying the beauty of ice and snow."
+          "trunk": "哈尔滨(主)+打造了(谓)+冰雪大世界(宾)（主语策略：原句主语） 本句最主要的动作是打造，施动者哈尔滨作主语，核心宾语是 \"冰雪大世界\"。主干立为 Harbin has built the Ice and Snow World。\"利用丰富的冰雪资源\"和\"让游客……\"都不是主干，留到下一步降级。",
+          "downgrade": "其余三个动作分别降级成状语/定语/从句利用丰富的冰雪资源降级成介词短语状语 by making use of its rich ice and snow resources； 极具地方特色的降级成后置定语 with strong local characteristics（贴在 Ice and Snow World 后）；让游客在欣赏冰雪之美的同时也能体验当地独特的民俗文化降级成 where 引导的定语从句或 allowing… 非谓语，\"在……的同时\"用 while 连接 enjoying 与 experiencing 两个动作。整句不照中文用 and 平铺，而是一主句套若干修饰。",
+          "grammar": "时态 \"打造了\"是已完成的动作（景区已建成并仍在运营），用现在完成时 has built，对全篇一般现在时基调的合理偏离；从句内\"欣赏、体验\"是泛指经常性体验，用一般现在时 enjoy / experience。 单复数与冠词 tourists 用复数（泛指游客群体）；专名前 the Ice and Snow World 加定冠词 the（特指那一个景区）；民俗文化 local folk culture 作不可数名词，不加 s。 介词搭配 \"利用\"用 by making use of / by using；\"在……的同时\"用 while + doing；\"体验……文化\"用 experience the culture，别搭 feel。 主谓一致主语 Harbin 是单数第三人称，助动词用 has built；若用 allowing 非谓语则不涉及与主语数的一致问题。",
+          "target": "For example, Harbin has built the Ice and Snow World with strong local characteristics by making full use of its rich ice and snow resources, allowing tourists to experience the unique local folk culture while enjoying the beauty of ice and snow.",
+          "zh": "例如,哈尔滨利用丰富的冰雪资源打造了极具地方特色的\"冰雪大世界\",让游客在欣赏冰雪之美的同时也能体验当地独特的民俗文化。"
         },
         {
-          "trunk": "冰天雪地(主)+吸引着(谓)+游客(宾)（主语策略：原句主语） 主语是 冰天雪地（the icy and snowy land / world of ice and snow），核心谓语取 吸引着 译 is attracting，宾语 四面八方的游客 即 tourists from all over。\"曾令人畏惧的\"是修饰主语的定 语、\"成为旅游胜地\"是并列的结果，均留到下一步处理。",
-          "downgrade": "定语前置+结果并列降级 曾令人畏惧的 是\"过去曾……\"的定语，降级成 once-feared 前置定语或 which was once feared 定语从句修饰主语；成为深受欢迎的旅游胜地 降级成并列谓语 and has become a popular tourist destination，或用现在分词 becoming…。两处都挂到主语\"冰天雪地\"上，不另起一句。",
-          "grammar": "时态 \"如今正吸引着\"用现在进行时 is attracting 扣\"正\"义；\"成为旅游胜地\"已发生且持续，用现在完成 时 has become；定语\"曾令人畏惧\"指过去状态，用 once-feared 或 was once feared 带过去意 味。三处时态分别对应\"现在进行/已完成/过去\"，是有依据的差异而非随意飘。 今昔对比的措辞 \"曾令人畏惧\"译 once feared / once daunting，\"如今……吸引\"用 now / today 起头，靠 once… now… 显出今昔反差，别把\"曾\"漏译。 单复数与冠词 tourists 复数（四面八方的游客是群体）；a popular tourist destination 加不定冠词 a（成为\"一 处\"胜地，单数可数名词须带冠词）。",
-          "target": "Today, the once-feared land of ice and snow is attracting tourists from all directions and has become a popular tourist destination."
+          "trunk": "冰天雪地(主)+吸引着(谓)+游客(宾)（主语策略：原句主语） 主语是冰天雪地（the icy and snowy land / world of ice and snow），核心谓语取吸引着译 is attracting，宾语四面八方的游客即 tourists from all over。\"曾令人畏惧的\"是修饰主语的定语、\"成为旅游胜地\"是并列的结果，均留到下一步处理。",
+          "downgrade": "定语前置+结果并列降级曾令人畏惧的是\"过去曾……\"的定语，降级成 once-feared 前置定语或 which was once feared 定语从句修饰主语；成为深受欢迎的旅游胜地降级成并列谓语 and has become a popular tourist destination，或用现在分词 becoming…。两处都挂到主语\"冰天雪地\"上，不另起一句。",
+          "grammar": "时态 \"如今正吸引着\"用现在进行时 is attracting 扣\"正\"义；\"成为旅游胜地\"已发生且持续，用现在完成时 has become；定语\"曾令人畏惧\"指过去状态，用 once-feared 或 was once feared 带过去意味。三处时态分别对应\"现在进行/已完成/过去\"，是有依据的差异而非随意飘。 今昔对比的措辞 \"曾令人畏惧\"译 once feared / once daunting，\"如今……吸引\"用 now / today 起头，靠 once… now… 显出今昔反差，别把\"曾\"漏译。 单复数与冠词 tourists 复数（四面八方的游客是群体）；a popular tourist destination 加不定冠词 a（成为\"一处\"胜地，单数可数名词须带冠词）。",
+          "target": "Today, the once-feared land of ice and snow is attracting tourists from all directions and has become a popular tourist destination.",
+          "zh": "如今,曾令人畏惧的冰天雪地正吸引着四面八方的游客,成为深受欢迎的旅游胜地。"
         },
         {
-          "trunk": "冰雪旅游业(主)+做出贡献(谓宾)（主语策略：原句主语） 主语 冰雪旅游业 即 ice and snow tourism；核心动作 做出……贡献 用固定搭配 make a contribution / contribute；对象 当地的经济发展 即 the local economic development。主干立 为 Ice and snow tourism is making contributions to the local economic development。",
-          "downgrade": "程度递增修饰降级成形容词 主干外的修饰只有 越来越大的（修饰\"贡献\"的程度）和 当地的（修饰\"经济发展\"）。\"越来越大 的\"译成 increasingly great / growing 作定语，或用 contribute increasingly to…；\"当地的\"译 local 作前置定语。本句结构简单，无需从句。",
-          "grammar": "时态 \"正……做出\"用现在进行时 is making / is contributing 扣\"正\"的进行义，呼应全篇\"正在发生\"的基 调。 搭配与介词 \"为……做出贡献\"固定搭配 make a contribution to sth. / contribute to sth.，介词是 to，别用 for；contribution 作可数名词时常用复数 contributions 表多方面贡献。 单复数与不可数名词 tourism（旅游业）、economic development（经济发展）都是不可数名词，作主语谓语用单数 （is），前面不加 a、不加 s。",
-          "target": "Ice and snow tourism is making an increasingly great contribution to the local economic development."
+          "trunk": "冰雪旅游业(主)+做出贡献(谓宾)（主语策略：原句主语） 主语冰雪旅游业即 ice and snow tourism；核心动作做出……贡献用固定搭配 make a contribution / contribute；对象当地的经济发展即 the local economic development。主干立为 Ice and snow tourism is making contributions to the local economic development。",
+          "downgrade": "程度递增修饰降级成形容词主干外的修饰只有越来越大的（修饰\"贡献\"的程度）和当地的（修饰\"经济发展\"）。\"越来越大的\"译成 increasingly great / growing 作定语，或用 contribute increasingly to…；\"当地的\"译 local 作前置定语。本句结构简单，无需从句。",
+          "grammar": "时态 \"正……做出\"用现在进行时 is making / is contributing 扣\"正\"的进行义，呼应全篇\"正在发生\"的基调。 搭配与介词 \"为……做出贡献\"固定搭配 make a contribution to sth. / contribute to sth.，介词是 to，别用 for；contribution 作可数名词时常用复数 contributions 表多方面贡献。 单复数与不可数名词 tourism（旅游业）、economic development（经济发展）都是不可数名词，作主语谓语用单数 （is），前面不加 a、不加 s。",
+          "target": "Ice and snow tourism is making an increasingly great contribution to the local economic development.",
+          "zh": "冰雪旅游业正为当地的经济发展做出越来越大的贡献。"
         }
       ]
     },
@@ -22434,28 +22482,32 @@
       "reference": "In recent years, an increasing number of Chinese cities have been striving to build \"15-minute convenient living circles\". Within such a circle, community residents can have access to the public services they need in daily life within just a 15-minute walk. There are facilities such as convenience stores, parks, fitness areas, libraries, schools, community canteens and clinics. The establishment of these living circles can provide residents with a more convenient, comfortable, friendly and pleasant living environment, thus better meeting the diverse daily-life service needs of urban residents and improving their quality of life and sense of happiness.",
       "sentences": [
         {
-          "trunk": "城市 + 着力打造 + 生活圈（主语策略：原句主语） 中文已有明确主语\"城市\"，直接用作英文主语。主干立为 cities are building / have been building 15-minute convenient living circles，谓语取核心动词 打造（build/create），宾语是 15分钟便民生活圈。",
-          "downgrade": "时间状语前置、程度词作定语 近年来 是时间状语，译 In recent years 放句首；越来越多的 修饰\"城市\"，降级为定语 an increasing number of / more and more 放在 cities 前；着力（下大力气）可融进动词用 are striving to build 或直接 are building，不必硬抠出一个副词堆砌。",
-          "grammar": "时态 近年来 表\"过去持续到现在的趋势\"，宜用现在完成进行/完成时 have been building，比单纯现在 时更贴\"越来越多\"的动态；若考生把握不准，用一般现在时 are building 也站得住，回指全篇基调 不算错。 单复数 cities 用复数（\"越来越多的城市\"不止一座）；living circles 泛指这类圈子用复数。 专名搭配 \"15分钟\"作定语修饰 circle 时写 15-minute（连字符、minute 单数），不可写成 15-minutes。",
-          "target": "In recent years, an increasing number of Chinese cities have been striving to build \"15-minute convenient living circles\"."
+          "trunk": "城市 + 着力打造 + 生活圈（主语策略：原句主语） 中文已有明确主语\"城市\"，直接用作英文主语。主干立为 cities are building / have been building 15-minute convenient living circles，谓语取核心动词打造（build/create），宾语是 15分钟便民生活圈。",
+          "downgrade": "时间状语前置、程度词作定语近年来是时间状语，译 In recent years 放句首；越来越多的修饰\"城市\"，降级为定语 an increasing number of / more and more 放在 cities 前；着力（下大力气）可融进动词用 are striving to build 或直接 are building，不必硬抠出一个副词堆砌。",
+          "grammar": "时态近年来表\"过去持续到现在的趋势\"，宜用现在完成进行/完成时 have been building，比单纯现在时更贴\"越来越多\"的动态；若考生把握不准，用一般现在时 are building 也站得住，回指全篇基调不算错。 单复数 cities 用复数（\"越来越多的城市\"不止一座）；living circles 泛指这类圈子用复数。 专名搭配 \"15分钟\"作定语修饰 circle 时写 15-minute（连字符、minute 单数），不可写成 15-minutes。",
+          "target": "In recent years, an increasing number of Chinese cities have been striving to build \"15-minute convenient living circles\".",
+          "zh": "近年来,中国越来越多的城市着力打造\"15分钟便民生活圈(convenient living circles)\"。"
         },
         {
-          "trunk": "居民 + 能享受到 + 公共服务（主语策略：原句主语） 中文主语\"社区居民\"明确，作英文主语 community residents。主干 residents can enjoy public services，谓语取 享受到（enjoy / have access to），宾语 日常所需的公共服务。",
-          "downgrade": "步行15分钟降级为方式状语 步行15分钟 不是另起一个谓语，而是\"享受服务\"的方式/条件，降级为状语：a 15-minute walk 作 状语，或 within a 15-minute walk / by walking 15 minutes。日常所需的 修饰\"公共服务\"，降 级为后置定语 they need in daily life 或前置 daily。",
-          "grammar": "时态 回指全篇基调用一般现在时 can enjoy / have access to，陈述常态。 单复数 residents 复数（居民是群体）；public services 表公共服务用复数，与 glossary 统一。 搭配 \"享受到服务\"地道说法是 enjoy / have access to public services；\"步行15分钟\"作状语写 within a 15-minute walk，注意又是 15-minute 单数连字符。",
-          "target": "Community residents can have access to the public services they need in daily life within just a 15-minute walk."
+          "trunk": "居民 + 能享受到 + 公共服务（主语策略：原句主语） 中文主语\"社区居民\"明确，作英文主语 community residents。主干 residents can enjoy public services，谓语取享受到（enjoy / have access to），宾语日常所需的公共服务。",
+          "downgrade": "步行15分钟降级为方式状语步行15分钟不是另起一个谓语，而是\"享受服务\"的方式/条件，降级为状语：a 15-minute walk 作状语，或 within a 15-minute walk / by walking 15 minutes。日常所需的修饰\"公共服务\"，降级为后置定语 they need in daily life 或前置 daily。",
+          "grammar": "时态回指全篇基调用一般现在时 can enjoy / have access to，陈述常态。 单复数 residents 复数（居民是群体）；public services 表公共服务用复数，与 glossary 统一。 搭配 \"享受到服务\"地道说法是 enjoy / have access to public services；\"步行15分钟\"作状语写 within a 15-minute walk，注意又是 15-minute 单数连字符。",
+          "target": "Community residents can have access to the public services they need in daily life within just a 15-minute walk.",
+          "zh": "社区居民步行15分钟就能享受到日常所需的公共服务。"
         },
         {
-          "trunk": "圈内 + 有 + 一串设施（主语策略：There be） 中文\"建有\"是典型的\"某处存在某物\"，无明确施事主语，最宜用 There be 句型：Within a living circle, there are convenience stores...。生活圈内 作地点状语，便利店、公园……诊所等 这串设 施作 there are 的逻辑主语。也可用 be equipped with，但 There be 对主体考生最稳。",
-          "downgrade": "并列名词排比、\"等\"用such as收口 这是简单的列举句，本身无需复杂降级，把一串设施用逗号 + and 并列即可。等 表示举例未尽， 用 such as 引出后接列举，或末尾加 and so on / and other facilities；不要既用 such as 又加 and so on（语义重复）。",
-          "grammar": "主谓一致 There be 后跟一串名词，第一个名词是复数 stores，故用 there are（就近一致也指向复数）。 单复数 这些设施都用复数列举：convenience stores, parks, fitness areas, libraries, schools, community canteens, clinics——表\"这类设施都有\"。 用词 \"便利店\"convenience stores；\"健身场地\"fitness areas / facilities；\"社区食堂\"沿用 glossary 的 community canteens；\"诊所\"clinics。",
-          "target": "Within such a living circle, there are facilities such as convenience stores, parks, fitness areas, libraries, schools, community canteens and clinics."
+          "trunk": "圈内 + 有 + 一串设施（主语策略：There be） 中文\"建有\"是典型的\"某处存在某物\"，无明确施事主语，最宜用 There be 句型：Within a living circle, there are convenience stores...。生活圈内作地点状语，便利店、公园……诊所等这串设施作 there are 的逻辑主语。也可用 be equipped with，但 There be 对主体考生最稳。",
+          "downgrade": "并列名词排比、\"等\"用such as收口这是简单的列举句，本身无需复杂降级，把一串设施用逗号 + and 并列即可。等表示举例未尽， 用 such as 引出后接列举，或末尾加 and so on / and other facilities；不要既用 such as 又加 and so on（语义重复）。",
+          "grammar": "主谓一致 There be 后跟一串名词，第一个名词是复数 stores，故用 there are（就近一致也指向复数）。 单复数这些设施都用复数列举：convenience stores, parks, fitness areas, libraries, schools, community canteens, clinics——表\"这类设施都有\"。 用词 \"便利店\"convenience stores；\"健身场地\"fitness areas / facilities；\"社区食堂\"沿用 glossary 的 community canteens；\"诊所\"clinics。",
+          "target": "Within such a living circle, there are facilities such as convenience stores, parks, fitness areas, libraries, schools, community canteens and clinics.",
+          "zh": "生活圈内建有便利店、公园、健身场地、图书馆、学校、社区食堂、诊所等。"
         },
         {
-          "trunk": "建立 + 能提供/满足/提升（主语策略：原句主语） 主语是 生活圈的建立（The establishment of living circles），谓语是三个并列动作里第一个核心 动作 提供（provide），宾语是 更加便利、舒适、友好、愉悦的生活环境。后两个动作\"满足\"\"提 升\"作并列谓语或降级处理。",
-          "downgrade": "三动作主次切分、四形容词并列作定语 本句有\"提供、满足、提升\"三个动作。可把\"提供\"立为主干谓语，\"满足\"\"提升\"用 and 连成并列谓 语，或更地道地把后两个降级为分词状语 ...thus better meeting... and improving...，表\"由此带 来的结果\"。更加便利、舒适、友好、愉悦的 四个形容词并列作 environment 的前置定语：a more convenient, comfortable, friendly and pleasant living environment。",
-          "grammar": "时态 回指全篇基调用一般现在时 can provide，陈述这一举措的普遍功能。 单复数 residents 复数；needs（需求）用复数 the diverse daily-life needs；环境 environment 此处泛 指一类生活环境用单数 a ... living environment。 搭配 \"满足需求\"meet / satisfy the needs；\"提升生活品质和幸福感\"improve residents' quality of life and sense of happiness / well-being；\"多元化的\"diverse / diversified。",
-          "target": "The establishment of these living circles can provide residents with a more convenient, comfortable, friendly and pleasant living environment, thus better meeting the diverse daily-life service needs of urban residents and improving their quality of life and sense of happiness."
+          "trunk": "建立 + 能提供/满足/提升（主语策略：原句主语） 主语是生活圈的建立（The establishment of living circles），谓语是三个并列动作里第一个核心动作提供（provide），宾语是更加便利、舒适、友好、愉悦的生活环境。后两个动作\"满足\"\"提升\"作并列谓语或降级处理。",
+          "downgrade": "三动作主次切分、四形容词并列作定语本句有\"提供、满足、提升\"三个动作。可把\"提供\"立为主干谓语，\"满足\"\"提升\"用 and 连成并列谓语，或更地道地把后两个降级为分词状语 ...thus better meeting... and improving...，表\"由此带来的结果\"。更加便利、舒适、友好、愉悦的四个形容词并列作 environment 的前置定语：a more convenient, comfortable, friendly and pleasant living environment。",
+          "grammar": "时态回指全篇基调用一般现在时 can provide，陈述这一举措的普遍功能。 单复数 residents 复数；needs（需求）用复数 the diverse daily-life needs；环境 environment 此处泛指一类生活环境用单数 a ... living environment。 搭配 \"满足需求\"meet / satisfy the needs；\"提升生活品质和幸福感\"improve residents' quality of life and sense of happiness / well-being；\"多元化的\"diverse / diversified。",
+          "target": "The establishment of these living circles can provide residents with a more convenient, comfortable, friendly and pleasant living environment, thus better meeting the diverse daily-life service needs of urban residents and improving their quality of life and sense of happiness.",
+          "zh": "生活圈的建立能够为居民提供更加便利、舒适、友好、愉悦的生活环境,更好地满足城市居民多元化的日常生活服务需求,提升居民的生活品质和幸福感。"
         }
       ]
     },
@@ -24489,34 +24541,39 @@
       "reference": "In recent years, the Chinese government has attached great importance to the development of the private economy and introduced a series of policies to support private enterprises. By the end of March 2025, the number of private enterprises nationwide exceeded 57 million, accounting for 92.3% of the total number of enterprises. Private enterprises are not only growing steadily in number but also improving in quality and structure. They are also increasing their R&D investment and developing rapidly in fields such as next-generation information technology and artificial intelligence. As a result, the enhancement of private enterprises' core competitiveness provides strong support for the high-quality development of China's economy.",
       "sentences": [
         {
-          "trunk": "政府重视并出台政策（双谓语）（主语策略：原句主语） 中文主语明确是 中国政府，直接作英文主语 the Chinese government。本句有两个核心动作“高 度重视”和“出台”，主干立成 the Chinese government has attached great importance to… and introduced…，把“重视发展”与“出台政策”作两个并列谓语挂在同一主语下。",
-          "downgrade": "用目的状语承接“支持民营企业” 出台了一系列政策支持民营企业 里“支持民营企业”是“出台政策”的目的，不是第三个并列动作。降 级成目的状语：introduced a series of policies to support private enterprises，用不定式 to support 把它挂到 policies 上，避免写成 introduced policies and supported… 这种把目的当并 列动作的流水句。",
-          "grammar": "时态 近年来 提示近年来一直如此并延续至今，“高度重视”用现在完成时 has attached great importance to 更贴；“出台了”是已完成动作，同样用现在完成 introduced（承接前一个 has）。 这是全篇少数偏离一般现在时基调的合理之处。 主谓一致 主语 the Chinese government 是单数（机构作整体），助动词用 has 不用 have。 单复数 一系列政策 译作 a series of policies，policies 用复数；“民营企业”泛指一类，用复数 private enterprises。",
-          "target": "In recent years, the Chinese government has attached great importance to the development of the private economy and introduced a series of policies to support private enterprises."
+          "trunk": "政府重视并出台政策（双谓语）（主语策略：原句主语） 中文主语明确是中国政府，直接作英文主语 the Chinese government。本句有两个核心动作“高度重视”和“出台”，主干立成 the Chinese government has attached great importance to… and introduced…，把“重视发展”与“出台政策”作两个并列谓语挂在同一主语下。",
+          "downgrade": "用目的状语承接“支持民营企业” 出台了一系列政策支持民营企业里“支持民营企业”是“出台政策”的目的，不是第三个并列动作。降级成目的状语：introduced a series of policies to support private enterprises，用不定式 to support 把它挂到 policies 上，避免写成 introduced policies and supported… 这种把目的当并列动作的流水句。",
+          "grammar": "时态近年来提示近年来一直如此并延续至今，“高度重视”用现在完成时 has attached great importance to 更贴；“出台了”是已完成动作，同样用现在完成 introduced（承接前一个 has）。 这是全篇少数偏离一般现在时基调的合理之处。 主谓一致主语 the Chinese government 是单数（机构作整体），助动词用 has 不用 have。 单复数一系列政策译作 a series of policies，policies 用复数；“民营企业”泛指一类，用复数 private enterprises。",
+          "target": "In recent years, the Chinese government has attached great importance to the development of the private economy and introduced a series of policies to support private enterprises.",
+          "zh": "近年来，中国政府高度重视民营经济(private economy)的发展，出台了一系列政策支持民营企业。"
         },
         {
-          "trunk": "民营企业数量为主语（主语策略：原句主语） 中文主语是 全国民营企业数量，提作英文主语 the number of private enterprises（核心名词是 number，谓语 exceeded 与之搭配）。主干立成 the number of private enterprises exceeded 57 million。",
-          "downgrade": "“占总量92.3%”降为现在分词状语 占企业总量的92.3% 是对前一动作结果的补充说明，不另起一句，降级成现在分词短语 accounting for 92.3% of the total，挂在主干后作伴随状语，避免写成 …exceeded 57 million, and it accounted for… 的松散并列。",
-          "grammar": "时态 截至2025年3月底 锚定一个明确的过去时间点上的统计结果，用一般过去时 exceeded；这是因具 体时间点而合理偏离现在时基调。 主谓一致 主语中心词是单数 the number（不是 enterprises），谓语用单数 exceeded（若一般现在时则是 exceeds），别被后面的复数 enterprises 带偏。 数字表达 “5700万”英文按 million 表达：57 million；“92.3%”直接写 92.3 percent 或 92.3%。注意 million 在确数前不加 s。",
-          "target": "By the end of March 2025, the number of private enterprises nationwide exceeded 57 million, accounting for 92.3% of the total number of enterprises."
+          "trunk": "民营企业数量为主语（主语策略：原句主语） 中文主语是全国民营企业数量，提作英文主语 the number of private enterprises（核心名词是 number，谓语 exceeded 与之搭配）。主干立成 the number of private enterprises exceeded 57 million。",
+          "downgrade": "“占总量92.3%”降为现在分词状语占企业总量的92.3% 是对前一动作结果的补充说明，不另起一句，降级成现在分词短语 accounting for 92.3% of the total，挂在主干后作伴随状语，避免写成 …exceeded 57 million, and it accounted for… 的松散并列。",
+          "grammar": "时态截至2025年3月底锚定一个明确的过去时间点上的统计结果，用一般过去时 exceeded；这是因具体时间点而合理偏离现在时基调。 主谓一致主语中心词是单数 the number（不是 enterprises），谓语用单数 exceeded（若一般现在时则是 exceeds），别被后面的复数 enterprises 带偏。 数字表达 “5700万”英文按 million 表达：57 million；“92.3%”直接写 92.3 percent 或 92.3%。注意 million 在确数前不加 s。",
+          "target": "By the end of March 2025, the number of private enterprises nationwide exceeded 57 million, accounting for 92.3% of the total number of enterprises.",
+          "zh": "截至 2025 年 3 月底，全国民营企业数量超过 5700 万家，占企业总量的 92.3%。"
         },
         {
-          "trunk": "“不仅……也……”用 not only…but also 双分句（主语策略：原句主语） 中文是 不仅数量稳步增长，质量和结构也在不断提升 的递进结构，前半实质讲数量、后半讲质量 和结构。处理为 not only…but also…：Private enterprises are not only growing steadily in number but also improving in quality and structure，把“民营企业”提作贯穿两半的主语。",
-          "downgrade": "“数量增长／质量提升”转为 in number 与 in quality 状语 中文“数量稳步增长”“质量和结构不断提升”是民营企业在哪方面怎么样。把数量、质量和结构降级 成 in 引导的范围状语：growing steadily in number、improving in quality and structure，主 语统一是 enterprises，避免直译成 the number grows and the quality improves 的两个零散 小句。",
-          "grammar": "时态 稳步增长 与 不断提升 强调正持续进行中，回指现在时基调可用现在进行时 are growing 与 improving 凸显持续性，或用一般现在时 grow 与 improve；二者皆可，进行时更贴“不断、稳步” 的动态。 主谓一致 主语 private enterprises 复数，be 动词用 are（are growing… are improving…）。 搭配 “稳步”用副词 steadily 修饰 growing；“不断”用 continuously 或并入 are improving 的进行体即 可，不必逐字硬加 constantly。",
-          "target": "Private enterprises are not only growing steadily in number but also improving in quality and structure."
+          "trunk": "“不仅……也……”用 not only…but also 双分句（主语策略：原句主语） 中文是不仅数量稳步增长，质量和结构也在不断提升的递进结构，前半实质讲数量、后半讲质量和结构。处理为 not only…but also…：Private enterprises are not only growing steadily in number but also improving in quality and structure，把“民营企业”提作贯穿两半的主语。",
+          "downgrade": "“数量增长／质量提升”转为 in number 与 in quality 状语中文“数量稳步增长”“质量和结构不断提升”是民营企业在哪方面怎么样。把数量、质量和结构降级成 in 引导的范围状语：growing steadily in number、improving in quality and structure，主语统一是 enterprises，避免直译成 the number grows and the quality improves 的两个零散小句。",
+          "grammar": "时态稳步增长与不断提升强调正持续进行中，回指现在时基调可用现在进行时 are growing 与 improving 凸显持续性，或用一般现在时 grow 与 improve；二者皆可，进行时更贴“不断、稳步” 的动态。 主谓一致主语 private enterprises 复数，be 动词用 are（are growing… are improving…）。 搭配 “稳步”用副词 steadily 修饰 growing；“不断”用 continuously 或并入 are improving 的进行体即可，不必逐字硬加 constantly。",
+          "target": "Private enterprises are not only growing steadily in number but also improving in quality and structure.",
+          "zh": "民营企业不仅数量稳步增长，质量和结构也在不断提升。"
         },
         {
-          "trunk": "前后两件事拆主谓：投入增加加企业发展快（主语策略：原句主语） 中文含两件事：研发投入不断增加 与 在新一代信息技术、人工智能等领域发展迅速。主干以民营 企业为主语：Private enterprises are increasing their R&D investment and developing rapidly…，把“研发投入增加”重构为 increasing their R&D investment（让企业作增加的施动 者），“发展迅速”为第二个谓语。",
-          "downgrade": "“在……领域”用 in fields such as 介词短语 在新一代信息技术、人工智能等领域 是“发展迅速”的范围，降级成介词短语 in fields such as next-generation information technology and artificial intelligence，挂在 developing rapidly 之后作范围状语；“等”用 such as 或 and other… 体现列举开放。",
-          "grammar": "时态 “不断增加”“发展迅速”是持续现状，用现在进行时 are increasing 与 developing 贴动态，或一般 现在时；回指现在时基调。 缩写与冠词 “研发”用通行缩写 R&D（research and development），作不可数概念可不加冠词；“人工智能” artificial intelligence 作抽象概念不加冠词，也可用缩写 AI。 单复数 “领域”不止一个，fields 用复数；专业术语 information technology、artificial intelligence 作不 可数抽象名词，不加 s。",
-          "target": "Private enterprises are increasing their R&D investment and developing rapidly in fields such as next-generation information technology and artificial intelligence."
+          "trunk": "前后两件事拆主谓：投入增加加企业发展快（主语策略：原句主语） 中文含两件事：研发投入不断增加与在新一代信息技术、人工智能等领域发展迅速。主干以民营企业为主语：Private enterprises are increasing their R&D investment and developing rapidly…，把“研发投入增加”重构为 increasing their R&D investment（让企业作增加的施动者），“发展迅速”为第二个谓语。",
+          "downgrade": "“在……领域”用 in fields such as 介词短语在新一代信息技术、人工智能等领域是“发展迅速”的范围，降级成介词短语 in fields such as next-generation information technology and artificial intelligence，挂在 developing rapidly 之后作范围状语；“等”用 such as 或 and other… 体现列举开放。",
+          "grammar": "时态 “不断增加”“发展迅速”是持续现状，用现在进行时 are increasing 与 developing 贴动态，或一般现在时；回指现在时基调。 缩写与冠词 “研发”用通行缩写 R&D（research and development），作不可数概念可不加冠词；“人工智能” artificial intelligence 作抽象概念不加冠词，也可用缩写 AI。 单复数 “领域”不止一个，fields 用复数；专业术语 information technology、artificial intelligence 作不可数抽象名词，不加 s。",
+          "target": "Private enterprises are increasing their R&D investment and developing rapidly in fields such as next-generation information technology and artificial intelligence.",
+          "zh": "民营企业的研发投入不断增加，在新一代信息技术、人工智能等领域发展迅速。"
         },
         {
-          "trunk": "“核心竞争力的增强”作主语，谓语 provides（主语策略：原句主语） 中文主语是 民营企业核心竞争力的增强，这是一个名词性的“增强”。提作英文主语 the enhancement of private enterprises' core competitiveness，谓语“提供了支撑”译 provides strong support。主干：The enhancement … provides strong support for …。",
-          "downgrade": "“为……发展提供支撑”用 provide…for… 介词结构 为中国经济的高质量发展提供了有力支撑 用 provide strong support for the high-quality development of China's economy，“为……”用介词 for 引出受益对象，“有力”用形容词 strong 修饰 support。本句结构本就简单，主干立稳后直接收尾，无需再拆从句。",
-          "grammar": "时态 本句是对当前态势的概括性结论，回指现在时基调用一般现在时 provides；虽然中文有“提供了”的 “了”，但这里表的是持续成立的事实而非一次性过去动作，用现在时更稳。 主谓一致 主语中心词是单数 the enhancement，谓语用单数 provides，别被后面的 competitiveness 或 enterprises 带成复数。 所有格与单复数 “民营企业的”用 private enterprises'（复数名词所有格，撇号在 s 后）；core competitiveness 作抽象名词不可数、不加 s。",
-          "target": "The enhancement of private enterprises' core competitiveness provides strong support for the high-quality development of China's economy."
+          "trunk": "“核心竞争力的增强”作主语，谓语 provides（主语策略：原句主语） 中文主语是民营企业核心竞争力的增强，这是一个名词性的“增强”。提作英文主语 the enhancement of private enterprises' core competitiveness，谓语“提供了支撑”译 provides strong support。主干：The enhancement … provides strong support for …。",
+          "downgrade": "“为……发展提供支撑”用 provide…for… 介词结构为中国经济的高质量发展提供了有力支撑用 provide strong support for the high-quality development of China's economy，“为……”用介词 for 引出受益对象，“有力”用形容词 strong 修饰 support。本句结构本就简单，主干立稳后直接收尾，无需再拆从句。",
+          "grammar": "时态本句是对当前态势的概括性结论，回指现在时基调用一般现在时 provides；虽然中文有“提供了”的 “了”，但这里表的是持续成立的事实而非一次性过去动作，用现在时更稳。 主谓一致主语中心词是单数 the enhancement，谓语用单数 provides，别被后面的 competitiveness 或 enterprises 带成复数。 所有格与单复数 “民营企业的”用 private enterprises'（复数名词所有格，撇号在 s 后）；core competitiveness 作抽象名词不可数、不加 s。",
+          "target": "The enhancement of private enterprises' core competitiveness provides strong support for the high-quality development of China's economy.",
+          "zh": "民营企业核心竞争力的增强为中国经济的高质量发展提供了有力支撑。"
         }
       ]
     },
@@ -26573,40 +26630,46 @@
       "reference": "In recent years, city walk has quietly emerged among young people in China and has become a new travel trend. Unlike traditional travel, city walk does not seek to visit as many attractions as possible in a short time. Instead, city walkers wander randomly or stroll along themed routes through the streets and alleys of the city. They taste authentic snacks, admire distinctive buildings, and learn about local ways of life. They also record the city's scenery and people with cameras or mobile phones. This travel style enables city walkers to gain a deeper understanding of the city's history and culture.",
       "sentences": [
         {
-          "trunk": "city walk 作主语，两个并列谓语（主语策略：原句主语） 中文主语就是 \"城市漫步(city walk)\"，直接拿来作英文主语 city walk。核心动作有两个：悄然兴起 →has quietly emerged，已成为一种旅游新潮流→has become a new travel trend，用 and 连 成两个并列谓语，主谓宾是 city walk has emerged ... and has become a new trend。",
-          "downgrade": "时间状语前置、范围状语降级为介词短语 主干之外两个修饰成分各自降级安放：近年来是时间状语，译 In recent years 放句首；在中国的 年轻人中是范围状语，降级为介词短语 among young people in China 挂在第一个谓语后。这样 写成 In recent years, city walk has quietly emerged among young people in China and become a new travel trend，而不是照中文逐块平铺。",
-          "grammar": "时态 \"近年来\"+\"已成为\"暗示动作从过去延续到现在、且已产生结果，用现在完成时 has emerged / has become 比一般现在时更准；这是全篇基调一般现在时的合理偏离，由\"已经\"\"近年来\"触发。 主谓一致 主语 city walk 是不可数/单数概念，助动词用 has 不用 have。 冠词与单复数 \"一种旅游新潮流\"是\"一种\"→用不定冠词 a new travel trend，trend 单数。",
-          "target": "In recent years, city walk has quietly emerged among young people in China and has become a new travel trend."
+          "trunk": "city walk 作主语，两个并列谓语（主语策略：原句主语） 中文主语就是 \"城市漫步(city walk)\"，直接拿来作英文主语 city walk。核心动作有两个：悄然兴起 →has quietly emerged，已成为一种旅游新潮流→has become a new travel trend，用 and 连成两个并列谓语，主谓宾是 city walk has emerged ... and has become a new trend。",
+          "downgrade": "时间状语前置、范围状语降级为介词短语主干之外两个修饰成分各自降级安放：近年来是时间状语，译 In recent years 放句首；在中国的年轻人中是范围状语，降级为介词短语 among young people in China 挂在第一个谓语后。这样写成 In recent years, city walk has quietly emerged among young people in China and become a new travel trend，而不是照中文逐块平铺。",
+          "grammar": "时态 \"近年来\"+\"已成为\"暗示动作从过去延续到现在、且已产生结果，用现在完成时 has emerged / has become 比一般现在时更准；这是全篇基调一般现在时的合理偏离，由\"已经\"\"近年来\"触发。 主谓一致主语 city walk 是不可数/单数概念，助动词用 has 不用 have。 冠词与单复数 \"一种旅游新潮流\"是\"一种\"→用不定冠词 a new travel trend，trend 单数。",
+          "target": "In recent years, city walk has quietly emerged among young people in China and has become a new travel trend.",
+          "zh": "近年来，\"城市漫步(city walk)\"在中国的年轻人中悄然兴起，已成为一种旅游新潮流。"
         },
         {
-          "trunk": "city walk 作主语，谓语 does not aim/seek（主语策略：原句主语） 主语仍是 城市漫步→city walk（承上文，可视情用 it）；核心动作是 不追求→does not aim to / does not seek to。主谓是 city walk does not seek to visit ...，宾语是\"尽可能多的景点\"。",
-          "downgrade": "对比状语前置、宾语用不定式短语承接 与传统旅游不同是对比状语，降级为介词短语 Unlike traditional travel 放句首；在短时间内游览 尽可能多的景点是\"追求\"的内容，用不定式短语 to visit as many attractions as possible in a short time 作宾语，其中\"在短时间内\"再降级为介词短语 in a short time。整句不平铺，而是 Unlike..., city walk does not seek to visit as many attractions as possible in a short time。",
-          "grammar": "时态 陈述城市漫步一贯的特点，回指全篇基调用一般现在时，故助动词用 does（第三人称单数 city walk）。 单复数 \"尽可能多的景点\"是可数复数→as many attractions as possible，attraction 用复数；many 修 饰可数复数正确。 固定搭配 \"尽可能多\"用比较结构 as many ... as possible；\"在短时间内\"用 in a short time，介词 in 不用 within 也可。",
-          "target": "Unlike traditional travel, city walk does not seek to visit as many attractions as possible in a short time."
+          "trunk": "city walk 作主语，谓语 does not aim/seek（主语策略：原句主语） 主语仍是城市漫步→city walk（承上文，可视情用 it）；核心动作是不追求→does not aim to / does not seek to。主谓是 city walk does not seek to visit ...，宾语是\"尽可能多的景点\"。",
+          "downgrade": "对比状语前置、宾语用不定式短语承接与传统旅游不同是对比状语，降级为介词短语 Unlike traditional travel 放句首；在短时间内游览尽可能多的景点是\"追求\"的内容，用不定式短语 to visit as many attractions as possible in a short time 作宾语，其中\"在短时间内\"再降级为介词短语 in a short time。整句不平铺，而是 Unlike..., city walk does not seek to visit as many attractions as possible in a short time。",
+          "grammar": "时态陈述城市漫步一贯的特点，回指全篇基调用一般现在时，故助动词用 does（第三人称单数 city walk）。 单复数 \"尽可能多的景点\"是可数复数→as many attractions as possible，attraction 用复数；many 修饰可数复数正确。 固定搭配 \"尽可能多\"用比较结构 as many ... as possible；\"在短时间内\"用 in a short time，介词 in 不用 within 也可。",
+          "target": "Unlike traditional travel, city walk does not seek to visit as many attractions as possible in a short time.",
+          "zh": "与传统旅游不同，城市漫步不追求在短时间内游览尽可能多的景点。"
         },
         {
-          "trunk": "补回主语 city walkers，谓语 wander/stroll（主语策略：补主语） 中文承上句省了主语，但行走的是\"漫步者\"，需补主语 city walkers（或顺承上句结构 it involves...）。核心动作是 随意行走 与 漫步→wander / stroll，宾语方向是 城市的大街小巷 →the streets and alleys of the city。主谓是 city walkers wander or stroll through the streets and alleys。",
-          "downgrade": "两种方式作状语、地点用介词短语 随意降级为副词 randomly/freely 修饰 wander；按照主题路线降级为介词短语 along themed routes 作方式状语；在城市的大街小巷降级为介词短语 through the streets and alleys of the city 作地点状语。两种行走方式用 or 连接：wander randomly or stroll along themed routes through the streets and alleys。",
-          "grammar": "时态 仍是描述漫步者一贯做法，回指全篇基调用一般现在时；若补主语 city walkers（复数）则动词用 原形 wander/stroll。 单复数 \"大街小巷\"是泛指多条街巷→streets and alleys 用复数；主语 city walkers 用复数。 介词搭配 \"按照主题路线\"用 along themed routes 或 following themed routes；\"穿行于街巷\"用 through，比 in 更有\"穿行\"的动感。",
-          "target": "Instead, city walkers wander randomly or stroll along themed routes through the streets and alleys of the city."
+          "trunk": "补回主语 city walkers，谓语 wander/stroll（主语策略：补主语） 中文承上句省了主语，但行走的是\"漫步者\"，需补主语 city walkers（或顺承上句结构 it involves...）。核心动作是随意行走与漫步→wander / stroll，宾语方向是城市的大街小巷 →the streets and alleys of the city。主谓是 city walkers wander or stroll through the streets and alleys。",
+          "downgrade": "两种方式作状语、地点用介词短语随意降级为副词 randomly/freely 修饰 wander；按照主题路线降级为介词短语 along themed routes 作方式状语；在城市的大街小巷降级为介词短语 through the streets and alleys of the city 作地点状语。两种行走方式用 or 连接：wander randomly or stroll along themed routes through the streets and alleys。",
+          "grammar": "时态仍是描述漫步者一贯做法，回指全篇基调用一般现在时；若补主语 city walkers（复数）则动词用原形 wander/stroll。 单复数 \"大街小巷\"是泛指多条街巷→streets and alleys 用复数；主语 city walkers 用复数。 介词搭配 \"按照主题路线\"用 along themed routes 或 following themed routes；\"穿行于街巷\"用 through，比 in 更有\"穿行\"的动感。",
+          "target": "Instead, city walkers wander randomly or stroll along themed routes through the streets and alleys of the city.",
+          "zh": "而是随意行走或按照主题路线漫步在城市的大街小巷。"
         },
         {
-          "trunk": "city walkers 作主语，三个并列谓语（主语策略：原句主语） 主语就是 漫步者→city walkers；这是一句三动作的排比：品尝地道小吃→taste authentic snacks、欣赏特色建筑→admire distinctive buildings、了解当地生活方式→learn about local ways of life。三个动作地位平等，用并列谓语 taste..., admire..., and learn about... 处理。",
-          "downgrade": "本就是并列结构，无需深度降级 本句三个分句天然平行，只需用并列谓语并排，不必再降级为从句。各分句内部的修饰词处理一下 即可：地道→authentic、特色→distinctive/unique 作前置定语，当地生活方式→local ways of life。整句 City walkers taste authentic snacks, admire distinctive buildings, and learn about local ways of life。",
-          "grammar": "时态 描述漫步者一贯做的事，回指全篇基调用一般现在时；主语 city walkers 复数，动词用原形 taste/admire/learn。 单复数 \"小吃\"\"建筑\"泛指多种→snacks、buildings 用复数；\"生活方式\"可用 ways of life 或不可数的 lifestyle。 介词搭配 \"了解\"用 learn about（about 不可漏），表示\"了解关于……的情况\"；不要写成 learn local life。",
-          "target": "They taste authentic snacks, admire distinctive buildings, and learn about local ways of life."
+          "trunk": "city walkers 作主语，三个并列谓语（主语策略：原句主语） 主语就是漫步者→city walkers；这是一句三动作的排比：品尝地道小吃→taste authentic snacks、欣赏特色建筑→admire distinctive buildings、了解当地生活方式→learn about local ways of life。三个动作地位平等，用并列谓语 taste..., admire..., and learn about... 处理。",
+          "downgrade": "本就是并列结构，无需深度降级本句三个分句天然平行，只需用并列谓语并排，不必再降级为从句。各分句内部的修饰词处理一下即可：地道→authentic、特色→distinctive/unique 作前置定语，当地生活方式→local ways of life。整句 City walkers taste authentic snacks, admire distinctive buildings, and learn about local ways of life。",
+          "grammar": "时态描述漫步者一贯做的事，回指全篇基调用一般现在时；主语 city walkers 复数，动词用原形 taste/admire/learn。 单复数 \"小吃\"\"建筑\"泛指多种→snacks、buildings 用复数；\"生活方式\"可用 ways of life 或不可数的 lifestyle。 介词搭配 \"了解\"用 learn about（about 不可漏），表示\"了解关于……的情况\"；不要写成 learn local life。",
+          "target": "They taste authentic snacks, admire distinctive buildings, and learn about local ways of life.",
+          "zh": "漫步者品尝地道小吃，欣赏特色建筑，了解当地生活方式。"
         },
         {
-          "trunk": "They 作主语，谓语 record（主语策略：原句主语） 主语 他们→They（指漫步者）；核心动作是 记录→record；宾语是 城市的风景和人物→the scenery and people of the city。主谓宾是 They record the scenery and people。",
-          "downgrade": "工具状语用 with 介词短语降级 用相机或手机是\"记录\"所凭的工具，降级为介词短语 with cameras or mobile phones 作方式状 语，挂在动词后；还→also 作副词置于谓语前。整句 They also record the city's scenery and people with cameras or mobile phones，工具短语后置，不照中文\"用……记录\"的语序前置 堆砌。",
-          "grammar": "时态 仍描述漫步者一贯做法，回指全篇基调用一般现在时，主语 They 复数→动词原形 record。 单复数 \"相机或手机\"泛指→cameras or mobile phones 用复数；\"人物\"指城市中的人们→people。 冠词 特指\"这座城市的\"风景和人物→用 the city's scenery and people 或 the scenery and people of the city，加 the 表特指。",
-          "target": "They also record the city's scenery and people with cameras or mobile phones."
+          "trunk": "They 作主语，谓语 record（主语策略：原句主语） 主语他们→They（指漫步者）；核心动作是记录→record；宾语是城市的风景和人物→the scenery and people of the city。主谓宾是 They record the scenery and people。",
+          "downgrade": "工具状语用 with 介词短语降级用相机或手机是\"记录\"所凭的工具，降级为介词短语 with cameras or mobile phones 作方式状语，挂在动词后；还→also 作副词置于谓语前。整句 They also record the city's scenery and people with cameras or mobile phones，工具短语后置，不照中文\"用……记录\"的语序前置堆砌。",
+          "grammar": "时态仍描述漫步者一贯做法，回指全篇基调用一般现在时，主语 They 复数→动词原形 record。 单复数 \"相机或手机\"泛指→cameras or mobile phones 用复数；\"人物\"指城市中的人们→people。 冠词特指\"这座城市的\"风景和人物→用 the city's scenery and people 或 the scenery and people of the city，加 the 表特指。",
+          "target": "They also record the city's scenery and people with cameras or mobile phones.",
+          "zh": "他们还用相机或手机记录城市的风景和人物。"
         },
         {
-          "trunk": "This travel style 作主语，谓语 enables/allows（主语策略：原句主语） 主语是 这种旅游方式→This travel style/way of travel；核心结构是 能让……了解…… →enables/allows city walkers to ...，用\"enable sb to do\"句型。宾语补足语是 更深入了解城市 的历史与文化→to gain a deeper understanding of the city's history and culture。",
+          "trunk": "This travel style 作主语，谓语 enables/allows（主语策略：原句主语） 主语是这种旅游方式→This travel style/way of travel；核心结构是能让……了解…… →enables/allows city walkers to ...，用\"enable sb to do\"句型。宾语补足语是更深入了解城市的历史与文化→to gain a deeper understanding of the city's history and culture。",
           "downgrade": "\"更深入了解\"名词化为 a deeper understanding 更深入了解可处理为不定式 to gain a deeper understanding of...，把\"深入\"用形容词比较级 deeper 修饰名词 understanding，比硬译 understand more deeply 更地道；城市的历史与文化 →the city's history and culture 作 of 的宾语。整句 This travel style enables city walkers to gain a deeper understanding of the city's history and culture。",
-          "grammar": "时态 陈述这种方式的一贯功效，回指全篇基调用一般现在时；主语 This travel style 第三人称单数→谓 语用 enables。 主谓一致 主语 This travel style 是单数，动词加 -s 用 enables/allows，别漏掉第三人称单数的 -s。 句型搭配 enable/allow 后接\"宾语 + to do\"，不定式 to 不可漏；\"对……的更深了解\"用 understanding of，介词 of 固定。",
-          "target": "This travel style enables city walkers to gain a deeper understanding of the city's history and culture."
+          "grammar": "时态陈述这种方式的一贯功效，回指全篇基调用一般现在时；主语 This travel style 第三人称单数→谓语用 enables。 主谓一致主语 This travel style 是单数，动词加 -s 用 enables/allows，别漏掉第三人称单数的 -s。 句型搭配 enable/allow 后接\"宾语 + to do\"，不定式 to 不可漏；\"对……的更深了解\"用 understanding of，介词 of 固定。",
+          "target": "This travel style enables city walkers to gain a deeper understanding of the city's history and culture.",
+          "zh": "这种旅游方式能让城市漫步者更深入了解城市的历史与文化。"
         }
       ]
     },
@@ -28615,34 +28678,39 @@
       "reference": "The Chinese government attaches great importance to the development of the green economy. Through a series of measures such as strengthening forest resource protection and intensifying pollution control, the ecological environment in many regions has improved remarkably. Lucid waters and lush mountains have promoted the development of local industries such as tourism and health care, generating considerable economic benefits. Today, the idea that ecology and human society can coexist in harmony has taken deep root in China. The promotion of the green economy not only contributes to China's sustainable development but also provides valuable experience for global environmental protection.",
       "sentences": [
         {
-          "trunk": "主谓宾＝政府＋重视＋发展（主语策略：原句主语） 中文已有现成主语 中国政府，核心动词是 重视，宾语是 绿色经济的发展。骨架直接立成 The Chinese government attaches great importance to the development of the green economy，主谓宾一一对应，不必绕弯。",
-          "downgrade": "本就是简单句，无需降级 全句只有「重视」一个核心动词，结构就是「谁＋重视＋什么」，是天然的简单句，不存在多余分 句要降级，直接照主干写出即可。",
-          "grammar": "时态 回指全篇基调用一般现在时：政府「重视」是当前一贯的态度，谓语用 attaches（第三人称单 数）。 主谓一致 主语 The Chinese government 是单数，谓语动词须加 s → attaches，别漏掉这个 s。 短语搭配 「重视」最稳的地道说法是 attach importance to（importance 前可加 great 表「十分」），to 后接名词；也可用 value highly。不要写成 very value 这类中式表达。 冠词 the green economy、the development 都用 the：特指中国正在发展的这一个绿色经济、这一 项发展，是确定所指，加定冠词。",
-          "target": "The Chinese government attaches great importance to the development of the green economy."
+          "trunk": "主谓宾＝政府＋重视＋发展（主语策略：原句主语） 中文已有现成主语中国政府，核心动词是重视，宾语是绿色经济的发展。骨架直接立成 The Chinese government attaches great importance to the development of the green economy，主谓宾一一对应，不必绕弯。",
+          "downgrade": "本就是简单句，无需降级全句只有「重视」一个核心动词，结构就是「谁＋重视＋什么」，是天然的简单句，不存在多余分句要降级，直接照主干写出即可。",
+          "grammar": "时态回指全篇基调用一般现在时：政府「重视」是当前一贯的态度，谓语用 attaches（第三人称单数）。 主谓一致主语 The Chinese government 是单数，谓语动词须加 s → attaches，别漏掉这个 s。 短语搭配 「重视」最稳的地道说法是 attach importance to（importance 前可加 great 表「十分」），to 后接名词；也可用 value highly。不要写成 very value 这类中式表达。 冠词 the green economy、the development 都用 the：特指中国正在发展的这一个绿色经济、这一项发展，是确定所指，加定冠词。",
+          "target": "The Chinese government attaches great importance to the development of the green economy.",
+          "zh": "中国政府十分重视绿色经济的发展。"
         },
         {
-          "trunk": "主谓＝生态环境＋已改善（主语策略：原句主语） 句子真正的主干是后半截 许多地区的生态环境得到了显著改善，主语 the ecological environment（in many regions），谓语「得到改善」其实是「环境被改善了」，写成 has improved 或 has been improved。前半截 通过……等一系列措施 只是方式状语，不是主干。",
-          "downgrade": "措施块降级为 through 引导的状语 通过加强森林资源保护、加大污染治理力度等一系列措施 整块降级成介词短语作状语：Through a series of measures such as strengthening forest resource protection and intensifying pollution control。注意「加强」「加大」是两个动词，并列后都改成动名词 strengthening / intensifying 挂在 such as 后，不另起谓语。",
-          "grammar": "时态 「得到了显著改善」强调动作已完成并对现在有影响，偏离全篇基调、用现在完成时 has improved / has been improved，这是基调允许的例外。 语态 「环境得到改善」是环境被改善，可用被动 has been improved；也可把 environment 作主语用 主动 has improved（improve 可作不及物动词表「好转」）。两种都对，不要写成中式的 has been got improved。 单复数 「许多地区」是复数 many regions；「一系列措施」用 a series of measures（measures 复 数，series 不变）。 动词形式 such as 之后的「加强、加大」必须用动名词 strengthening、intensifying（介词后跟 -ing）， 不能用动词原形 strengthen。",
-          "target": "Through a series of measures such as strengthening forest resource protection and intensifying pollution control, the ecological environment in many regions has improved remarkably."
+          "trunk": "主谓＝生态环境＋已改善（主语策略：原句主语） 句子真正的主干是后半截许多地区的生态环境得到了显著改善，主语 the ecological environment（in many regions），谓语「得到改善」其实是「环境被改善了」，写成 has improved 或 has been improved。前半截通过……等一系列措施只是方式状语，不是主干。",
+          "downgrade": "措施块降级为 through 引导的状语通过加强森林资源保护、加大污染治理力度等一系列措施整块降级成介词短语作状语：Through a series of measures such as strengthening forest resource protection and intensifying pollution control。注意「加强」「加大」是两个动词，并列后都改成动名词 strengthening / intensifying 挂在 such as 后，不另起谓语。",
+          "grammar": "时态 「得到了显著改善」强调动作已完成并对现在有影响，偏离全篇基调、用现在完成时 has improved / has been improved，这是基调允许的例外。 语态 「环境得到改善」是环境被改善，可用被动 has been improved；也可把 environment 作主语用主动 has improved（improve 可作不及物动词表「好转」）。两种都对，不要写成中式的 has been got improved。 单复数 「许多地区」是复数 many regions；「一系列措施」用 a series of measures（measures 复数，series 不变）。 动词形式 such as 之后的「加强、加大」必须用动名词 strengthening、intensifying（介词后跟 -ing）， 不能用动词原形 strengthen。",
+          "target": "Through a series of measures such as strengthening forest resource protection and intensifying pollution control, the ecological environment in many regions has improved remarkably.",
+          "zh": "通过加强森林资源保护、加大污染治理力度等一系列措施，许多地区的生态环境得到了显著改善。"
         },
         {
-          "trunk": "主语＝绿水青山，双谓语促进＋创造（主语策略：原句主语） 主语是原文给定译名的 绿水青山 (lucid waters and lush mountains)，它有两个并列动作：促进 了……产业的发展 和 创造了可观的经济效益。骨架是 Lucid waters and lush mountains have promoted… and created…，一个主语带两个并列谓语。",
-          "downgrade": "两动作并列，时态保持一致 两个谓语 have promoted 与 (have) created 并列，第二个谓语可省略助动词 have，只要时态平 行即可。「当地的旅游、健康等产业」译成 the development of local industries such as tourism and health care，用 such as 列举、用 the development of 承接「……产业的发展」。",
-          "grammar": "时态 「促进了、创造了」表已产生并延续至今的成效，用现在完成时 have promoted、(have) created；主语是复数概念 lucid waters and lush mountains，助动词用 have。 单复数 并列主语 waters and mountains 视为复数，谓语用 have 不用 has；「产业」复数 industries。 用词 「可观的经济效益」译 considerable economic benefits（benefits 复数）；「促进」用 promote／boost／facilitate 均可，不要用生硬的 push。 短语搭配 「健康产业」指大健康产业，译 health care（industry）或 health industry 更准；「旅游业」 tourism 本身即名词，不必再加 industry。",
-          "target": "Lucid waters and lush mountains have promoted the development of local industries such as tourism and health care, generating considerable economic benefits."
+          "trunk": "主语＝绿水青山，双谓语促进＋创造（主语策略：原句主语） 主语是原文给定译名的绿水青山 (lucid waters and lush mountains)，它有两个并列动作：促进了……产业的发展和创造了可观的经济效益。骨架是 Lucid waters and lush mountains have promoted… and created…，一个主语带两个并列谓语。",
+          "downgrade": "两动作并列，时态保持一致两个谓语 have promoted 与 (have) created 并列，第二个谓语可省略助动词 have，只要时态平行即可。「当地的旅游、健康等产业」译成 the development of local industries such as tourism and health care，用 such as 列举、用 the development of 承接「……产业的发展」。",
+          "grammar": "时态 「促进了、创造了」表已产生并延续至今的成效，用现在完成时 have promoted、(have) created；主语是复数概念 lucid waters and lush mountains，助动词用 have。 单复数并列主语 waters and mountains 视为复数，谓语用 have 不用 has；「产业」复数 industries。 用词 「可观的经济效益」译 considerable economic benefits（benefits 复数）；「促进」用 promote／boost／facilitate 均可，不要用生硬的 push。 短语搭配 「健康产业」指大健康产业，译 health care（industry）或 health industry 更准；「旅游业」 tourism 本身即名词，不必再加 industry。",
+          "target": "Lucid waters and lush mountains have promoted the development of local industries such as tourism and health care, generating considerable economic benefits.",
+          "zh": "绿水青山 (lucid waters and lush mountains) 促进了当地的旅游、健康等产业的发展，创造了可观的经济效益。"
         },
         {
-          "trunk": "主语＝观念，谓语＝深入人心（主语策略：原句主语） 主干主语是 观念（the idea / concept），谓语是 已深入人心（has taken root / become deeply rooted）。「生态环境与人类社会和谐共存的」整块是修饰「观念」的定语，「如今」 「在中国」是时间／地点状语。",
-          "downgrade": "长定语降级为同位语从句／介词短语 生态环境与人类社会和谐共存的 这串定语降级安放到「观念」之后：the idea that ecology and human society coexist in harmony（that 引导同位语从句解释 idea），或 the idea of harmonious coexistence between the eco-environment and human society（介词短语）。 绝不照中文语序把定语全堆在 idea 前面。",
-          "grammar": "时态 「已深入人心」表已完成且影响持续，用现在完成时 has taken root / has become deeply rooted；句首「如今」对应 Today / Nowadays，与完成时并不冲突。 短语搭配 「深入人心」地道译法是 take root in people's minds / become deeply rooted / win popular support，不要逐字硬译成 deep into people's heart。 主谓一致 主语是单数 the idea / concept，谓语用 has（单数第三人称）。 用词 「和谐共存」译 coexist in harmony / harmonious coexistence；coexist 是不及物动词， 「与……共存」用 coexist with 或 between A and B。",
-          "target": "Today, the idea that ecology and human society can coexist in harmony has taken deep root in China."
+          "trunk": "主语＝观念，谓语＝深入人心（主语策略：原句主语） 主干主语是观念（the idea / concept），谓语是已深入人心（has taken root / become deeply rooted）。「生态环境与人类社会和谐共存的」整块是修饰「观念」的定语，「如今」 「在中国」是时间／地点状语。",
+          "downgrade": "长定语降级为同位语从句／介词短语生态环境与人类社会和谐共存的这串定语降级安放到「观念」之后：the idea that ecology and human society coexist in harmony（that 引导同位语从句解释 idea），或 the idea of harmonious coexistence between the eco-environment and human society（介词短语）。 绝不照中文语序把定语全堆在 idea 前面。",
+          "grammar": "时态 「已深入人心」表已完成且影响持续，用现在完成时 has taken root / has become deeply rooted；句首「如今」对应 Today / Nowadays，与完成时并不冲突。 短语搭配 「深入人心」地道译法是 take root in people's minds / become deeply rooted / win popular support，不要逐字硬译成 deep into people's heart。 主谓一致主语是单数 the idea / concept，谓语用 has（单数第三人称）。 用词 「和谐共存」译 coexist in harmony / harmonious coexistence；coexist 是不及物动词， 「与……共存」用 coexist with 或 between A and B。",
+          "target": "Today, the idea that ecology and human society can coexist in harmony has taken deep root in China.",
+          "zh": "如今，生态环境与人类社会和谐共存的观念在中国已深入人心。"
         },
         {
-          "trunk": "主语＝推进，谓语＝贡献＋提供经验（主语策略：原句主语） 主语是 绿色经济的推进（the promotion of the green economy），由「不仅……也……」连起两 个并列谓语：为中国可持续发展做出贡献 和 为全球环境保护提供了宝贵经验。骨架＝The promotion… not only contributes to… but also provides…。",
+          "trunk": "主语＝推进，谓语＝贡献＋提供经验（主语策略：原句主语） 主语是绿色经济的推进（the promotion of the green economy），由「不仅……也……」连起两个并列谓语：为中国可持续发展做出贡献和为全球环境保护提供了宝贵经验。骨架＝The promotion… not only contributes to… but also provides…。",
           "downgrade": "不仅……也……→not only… but also… 「不仅……也……」是固定的递进关联，对应 not only… but (also)…，把两个谓语 contributes to 与 provides 分别嵌进去：not only contributes to China's sustainable development but also provides valuable experience for global environmental protection。两个谓语保持平行。",
-          "grammar": "时态 整句陈述绿色经济推进的普遍意义，回指全篇基调用一般现在时 contributes、provides；主语 the promotion 单数，谓语加 s。 主谓一致 主语是单数 the promotion，not only / but also 连接的两个谓语都用第三人称单数 contributes、provides。 短语搭配 「为……做出贡献」固定搭配 contribute to（to 后接名词）；「为……提供」provide… for…； 「环境保护」environmental protection。 用词 「宝贵经验」译 valuable experience，experience 表「经验」时不可数，不加 s，前面也不加 a。",
-          "target": "The promotion of the green economy not only contributes to China's sustainable development but also provides valuable experience for global environmental protection."
+          "grammar": "时态整句陈述绿色经济推进的普遍意义，回指全篇基调用一般现在时 contributes、provides；主语 the promotion 单数，谓语加 s。 主谓一致主语是单数 the promotion，not only / but also 连接的两个谓语都用第三人称单数 contributes、provides。 短语搭配 「为……做出贡献」固定搭配 contribute to（to 后接名词）；「为……提供」provide… for…； 「环境保护」environmental protection。 用词 「宝贵经验」译 valuable experience，experience 表「经验」时不可数，不加 s，前面也不加 a。",
+          "target": "The promotion of the green economy not only contributes to China's sustainable development but also provides valuable experience for global environmental protection.",
+          "zh": "绿色经济的推进不仅能为中国可持续发展做出贡献，也为全球环境保护提供了宝贵经验。"
         }
       ]
     },
@@ -30670,40 +30738,46 @@
       "reference": "There is an old Chinese saying: \"A teacher for a day is a father for a lifetime.\" In the eyes of Chinese people, teachers not only impart knowledge, but also teach students how to be a good person. In ancient times, students had to hold a grand ceremony when they met their teacher for the first time, which was enough to show the high status of teachers. To carry forward the fine tradition of respecting teachers, China has observed September 10 of each year as Teachers' Day since 1985. On this day, students express their respect for teachers in various ways. Respecting teachers is a traditional virtue of the Chinese nation, and it has been carried forward in today's society.",
       "sentences": [
         {
-          "trunk": "There is an old Chinese saying 引出谚语（主语策略：There be） 中国有句老话 不是说「中国拥有话」，而是说「（在中国）存在一句老话」——表存在，英文最地 道的骨架是 There be 句型：There is（谓语）an old Chinese saying（真主语）。冒号后的谚语 一日为师，终身为父 作为 saying 的内容直接接在后面。",
-          "downgrade": "引语整体作同位内容，无需拆解 一日为师，终身为父 是 saying 的具体内容，英文惯例是冒号后直接接引号原文，相当于同位语， 不需要另造从句。谚语本身内部「一日／终身」对仗，译成 A teacher for a day is a father for a lifetime，用 for a day / for a lifetime 两个介词短语保住对仗感，而不是逐字硬译 one day be teacher。",
-          "grammar": "时态 回指全篇基调用一般现在时：谚语是超越时间的常理，There is、is 都用现在时；千万不要因为 「老话」听起来古老就用过去时 There was——谚语讲道理永远用现在时。 冠词 saying 是可数名词单数且首次出现、非特指→前面加 an（old 元音开头）：an old Chinese saying；谚语内部 a teacher / a father 均为泛指「任何一个」，用不定冠词 a。 单复数 「一日为师，终身为父」讲的是任何一个个体的情形，a teacher、a father、a lifetime 都用单 数；考生易顺手写成 teachers/fathers 复数，反而破坏对仗。",
-          "target": "There is an old Chinese saying: \"A teacher for a day is a father for a lifetime.\""
+          "trunk": "There is an old Chinese saying 引出谚语（主语策略：There be） 中国有句老话不是说「中国拥有话」，而是说「（在中国）存在一句老话」——表存在，英文最地道的骨架是 There be 句型：There is（谓语）an old Chinese saying（真主语）。冒号后的谚语一日为师，终身为父作为 saying 的内容直接接在后面。",
+          "downgrade": "引语整体作同位内容，无需拆解一日为师，终身为父是 saying 的具体内容，英文惯例是冒号后直接接引号原文，相当于同位语， 不需要另造从句。谚语本身内部「一日／终身」对仗，译成 A teacher for a day is a father for a lifetime，用 for a day / for a lifetime 两个介词短语保住对仗感，而不是逐字硬译 one day be teacher。",
+          "grammar": "时态回指全篇基调用一般现在时：谚语是超越时间的常理，There is、is 都用现在时；千万不要因为 「老话」听起来古老就用过去时 There was——谚语讲道理永远用现在时。 冠词 saying 是可数名词单数且首次出现、非特指→前面加 an（old 元音开头）：an old Chinese saying；谚语内部 a teacher / a father 均为泛指「任何一个」，用不定冠词 a。 单复数 「一日为师，终身为父」讲的是任何一个个体的情形，a teacher、a father、a lifetime 都用单数；考生易顺手写成 teachers/fathers 复数，反而破坏对仗。",
+          "target": "There is an old Chinese saying: \"A teacher for a day is a father for a lifetime.\"",
+          "zh": "中国有句老话：\"一日为师，终身为父\"。"
         },
         {
-          "trunk": "teachers not only impart…but also teach…（主语策略：原句主语） 中文主语明确：老师不仅传授知识，更教给学生做人的道理 中做动作的是「老师」→主语 teachers（泛指教师这一类人，用复数）；核心动词有两个「传授」「教给」，由「不仅…… 更……」并列为共同谓语：not only impart knowledge, but also teach students…，宾语分别是 knowledge 和 students。",
-          "downgrade": "「在中国人的观念里」降为介词短语，「做人的道理」译为不定式短语 在中国人的观念里 是范围状语，降级为句首介词短语 In the eyes of Chinese people，不要另起 In Chinese people's concept is… 这种残句；做人的道理 是「教给学生」的内容，译成 how to be a good person（疑问词+不定式作宾语），比 the principles of being a person 更口语地道 且不易写错。",
-          "grammar": "时态 回指全篇基调用一般现在时：老师不仅传授知识 说的是教师这一角色的常态职责，impart / teach 用原形。 主谓一致 主语 teachers 为复数泛指，谓语 impart、teach 均用动词原形，不能加 -s；考生常受「老师」中 文无单复数影响，随手写成 the teacher imparts，与后文 students 复数搭配失衡。 单复数 「老师」「学生」都是泛指一类人→teachers、students 复数且不加 the（复数泛指表类别时前面 裸奔）；knowledge 是不可数名词，绝不能写成 knowledges。",
-          "target": "In the eyes of Chinese people, teachers not only impart knowledge, but also teach students how to be a good person."
+          "trunk": "teachers not only impart…but also teach…（主语策略：原句主语） 中文主语明确：老师不仅传授知识，更教给学生做人的道理中做动作的是「老师」→主语 teachers（泛指教师这一类人，用复数）；核心动词有两个「传授」「教给」，由「不仅…… 更……」并列为共同谓语：not only impart knowledge, but also teach students…，宾语分别是 knowledge 和 students。",
+          "downgrade": "「在中国人的观念里」降为介词短语，「做人的道理」译为不定式短语在中国人的观念里是范围状语，降级为句首介词短语 In the eyes of Chinese people，不要另起 In Chinese people's concept is… 这种残句；做人的道理是「教给学生」的内容，译成 how to be a good person（疑问词+不定式作宾语），比 the principles of being a person 更口语地道且不易写错。",
+          "grammar": "时态回指全篇基调用一般现在时：老师不仅传授知识说的是教师这一角色的常态职责，impart / teach 用原形。 主谓一致主语 teachers 为复数泛指，谓语 impart、teach 均用动词原形，不能加 -s；考生常受「老师」中文无单复数影响，随手写成 the teacher imparts，与后文 students 复数搭配失衡。 单复数 「老师」「学生」都是泛指一类人→teachers、students 复数且不加 the（复数泛指表类别时前面裸奔）；knowledge 是不可数名词，绝不能写成 knowledges。",
+          "target": "In the eyes of Chinese people, teachers not only impart knowledge, but also teach students how to be a good person.",
+          "zh": "在中国人的观念里，老师不仅传授知识，更教给学生做人的道理。"
         },
         {
-          "trunk": "students had to hold a grand ceremony（主语策略：原句主语） 主干取自 学生初次见老师时要举行隆重的仪式：做动作的是「学生」→主语 students；核心动词 「举行」→谓语 hold（「要」表必须，译为情态化的 had to hold）；宾语 a grand ceremony。 后半句 足见老师地位之高 不另立主干，留给降级处理。",
-          "downgrade": "「初次见老师时」降为时间状语从句，「足见……」降为which非限定定语从句 「初次见老师时」→ when they met their teacher for the first time，作时间状语挂在主干后； 足见老师地位之高 是对整件事的评论，英文惯用 which 引导的非限定定语从句承接：which was enough to show the high status of teachers（which 指代前面整件事）。「地位之高」这个 「之」字结构不要硬译成 so high status，转写为名词短语 the high status of teachers 或宾语从 句 how high teachers' status was。",
-          "grammar": "时态 本句是全篇基调的第一处正当偏离：在古代 明确指过去，主从句都切一般过去时——had to hold、met、was enough to show。考生最易犯的错就是沿用上句的现在时 hold，时间词出现在 句首时必须警觉。 主谓一致 when 从句主语 they 指代 students，谓语 met 用过去式与主句一致；which 从句的 be 动词跟前 面整件事（单数概念）→用 was。 单复数与冠词 ceremony 可数，「一场隆重的仪式」→a grand ceremony；their teacher 指每个学生拜的那一 位老师，用单数即可；status 此处不可数，the high status 不加 -s。",
-          "target": "In ancient times, students had to hold a grand ceremony when they met their teacher for the first time, which was enough to show the high status of teachers."
+          "trunk": "students had to hold a grand ceremony（主语策略：原句主语） 主干取自学生初次见老师时要举行隆重的仪式：做动作的是「学生」→主语 students；核心动词 「举行」→谓语 hold（「要」表必须，译为情态化的 had to hold）；宾语 a grand ceremony。 后半句足见老师地位之高不另立主干，留给降级处理。",
+          "downgrade": "「初次见老师时」降为时间状语从句，「足见……」降为which非限定定语从句 「初次见老师时」→ when they met their teacher for the first time，作时间状语挂在主干后； 足见老师地位之高是对整件事的评论，英文惯用 which 引导的非限定定语从句承接：which was enough to show the high status of teachers（which 指代前面整件事）。「地位之高」这个 「之」字结构不要硬译成 so high status，转写为名词短语 the high status of teachers 或宾语从句 how high teachers' status was。",
+          "grammar": "时态本句是全篇基调的第一处正当偏离：在古代明确指过去，主从句都切一般过去时——had to hold、met、was enough to show。考生最易犯的错就是沿用上句的现在时 hold，时间词出现在句首时必须警觉。 主谓一致 when 从句主语 they 指代 students，谓语 met 用过去式与主句一致；which 从句的 be 动词跟前面整件事（单数概念）→用 was。 单复数与冠词 ceremony 可数，「一场隆重的仪式」→a grand ceremony；their teacher 指每个学生拜的那一位老师，用单数即可；status 此处不可数，the high status 不加 -s。",
+          "target": "In ancient times, students had to hold a grand ceremony when they met their teacher for the first time, which was enough to show the high status of teachers.",
+          "zh": "在古代，学生初次见老师时要举行隆重的仪式，足见老师地位之高。"
         },
         {
-          "trunk": "China has observed September 10 as Teachers' Day（主语策略：原句主语） 主干取自 中国从1985年开始将每年的9月10日定为教师节：动作发出者是「中国」→主语 China； 核心动作「（定为／把……当作节日来过）」→谓语 has observed（observe a day＝过某个纪念 日，可延续，配 since 1985）；宾语 September 10，as Teachers' Day 作宾语补足语。「每年 的」→ of each year 作后置定语。",
-          "downgrade": "「为弘扬……」降为不定式目的状语，「从1985年开始」降为since短语 为弘扬尊师的优良传统 表目的，降级为句首不定式 To carry forward the fine tradition of respecting teachers（「尊师」按全局词表统一用 respecting teachers，「弘扬」用 carry forward，比 promote 更贴「优良传统」）；从1985年开始 降级为句尾介词短语 since 1985， 不要译成 from 1985 began 这种中式结构。",
-          "grammar": "时态 从1985年开始＝从过去持续到现在→用现在完成时 has observed，这是全篇基调的第二处正当偏 离。注意动词必须可持续：observe／celebrate 年年重复成立；若用 designate（一次性指定） 就得改成 In 1985, China designated… 一般过去时，二者只能选一套，不能写成 has designated…since 1985。 主谓一致 主语 China 是单数国家名→助动词用 has，不是 have。 专有名词写法 教师节 按词表统一写 Teachers' Day：复数 teachers＋撇号，Day 大写；September 10 月份首 字母大写。这是阅卷一眼可见的拼写硬伤点。",
-          "target": "To carry forward the fine tradition of respecting teachers, China has observed September 10 of each year as Teachers' Day since 1985."
+          "trunk": "China has observed September 10 as Teachers' Day（主语策略：原句主语） 主干取自中国从1985年开始将每年的9月10日定为教师节：动作发出者是「中国」→主语 China； 核心动作「（定为／把……当作节日来过）」→谓语 has observed（observe a day＝过某个纪念日，可延续，配 since 1985）；宾语 September 10，as Teachers' Day 作宾语补足语。「每年的」→ of each year 作后置定语。",
+          "downgrade": "「为弘扬……」降为不定式目的状语，「从1985年开始」降为since短语为弘扬尊师的优良传统表目的，降级为句首不定式 To carry forward the fine tradition of respecting teachers（「尊师」按全局词表统一用 respecting teachers，「弘扬」用 carry forward，比 promote 更贴「优良传统」）；从1985年开始降级为句尾介词短语 since 1985， 不要译成 from 1985 began 这种中式结构。",
+          "grammar": "时态从1985年开始＝从过去持续到现在→用现在完成时 has observed，这是全篇基调的第二处正当偏离。注意动词必须可持续：observe／celebrate 年年重复成立；若用 designate（一次性指定） 就得改成 In 1985, China designated… 一般过去时，二者只能选一套，不能写成 has designated…since 1985。 主谓一致主语 China 是单数国家名→助动词用 has，不是 have。 专有名词写法教师节按词表统一写 Teachers' Day：复数 teachers＋撇号，Day 大写；September 10 月份首字母大写。这是阅卷一眼可见的拼写硬伤点。",
+          "target": "To carry forward the fine tradition of respecting teachers, China has observed September 10 of each year as Teachers' Day since 1985.",
+          "zh": "为弘扬尊师的优良传统，中国从1985年开始将每年的9月10日定为教师节。"
         },
         {
-          "trunk": "students express their respect（主语策略：原句主语） 学生以各种方式表达对老师的敬意 主语明确是「学生」→students；核心动词「表达」 →express；宾语「敬意」→their respect（respect 表「敬意」时不可数）。这是典型的主谓宾简 单句骨架。",
-          "downgrade": "「在这一天」「以各种方式」都降为介词短语，「对老师的」用for引出 「在这一天」→ On this day 句首时间状语（自然回指上句的 Teachers' Day，衔接交给第三 步）；「以各种方式」→ in various ways 句尾方式状语；对老师的敬意 中「对……的敬意」英文 固定搭配 respect for teachers，用介词 for 引出对象，不要译成 to teachers' respect。",
-          "grammar": "时态 回指全篇基调用一般现在时：每年的教师节都如此，是反复发生的常态→express 用原形。 单复数 ways 前有 various（多种的）→必须用复数 ways；students、teachers 均为泛指复数；respect 表敬意不可数，不加 -s。 介词搭配 「以……方式」用 in（in various ways），不用 with；「对某人的敬意」用 respect for sb.；「在 这一天」用 On（具体某天用 on，不用 in）。介词是主体考生重灾区，每个介词都按固定搭配核对 一遍。",
-          "target": "On this day, students express their respect for teachers in various ways."
+          "trunk": "students express their respect（主语策略：原句主语） 学生以各种方式表达对老师的敬意主语明确是「学生」→students；核心动词「表达」 →express；宾语「敬意」→their respect（respect 表「敬意」时不可数）。这是典型的主谓宾简单句骨架。",
+          "downgrade": "「在这一天」「以各种方式」都降为介词短语，「对老师的」用for引出 「在这一天」→ On this day 句首时间状语（自然回指上句的 Teachers' Day，衔接交给第三步）；「以各种方式」→ in various ways 句尾方式状语；对老师的敬意中「对……的敬意」英文固定搭配 respect for teachers，用介词 for 引出对象，不要译成 to teachers' respect。",
+          "grammar": "时态回指全篇基调用一般现在时：每年的教师节都如此，是反复发生的常态→express 用原形。 单复数 ways 前有 various（多种的）→必须用复数 ways；students、teachers 均为泛指复数；respect 表敬意不可数，不加 -s。 介词搭配 「以……方式」用 in（in various ways），不用 with；「对某人的敬意」用 respect for sb.；「在这一天」用 On（具体某天用 on，不用 in）。介词是主体考生重灾区，每个介词都按固定搭配核对一遍。",
+          "target": "On this day, students express their respect for teachers in various ways.",
+          "zh": "在这一天，学生以各种方式表达对老师的敬意。"
         },
         {
-          "trunk": "Respecting teachers is a traditional virtue（主语策略：原句主语） 尊师是中华民族的传统美德 中「尊师」是动作短语作主语，英文动词不能直接作主语，要动名词化 →Respecting teachers（动名词短语作主语，视为单数）；谓语 is；表语 a traditional virtue of the Chinese nation（「中华民族」按词表统一译法）。",
-          "downgrade": "「得到了发扬光大」转为and并列分句的被动谓语，「在当今社会」降为介词短语 在当今社会得到了发扬光大 与前半句共享主语「尊师」，用 and it has been carried forward 承 接（it 指代 Respecting teachers，避免重复动名词短语）；「发扬光大」＝被弘扬光大，英文须 用被动 has been carried forward；「在当今社会」→ in today's society 句尾状语。",
-          "grammar": "时态 得到了发扬光大 中「得到了」表至今已实现的结果→用现在完成时 has been carried forward； 前半句「是美德」是永恒判断→is 用一般现在时，与全篇基调一致。一句之内两种时态各有依据， 不是随意切换。 语态 「发扬光大」的承受者是「尊师」→被动语态 has been carried forward；若写成 has carried forward 就变成「尊师弘扬了别人」，意思全反。 主谓一致 动名词短语 Respecting teachers 作主语视为单数→is、has；考生易被 teachers 复数带偏写成 are/have。 冠词 virtue 可数，「一种传统美德」→a traditional virtue；the Chinese nation 特指中华民族→加 the。",
-          "target": "Respecting teachers is a traditional virtue of the Chinese nation, and it has been carried forward in today's society."
+          "trunk": "Respecting teachers is a traditional virtue（主语策略：原句主语） 尊师是中华民族的传统美德中「尊师」是动作短语作主语，英文动词不能直接作主语，要动名词化 →Respecting teachers（动名词短语作主语，视为单数）；谓语 is；表语 a traditional virtue of the Chinese nation（「中华民族」按词表统一译法）。",
+          "downgrade": "「得到了发扬光大」转为and并列分句的被动谓语，「在当今社会」降为介词短语在当今社会得到了发扬光大与前半句共享主语「尊师」，用 and it has been carried forward 承接（it 指代 Respecting teachers，避免重复动名词短语）；「发扬光大」＝被弘扬光大，英文须用被动 has been carried forward；「在当今社会」→ in today's society 句尾状语。",
+          "grammar": "时态得到了发扬光大中「得到了」表至今已实现的结果→用现在完成时 has been carried forward； 前半句「是美德」是永恒判断→is 用一般现在时，与全篇基调一致。一句之内两种时态各有依据， 不是随意切换。 语态 「发扬光大」的承受者是「尊师」→被动语态 has been carried forward；若写成 has carried forward 就变成「尊师弘扬了别人」，意思全反。 主谓一致动名词短语 Respecting teachers 作主语视为单数→is、has；考生易被 teachers 复数带偏写成 are/have。 冠词 virtue 可数，「一种传统美德」→a traditional virtue；the Chinese nation 特指中华民族→加 the。",
+          "target": "Respecting teachers is a traditional virtue of the Chinese nation, and it has been carried forward in today's society.",
+          "zh": "尊师是中华民族的传统美德，在当今社会得到了发扬光大。"
         }
       ]
     },
@@ -32716,34 +32790,39 @@
       "reference": "Dining etiquette is an important part of traditional Chinese culture, embodying the warm and courteous way of treating guests. To entertain guests, the host prepares rich and exquisite dishes according to their tastes and preferences. The seating arrangement is very particular: the host sits in the seat directly facing the gate, while the most important guest sits beside him. During the meal, he refills wine and adds more dishes for the guests from time to time. This unique dining etiquette has lasted for thousands of years and has played an important role in promoting harmonious interpersonal relationships.",
       "sentences": [
         {
-          "trunk": "主干：Dining etiquette is an important part（主语策略：原句主语） 餐桌礼仪 (dining etiquette) 是中华传统文化的重要组成部分 是典型的「是」字判断句，中文主语 「餐桌礼仪」明确，直接译作 Dining etiquette 作主语，谓语用 is，宾语「重要组成部分」译 an important part of traditional Chinese culture。后半句「蕴含着…待客之道」是第二个动词，先 不抢谓语位置，留到降级处理。",
-          "downgrade": "「蕴含」降级为现在分词 embodying 蕴含着热情有礼的待客之道 是对前半句的补充说明，逻辑主语仍是餐桌礼仪，故译成现在分词短语 embodying the warm and courteous way of treating guests，用逗号挂在主干后作伴随补充； 「热情有礼」译定语 warm and courteous 修饰「待客之道」。这比 and embodies 更紧凑，也 比硬拆成两句更连贯。",
-          "grammar": "时态 回指全篇基调：介绍文化事实的客观判断句，is 用一般现在时，embodying 为分词不随时态变 化；依据见 餐桌礼仪 (dining etiquette) 是中华传统文化的重要组成部分。 冠词 「重要组成部分」是可数单数，译 an important part，important 以元音开头，不定冠词用 an 不用 a；漏冠词是主体考生最高频的扣分点之一。 主谓一致 主语 Dining etiquette 是单数概念，谓语用 is 不用 are；embodying 不受人称影响，无需纠结变 形。",
-          "target": "Dining etiquette is an important part of traditional Chinese culture, embodying the warm and courteous way of treating guests."
+          "trunk": "主干：Dining etiquette is an important part（主语策略：原句主语） 餐桌礼仪 (dining etiquette) 是中华传统文化的重要组成部分是典型的「是」字判断句，中文主语 「餐桌礼仪」明确，直接译作 Dining etiquette 作主语，谓语用 is，宾语「重要组成部分」译 an important part of traditional Chinese culture。后半句「蕴含着…待客之道」是第二个动词，先不抢谓语位置，留到降级处理。",
+          "downgrade": "「蕴含」降级为现在分词 embodying 蕴含着热情有礼的待客之道是对前半句的补充说明，逻辑主语仍是餐桌礼仪，故译成现在分词短语 embodying the warm and courteous way of treating guests，用逗号挂在主干后作伴随补充； 「热情有礼」译定语 warm and courteous 修饰「待客之道」。这比 and embodies 更紧凑，也比硬拆成两句更连贯。",
+          "grammar": "时态回指全篇基调：介绍文化事实的客观判断句，is 用一般现在时，embodying 为分词不随时态变化；依据见餐桌礼仪 (dining etiquette) 是中华传统文化的重要组成部分。 冠词 「重要组成部分」是可数单数，译 an important part，important 以元音开头，不定冠词用 an 不用 a；漏冠词是主体考生最高频的扣分点之一。 主谓一致主语 Dining etiquette 是单数概念，谓语用 is 不用 are；embodying 不受人称影响，无需纠结变形。",
+          "target": "Dining etiquette is an important part of traditional Chinese culture, embodying the warm and courteous way of treating guests.",
+          "zh": "餐桌礼仪 (dining etiquette) 是中华传统文化的重要组成部分，蕴含着热情有礼的待客之道。"
         },
         {
-          "trunk": "主干：the host prepares dishes（主语策略：原句主语） 主人会根据客人的口味和喜好准备丰富精致的菜肴 的核心动词是「准备」，发出者是「主人」，译 the host（泛指任何请客的主人，用 the 加单数表一类人），谓语 prepares，宾语「菜肴」译 dishes。「为了招待客人」与「根据客人的口味和喜好」都是修饰成分，不入主干。",
-          "downgrade": "目的前置句首，依据后置句尾 为了招待客人 表目的，译不定式 To entertain guests 放句首；根据客人的口味和喜好 表依据，译 介词短语 according to their tastes and preferences 放句尾；「丰富精致的」两个形容词直接前 置修饰 dishes：rich and exquisite dishes。整句形成「目的状语＋主谓宾＋依据状语」的英文 序，而不是照中文语序平铺。",
-          "grammar": "时态 「会」在此表一贯做法而非将来，回指全篇基调用一般现在时 prepares，不译 will prepare；判断 标准：去掉「会」句子仍成立且讲的是惯例→一般现在时。见 主人会根据客人的口味和喜好准备丰 富精致的菜肴。 单复数 「客人」泛指多位，用复数 guests；「口味和喜好」两样并列，tastes and preferences 都用复 数；dishes 用复数表多道菜。 类指表达 「主人」指任何请客的主人这一类人，英文用 the 加单数 the host 表类指；句中 their 指代 guests，别与 the host 混。",
-          "target": "To entertain guests, the host prepares rich and exquisite dishes according to their tastes and preferences."
+          "trunk": "主干：the host prepares dishes（主语策略：原句主语） 主人会根据客人的口味和喜好准备丰富精致的菜肴的核心动词是「准备」，发出者是「主人」，译 the host（泛指任何请客的主人，用 the 加单数表一类人），谓语 prepares，宾语「菜肴」译 dishes。「为了招待客人」与「根据客人的口味和喜好」都是修饰成分，不入主干。",
+          "downgrade": "目的前置句首，依据后置句尾为了招待客人表目的，译不定式 To entertain guests 放句首；根据客人的口味和喜好表依据，译介词短语 according to their tastes and preferences 放句尾；「丰富精致的」两个形容词直接前置修饰 dishes：rich and exquisite dishes。整句形成「目的状语＋主谓宾＋依据状语」的英文序，而不是照中文语序平铺。",
+          "grammar": "时态 「会」在此表一贯做法而非将来，回指全篇基调用一般现在时 prepares，不译 will prepare；判断标准：去掉「会」句子仍成立且讲的是惯例→一般现在时。见主人会根据客人的口味和喜好准备丰富精致的菜肴。 单复数 「客人」泛指多位，用复数 guests；「口味和喜好」两样并列，tastes and preferences 都用复数；dishes 用复数表多道菜。 类指表达 「主人」指任何请客的主人这一类人，英文用 the 加单数 the host 表类指；句中 their 指代 guests，别与 the host 混。",
+          "target": "To entertain guests, the host prepares rich and exquisite dishes according to their tastes and preferences.",
+          "zh": "为了招待客人，主人会根据客人的口味和喜好准备丰富精致的菜肴。"
         },
         {
-          "trunk": "主干：The seating arrangement is very particular（主语策略：原句主语） 第一小句 就餐座位的安排非常讲究 自带主语「安排」，译 The seating arrangement，「讲究」 是形容词性谓语，译 is very particular。后两小句是对「讲究」的具体分说；其中 在主人身边就 座的是最重要的客人 是倒装句，须先还原成正装「最重要的客人在主人身边就座」，主语是 the most important guest，谓语 sits。",
-          "downgrade": "一句总起，冒号引出两句分说 三个小句是「总说讲究＋两句分说如何讲究」的关系。总起句 The seating arrangement is very particular 后用冒号引出分说：主人坐在正对大门的位置 译 the host sits in the seat directly facing the gate，「正对大门的」译 directly facing the gate 作 the seat 的后置定语；在主人身 边就座的是最重要的客人 还原后译 the most important guest sits beside the host，两句分说用 while 连接显出主人与客人的对照。",
-          "grammar": "时态 回指基调：描述座位安排的一贯规矩，sits 用一般现在时，见 主人坐在正对大门的位置。 冠词与最高级 「最重要的客人」是最高级，英文必须 the most important guest，the 不可省；「大门」特指宴 请场地的大门，用 the gate（中式宅院大门用 gate 比 door 贴切）。 单复数 「就餐座位的安排」译 the seating arrangement，seating 为动名词不可数；guest 此处指「最 重要的那一位」，用单数，与句2的 guests 不冲突。",
-          "target": "The seating arrangement is very particular: the host sits in the seat directly facing the gate, while the most important guest sits beside the host."
+          "trunk": "主干：The seating arrangement is very particular（主语策略：原句主语） 第一小句就餐座位的安排非常讲究自带主语「安排」，译 The seating arrangement，「讲究」 是形容词性谓语，译 is very particular。后两小句是对「讲究」的具体分说；其中在主人身边就座的是最重要的客人是倒装句，须先还原成正装「最重要的客人在主人身边就座」，主语是 the most important guest，谓语 sits。",
+          "downgrade": "一句总起，冒号引出两句分说三个小句是「总说讲究＋两句分说如何讲究」的关系。总起句 The seating arrangement is very particular 后用冒号引出分说：主人坐在正对大门的位置译 the host sits in the seat directly facing the gate，「正对大门的」译 directly facing the gate 作 the seat 的后置定语；在主人身边就座的是最重要的客人还原后译 the most important guest sits beside the host，两句分说用 while 连接显出主人与客人的对照。",
+          "grammar": "时态回指基调：描述座位安排的一贯规矩，sits 用一般现在时，见主人坐在正对大门的位置。 冠词与最高级 「最重要的客人」是最高级，英文必须 the most important guest，the 不可省；「大门」特指宴请场地的大门，用 the gate（中式宅院大门用 gate 比 door 贴切）。 单复数 「就餐座位的安排」译 the seating arrangement，seating 为动名词不可数；guest 此处指「最重要的那一位」，用单数，与句2的 guests 不冲突。",
+          "target": "The seating arrangement is very particular: the host sits in the seat directly facing the gate, while the most important guest sits beside the host.",
+          "zh": "就餐座位的安排非常讲究，主人坐在正对大门的位置，在主人身边就座的是最重要的客人。"
         },
         {
-          "trunk": "主干：the host refills wine and adds dishes（主语策略：原句主语） 主人会不时地为客人添酒加菜 主语「主人」沿用 the host；「添酒加菜」是四字格，实含两个动 作，拆成并列谓语 refills wine and adds dishes（为客人续酒、添菜）。「进餐时」「不时地」 「为客人」都是状语，不入主干。",
-          "downgrade": "三个状语各归其位 进餐时 译 During the meal 放句首点明场景；「不时地」译固定短语 from time to time 放句 尾；「为客人」译 for the guests 紧跟谓语后。整句为「时间状语＋主谓宾＋对象＋频度状语」的 英文语序，不把三个状语都堆在动词前（那是中文语序）。",
-          "grammar": "时态 「会」表习惯做法，回指基调用一般现在时，与第2句的「会」同样处理；见 主人会不时地为客人 添酒加菜。 主谓一致 主语 the host 是第三人称单数，refills 与 adds 都要加 s；并列谓语两个动词都要随主语变形，漏 掉第二个 s 是高频失误。 短语搭配 「不时地」固定译 from time to time（time 前无冠词，也不用复数 times）；「进餐时」用 During the meal 而非 In the meal，介词 during 表「在…期间」。",
-          "target": "During the meal, the host refills wine and adds more dishes for the guests from time to time."
+          "trunk": "主干：the host refills wine and adds dishes（主语策略：原句主语） 主人会不时地为客人添酒加菜主语「主人」沿用 the host；「添酒加菜」是四字格，实含两个动作，拆成并列谓语 refills wine and adds dishes（为客人续酒、添菜）。「进餐时」「不时地」 「为客人」都是状语，不入主干。",
+          "downgrade": "三个状语各归其位进餐时译 During the meal 放句首点明场景；「不时地」译固定短语 from time to time 放句尾；「为客人」译 for the guests 紧跟谓语后。整句为「时间状语＋主谓宾＋对象＋频度状语」的英文语序，不把三个状语都堆在动词前（那是中文语序）。",
+          "grammar": "时态 「会」表习惯做法，回指基调用一般现在时，与第2句的「会」同样处理；见主人会不时地为客人添酒加菜。 主谓一致主语 the host 是第三人称单数，refills 与 adds 都要加 s；并列谓语两个动词都要随主语变形，漏掉第二个 s 是高频失误。 短语搭配 「不时地」固定译 from time to time（time 前无冠词，也不用复数 times）；「进餐时」用 During the meal 而非 In the meal，介词 during 表「在…期间」。",
+          "target": "During the meal, the host refills wine and adds more dishes for the guests from time to time.",
+          "zh": "进餐时，主人会不时地为客人添酒加菜。"
         },
         {
-          "trunk": "主干：This unique dining etiquette has lasted（主语策略：原句主语） 这种独特的餐桌礼仪已延续了数千年 主语「这种独特的餐桌礼仪」译 This unique dining etiquette（This 承接上文，兼作衔接手段），核心动词「延续」译 has lasted。「对促进和谐的 人际交往起到了重要的作用」是第二个谓语性成分，作并列谓语处理。",
-          "downgrade": "「起到重要作用」作并列谓语 play a role in doing 对促进和谐的人际交往起到了重要的作用 与「延续」共用主语，译成并列谓语 and has played an important role in promoting harmonious interpersonal relationships：「对…起到重要作用」 用固定句型 play an important role in doing sth，「促进」降级为 in 后的动名词 promoting， 「和谐的人际交往」译 harmonious interpersonal relationships 作 promoting 的宾语。两个谓 语共享主语，不硬拆两句。",
-          "grammar": "时态 「已延续了数千年」动作从过去持续至今，用现在完成时 has lasted，配 for thousands of years；这是对全篇一般现在时基调的合理偏离，依据就是原文 已延续了数千年 的「已」与 「了」。 介词搭配 play a role in 的 in 是介词，后接 promoting 不用 promote；thousands of 表概数必须用复数 thousands 加 of（不说 thousand of）。 单复数与冠词 role 是可数单数，play an important role 的 an 不可漏（important 元音开头）；「人际交往」 译 relationships 用复数表泛指各类人际往来。",
-          "target": "This unique dining etiquette has lasted for thousands of years and has played an important role in promoting harmonious interpersonal relationships."
+          "trunk": "主干：This unique dining etiquette has lasted（主语策略：原句主语） 这种独特的餐桌礼仪已延续了数千年主语「这种独特的餐桌礼仪」译 This unique dining etiquette（This 承接上文，兼作衔接手段），核心动词「延续」译 has lasted。「对促进和谐的人际交往起到了重要的作用」是第二个谓语性成分，作并列谓语处理。",
+          "downgrade": "「起到重要作用」作并列谓语 play a role in doing 对促进和谐的人际交往起到了重要的作用与「延续」共用主语，译成并列谓语 and has played an important role in promoting harmonious interpersonal relationships：「对…起到重要作用」 用固定句型 play an important role in doing sth，「促进」降级为 in 后的动名词 promoting， 「和谐的人际交往」译 harmonious interpersonal relationships 作 promoting 的宾语。两个谓语共享主语，不硬拆两句。",
+          "grammar": "时态 「已延续了数千年」动作从过去持续至今，用现在完成时 has lasted，配 for thousands of years；这是对全篇一般现在时基调的合理偏离，依据就是原文已延续了数千年的「已」与 「了」。 介词搭配 play a role in 的 in 是介词，后接 promoting 不用 promote；thousands of 表概数必须用复数 thousands 加 of（不说 thousand of）。 单复数与冠词 role 是可数单数，play an important role 的 an 不可漏（important 元音开头）；「人际交往」 译 relationships 用复数表泛指各类人际往来。",
+          "target": "This unique dining etiquette has lasted for thousands of years and has played an important role in promoting harmonious interpersonal relationships.",
+          "zh": "这种独特的餐桌礼仪已延续了数千年，对促进和谐的人际交往起到了重要的作用。"
         }
       ]
     },
@@ -34811,28 +34890,32 @@
       "reference": "In traditional Chinese culture, exchanging gifts among relatives and close friends is an important form of etiquette in interpersonal communication. Giving gifts is not only a material offering, but also an expression of affection, and an important bond that maintains interpersonal relationships. Such a carefully chosen gift that suits the recipient's preferences can often deepen mutual affection. Chinese people follow the tradition of reciprocity (mutually exchanging courtesies): when receiving gifts, they express their gratitude and return gifts at an appropriate time, so as to enhance their harmonious relationship.",
       "sentences": [
         {
-          "trunk": "互赠礼物是礼节（主语策略：原句主语） 中文核心动词是判断动词是字，其前的 亲朋好友之间互赠礼物 是动作性主语，英文用动名词短语 Exchanging gifts among relatives and close friends 顶上，谓语 is，表语 an important form of etiquette——主干即 Exchanging gifts ... is an important form of etiquette。",
-          "downgrade": "三处修饰各降级 主干之外三处成分各自降级安放：在中国传统文化中 是范围，译介词短语 In traditional Chinese culture 放句首作状语；亲朋好友之间 译介词短语 among relatives and close friends 挂在动名 词后；人际交往的一种重要 译 in interpersonal communication 作后置成分，不把一长串定语堆 在名词前。",
-          "grammar": "主谓一致 动名词短语 Exchanging gifts 作主语视为单数，谓语用 is 不用 are——主体考生极易被 gifts 带成 复数。 冠词与可数性 一种礼节译 an important form of etiquette：etiquette 是不可数名词，不能写 an etiquette， 要借 form of 来表达一种。 时态 回指全篇基调：客观陈述普遍事实，用一般现在时 is。",
-          "target": "In traditional Chinese culture, exchanging gifts among relatives and close friends is an important form of etiquette in interpersonal communication."
+          "trunk": "互赠礼物是礼节（主语策略：原句主语） 中文核心动词是判断动词是字，其前的亲朋好友之间互赠礼物是动作性主语，英文用动名词短语 Exchanging gifts among relatives and close friends 顶上，谓语 is，表语 an important form of etiquette——主干即 Exchanging gifts ... is an important form of etiquette。",
+          "downgrade": "三处修饰各降级主干之外三处成分各自降级安放：在中国传统文化中是范围，译介词短语 In traditional Chinese culture 放句首作状语；亲朋好友之间译介词短语 among relatives and close friends 挂在动名词后；人际交往的一种重要译 in interpersonal communication 作后置成分，不把一长串定语堆在名词前。",
+          "grammar": "主谓一致动名词短语 Exchanging gifts 作主语视为单数，谓语用 is 不用 are——主体考生极易被 gifts 带成复数。 冠词与可数性一种礼节译 an important form of etiquette：etiquette 是不可数名词，不能写 an etiquette， 要借 form of 来表达一种。 时态回指全篇基调：客观陈述普遍事实，用一般现在时 is。",
+          "target": "In traditional Chinese culture, exchanging gifts among relatives and close friends is an important form of etiquette in interpersonal communication.",
+          "zh": "在中国传统文化中，亲朋好友之间互赠礼物是人际交往的一种重要礼节 (etiquette) 。"
         },
         {
-          "trunk": "赠送礼物是三重身份（主语策略：原句主语） 核心结构是判断句 赠送礼物不仅是物质的馈赠，更是情感的表达：主语用动名词 Giving gifts，谓 语 is，馈赠、表达、纽带三个表语共用这一个 is，不必每截重复它是——主干 Giving gifts is not only ... but also ... 。",
-          "downgrade": "三个是字并一链 中文连下三个判断（不仅是物质的馈赠，更是情感的表达，是维系人际关系的重要纽带），英文不 能平铺成三个句子：前两个用 not only... but also... 并列表语 a material offering 与 an expression of affection；第三个用 and an important bond 接在同一条链上，其中 维系人际 关系的 降成后置定语 that maintains interpersonal relationships，而不是另起一个它是开头的 分句。",
-          "grammar": "平行结构 not only... but also... 两边词性必须对仗：都是名词短语（a material offering 与 an expression of affection），不能一边名词、一边塞个句子。 单复数与冠词 三个表语都是可数身份名词，各带 a 或 an；bond 后接定语从句时，从句谓语 maintains 跟 bond 的单数一致，别写成 maintain。 时态 仍回指全篇基调，用一般现在时 is 与 maintains。",
-          "target": "Giving gifts is not only a material offering, but also an expression of affection, and an important bond that maintains interpersonal relationships."
+          "trunk": "赠送礼物是三重身份（主语策略：原句主语） 核心结构是判断句赠送礼物不仅是物质的馈赠，更是情感的表达：主语用动名词 Giving gifts，谓语 is，馈赠、表达、纽带三个表语共用这一个 is，不必每截重复它是——主干 Giving gifts is not only ... but also ... 。",
+          "downgrade": "三个是字并一链中文连下三个判断（不仅是物质的馈赠，更是情感的表达，是维系人际关系的重要纽带），英文不能平铺成三个句子：前两个用 not only... but also... 并列表语 a material offering 与 an expression of affection；第三个用 and an important bond 接在同一条链上，其中维系人际关系的降成后置定语 that maintains interpersonal relationships，而不是另起一个它是开头的分句。",
+          "grammar": "平行结构 not only... but also... 两边词性必须对仗：都是名词短语（a material offering 与 an expression of affection），不能一边名词、一边塞个句子。 单复数与冠词三个表语都是可数身份名词，各带 a 或 an；bond 后接定语从句时，从句谓语 maintains 跟 bond 的单数一致，别写成 maintain。 时态仍回指全篇基调，用一般现在时 is 与 maintains。",
+          "target": "Giving gifts is not only a material offering, but also an expression of affection, and an important bond that maintains interpersonal relationships.",
+          "zh": "赠送礼物不仅是物质的馈赠，更是情感的表达，是维系人际关系的重要纽带。"
         },
         {
-          "trunk": "礼物加深感情（主语策略：原句主语） 核心动词是 加深，主语是礼物（A gift），往往 降为频度与情态色彩，谓语译 can often deepen，宾语彼此的感情译 mutual affection——主干 A gift can often deepen mutual affection。",
-          "downgrade": "两个定语一前一后 名词礼物前叠了两个定语（一份精心挑选、符合接受者喜好的礼物）：精心挑选只有两个字，用过 去分词 carefully chosen 放名词前；符合接受者喜好是个小句，前置会头重脚轻，降级为定语从句 that suits the recipient's preferences 挂名词后。",
-          "grammar": "冠词 一份礼物是泛指任何一份这样的礼物，用 A carefully chosen gift，不用 The。 单复数与所有格 接受者指任何一位收礼人，用单数加所有格 the recipient's preferences；preferences 用复数表 各类喜好。 时态 讲一般规律，can deepen 是一般现在时范畴，与全篇基调一致。",
-          "target": "A carefully chosen gift that suits the recipient's preferences can often deepen mutual affection."
+          "trunk": "礼物加深感情（主语策略：原句主语） 核心动词是加深，主语是礼物（A gift），往往降为频度与情态色彩，谓语译 can often deepen，宾语彼此的感情译 mutual affection——主干 A gift can often deepen mutual affection。",
+          "downgrade": "两个定语一前一后名词礼物前叠了两个定语（一份精心挑选、符合接受者喜好的礼物）：精心挑选只有两个字，用过去分词 carefully chosen 放名词前；符合接受者喜好是个小句，前置会头重脚轻，降级为定语从句 that suits the recipient's preferences 挂名词后。",
+          "grammar": "冠词一份礼物是泛指任何一份这样的礼物，用 A carefully chosen gift，不用 The。 单复数与所有格接受者指任何一位收礼人，用单数加所有格 the recipient's preferences；preferences 用复数表各类喜好。 时态讲一般规律，can deepen 是一般现在时范畴，与全篇基调一致。",
+          "target": "A carefully chosen gift that suits the recipient's preferences can often deepen mutual affection.",
+          "zh": "一份精心挑选、符合接受者喜好的礼物，往往能加深彼此的感情。"
         },
         {
-          "trunk": "中国人遵循传统（主语策略：原句主语） 主语 中国人 译 Chinese people（复数），核心谓语是遵循，译 follow，宾语传统译 the tradition；礼尚往来 降成 of reciprocity 作 tradition 的后置定语——主干 Chinese people follow the tradition of reciprocity。",
-          "downgrade": "后续动作各就各位 主句之后中文连排三个动作，按功能分级：接受礼物时会表达谢意 拆成时间状语 when receiving gifts 加谓语 express their gratitude；并适时回赠礼物 与表达谢意并列，用 and return gifts at an appropriate time 共用一个主语；以增进彼此的融洽关系 表目的，降级为不定式 so as to enhance their harmonious relationship——三层都挂在一个主句上，不另起新句。",
-          "grammar": "主谓一致 Chinese people 是复数主语，谓语 follow、express 一律不加 s；people 作人们讲永远是复数， 这是主体考生高频错点。 专名译法统一 礼尚往来按通读时定好的 the tradition of reciprocity 译，并把原文注释 mutually exchanging courtesies 照用，不自造拼音、不临时换译。 时态 描述一贯遵循的习俗，follow、express、return 全用一般现在时；接受礼物时用 when receiving 的省略状语，与主句自然衔接，无需单独变时态。",
-          "target": "Chinese people follow the tradition of reciprocity (mutually exchanging courtesies): when receiving gifts, they express their gratitude and return gifts at an appropriate time, so as to enhance their harmonious relationship."
+          "trunk": "中国人遵循传统（主语策略：原句主语） 主语中国人译 Chinese people（复数），核心谓语是遵循，译 follow，宾语传统译 the tradition；礼尚往来降成 of reciprocity 作 tradition 的后置定语——主干 Chinese people follow the tradition of reciprocity。",
+          "downgrade": "后续动作各就各位主句之后中文连排三个动作，按功能分级：接受礼物时会表达谢意拆成时间状语 when receiving gifts 加谓语 express their gratitude；并适时回赠礼物与表达谢意并列，用 and return gifts at an appropriate time 共用一个主语；以增进彼此的融洽关系表目的，降级为不定式 so as to enhance their harmonious relationship——三层都挂在一个主句上，不另起新句。",
+          "grammar": "主谓一致 Chinese people 是复数主语，谓语 follow、express 一律不加 s；people 作人们讲永远是复数， 这是主体考生高频错点。 专名译法统一礼尚往来按通读时定好的 the tradition of reciprocity 译，并把原文注释 mutually exchanging courtesies 照用，不自造拼音、不临时换译。 时态描述一贯遵循的习俗，follow、express、return 全用一般现在时；接受礼物时用 when receiving 的省略状语，与主句自然衔接，无需单独变时态。",
+          "target": "Chinese people follow the tradition of reciprocity (mutually exchanging courtesies): when receiving gifts, they express their gratitude and return gifts at an appropriate time, so as to enhance their harmonious relationship.",
+          "zh": "中国人遵循\"礼尚往来\" (mutually exchanging courtesies)的传统，接受礼物时会表达谢意，并适时回赠礼物，以增进彼此的融洽关系。"
         }
       ]
     },

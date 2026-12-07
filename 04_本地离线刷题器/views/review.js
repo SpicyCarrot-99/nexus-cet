@@ -39,6 +39,7 @@ Nexus.Views.Review = (function () {
       if (drillIdx >= items.length) drillIdx = 0;
       const [k, w] = items[drillIdx];
       const found = findFullQuestion(w.pid, w.no);
+      const p = found ? found.p : null;
       const q = found ? found.q : null;
       const opts = q && q.options ? q.options : [];
       const answered = Boolean(drillPicked);
@@ -47,9 +48,29 @@ Nexus.Views.Review = (function () {
         ? Object.entries(q.explain).filter(([, v]) => v !== null && v !== undefined && String(v).trim() !== '').map(([ek, ev]) => `<div class="exp-kv"><b>【${App.esc(ek)}】</b>${App.esc(ev)}</div>`).join('')
         : App.esc((q && q.explain) || '');
 
+      let passageHtml = '';
+      if (p && q) {
+        if (q.part === 'reading' && p.readingPassages) {
+          const passIdx = q.no <= 50 ? 0 : 1;
+          const rp = p.readingPassages[passIdx];
+          if (rp && Array.isArray(rp.paragraphs)) {
+            passageHtml = rp.paragraphs.map((pr, i) => `<p><span class="para-chip">P${i + 1}</span>${App.esc(pr)}</p>`).join('');
+          }
+        } else if (q.part === 'cloze' && p.cloze && p.cloze.passage) {
+          passageHtml = p.cloze.passage.split('\n').map(x => `<p>${App.esc(x)}</p>`).join('');
+        } else if (q.part === 'matching' && p.matching && Array.isArray(p.matching.paragraphs)) {
+          const titleHtml = p.matching.title ? `<h4 style="margin:0 0 8px;">${App.esc(p.matching.title)}</h4>` : '';
+          passageHtml = titleHtml + p.matching.paragraphs.map(pr => `<p><span class="para-chip">${App.esc(pr.label)}</span>${App.esc(pr.text)}</p>`).join('');
+        }
+      }
+
       document.getElementById('content').innerHTML = `
         <div class="card" style="max-width:780px;margin:0 auto;">
           <div class="card-title"><span>🔥 实战重刷 ${drillIdx + 1} / ${items.length} · ${App.esc(w.label)} Q${w.no}</span><span class="tag">${App.esc(w.subType)}</span></div>
+          ${passageHtml ? `<details style="margin-bottom:12px;">
+            <summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--pri);">📖 展开原题文章</summary>
+            <div class="passage-text dict-zone" style="margin-top:8px;max-height:320px;overflow-y:auto;padding:12px;background:var(--bg-soft);border-radius:8px;font-size:13.5px;line-height:1.75;">${passageHtml}</div>
+          </details>` : ''}
           <div class="passage-text" style="background:var(--bg-soft);padding:14px;border-radius:10px;margin-bottom:14px;">${App.esc((q && q.stem) || w.stem)}</div>
           ${opts.length ? opts.map((o, i) => {
             const L = LABELS[i];
@@ -113,7 +134,7 @@ Nexus.Views.Review = (function () {
         <div class="flashcard-inner">
           <div class="flashcard-face">
             <div style="font-size:32px;font-weight:800;font-family:Georgia,serif;">${App.esc(v.word)}</div>
-            <div style="margin-top:10px;font-size:12px;color:var(--txt-muted);">点击卡片翻转查看释义 · <button class="btn sm" onclick="event.stopPropagation();Nexus.Dict.speak('${App.esc(v.word).replace(/'/g,"\\'")}')">🔊 发音</button></div>
+            <div style="margin-top:10px;font-size:12px;color:var(--txt-muted);">点击卡片翻转查看释义 · <button class="btn sm" onclick="event.stopPropagation();Nexus.Views.Review.speakVocab()">🔊 发音</button></div>
           </div>
           <div class="flashcard-face flashcard-back">
             <div style="font-size:18px;font-weight:700;margin-bottom:8px;">${App.esc(v.mean || '暂无释义')}</div>
@@ -127,6 +148,7 @@ Nexus.Views.Review = (function () {
         <button class="btn sm" onclick="Nexus.Views.Review.gradeVocab(1)">困难</button>
         <button class="btn sm pri" onclick="Nexus.Views.Review.gradeVocab(2)">良好</button>
         <button class="btn sm ok" onclick="Nexus.Views.Review.gradeVocab(3)">简单</button>
+        <button class="btn sm" onclick="Nexus.Views.Review.removeVocab()">🗑️ 移除</button>
         <button class="btn pri" onclick="Nexus.Views.Review.stepVocab(1)">下一个 →</button>
       </div>`;
   }
@@ -185,6 +207,23 @@ Nexus.Views.Review = (function () {
       renderWrongBook();
     },
     flipVocab() { vocabFlipped = !vocabFlipped; renderVocab(); },
+    speakVocab() {
+      const st = Nexus.State.get();
+      if (!st.vocab.length) return;
+      const v = st.vocab[vocabIdx % st.vocab.length];
+      if (v && v.word) Nexus.Dict.speak(v.word);
+    },
+    removeVocab() {
+      const st = Nexus.State.get();
+      if (!st.vocab.length) return;
+      const idx = vocabIdx % st.vocab.length;
+      const [removed] = st.vocab.splice(idx, 1);
+      if (vocabIdx >= st.vocab.length) vocabIdx = 0;
+      vocabFlipped = false;
+      Nexus.State.save();
+      App.toast(`已移除生词：${removed ? removed.word : ''}`);
+      renderVocab();
+    },
     stepVocab(d) {
       const len = Nexus.State.get().vocab.length;
       if (!len) return;

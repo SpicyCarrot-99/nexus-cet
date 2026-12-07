@@ -43,11 +43,13 @@ Nexus.Views.Blitz = (function () {
   let forgeIdx = 0;
   let forgeStep = 0;
   let forgeDrafts = {};
+  let forgeDiffHtml = '';
 
   // ---- 4. VocabCamp ----
   let vocabQuery = '';
   let vocabFilter = 'all'; // 'all' | 'cloze' | 'academic'
   let vocabPage = 0;
+  let vocabSlice = [];
   const VOCAB_PAGE_SIZE = 30;
 
   // ---- 5. Traps Lab ----
@@ -261,14 +263,87 @@ Nexus.Views.Blitz = (function () {
     if (forgeItems) return forgeItems;
     const out = [];
     (Nexus.State.getBank() || []).forEach(p => {
+      const source = (p.translation && p.translation.source) || '';
       (p.translation.sentences || []).forEach((s, i) => {
         if (s && s.target && s.trunk) {
-          out.push({ id: `${p.id}_${i}`, label: `${p.label} ${p.setLabel} · 第${i + 1}句`, s });
+          out.push({ id: `${p.id}_${i}`, label: `${p.label} ${p.setLabel} · 第${i + 1}句`, s, source, sentIdx: i });
         }
       });
     });
     forgeItems = out;
     return out;
+  }
+
+  function getForgeZh(cur) {
+    if (cur.s && cur.s.zh) return String(cur.s.zh).trim();
+    const parts = String(cur.source || '').match(/[^。！？；]+[。！？；]?/g) || [];
+    const fallback = parts[cur.sentIdx] ? parts[cur.sentIdx].trim() : '';
+    return fallback || '请结合下方四阶提示独立翻译该句：';
+  }
+
+  function renderForgeContextHtml(source, activeZh) {
+    if (!source) return '';
+    if (activeZh && source.includes(activeZh)) {
+      const idx = source.indexOf(activeZh);
+      const before = source.slice(0, idx);
+      const after = source.slice(idx + activeZh.length);
+      return `${App.esc(before)}<mark class="kw-hit">${App.esc(activeZh)}</mark>${App.esc(after)}`;
+    }
+    return App.esc(source);
+  }
+
+  function tokenizeWords(text) {
+    return String(text || '')
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean)
+      .map(raw => ({ raw, norm: raw.toLowerCase().replace(/[^a-z0-9']/g, '') }))
+      .filter(t => t.norm.length > 0);
+  }
+
+  function computeLcsDiffHtml(refText, userText) {
+    const refTokens = tokenizeWords(refText);
+    const userTokens = tokenizeWords(userText);
+    if (!refTokens.length) return '<div class="diff-box"><span class="muted">暂无参考译文。</span></div>';
+    const m = refTokens.length;
+    const n = userTokens.length;
+    const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+    for (let i = 1; i <= m; i++) {
+      for (let j = 1; j <= n; j++) {
+        if (refTokens[i - 1].norm === userTokens[j - 1].norm) dp[i][j] = dp[i - 1][j - 1] + 1;
+        else dp[i][j] = dp[i - 1][j] >= dp[i][j - 1] ? dp[i - 1][j] : dp[i][j - 1];
+      }
+    }
+    const ops = [];
+    let i = m, j = n;
+    while (i > 0 || j > 0) {
+      if (i > 0 && j > 0 && refTokens[i - 1].norm === userTokens[j - 1].norm) {
+        ops.push({ type: 'ok', text: refTokens[i - 1].raw });
+        i--; j--;
+      } else if (i > 0 && (j === 0 || dp[i - 1][j] >= dp[i][j - 1])) {
+        ops.push({ type: 'miss', text: refTokens[i - 1].raw });
+        i--;
+      } else {
+        ops.push({ type: 'extra', text: userTokens[j - 1].raw });
+        j--;
+      }
+    }
+    ops.reverse();
+    const matched = dp[m][n];
+    const acc = Math.round((matched / m) * 100);
+    const tokensHtml = ops.map(op => {
+      if (op.type === 'ok') return `<span class="diff-ok">${App.esc(op.text)}</span>`;
+      if (op.type === 'miss') return `<span class="diff-miss">${App.esc(op.text)}</span>`;
+      return `<span class="diff-extra">${App.esc(op.text)}</span>`;
+    }).join(' ');
+    return `
+      <div class="diff-box">
+        <div class="diff-stats">
+          <span>⚡ 逐词校对参考译文 · 命中 <b>${matched}/${m}</b> 词 · 准确率 <b>${acc}%</b></span>
+          <span><span class="diff-ok">命中</span> <span class="diff-miss">漏译</span> <span class="diff-extra">多余/替换</span></span>
+        </div>
+        <div>${tokensHtml}</div>
+      </div>`;
   }
 
   function renderTransForge() {
@@ -281,42 +356,54 @@ Nexus.Views.Blitz = (function () {
       document.getElementById('content').innerHTML = '<div class="card">暂无翻译锻造语料。</div>';
       return;
     }
-    const cur = items[forgeIdx % items.length];
+    const idx = forgeIdx % items.length;
+    const cur = items[idx];
     const s = cur.s;
+    const zhText = getForgeZh(cur);
     document.getElementById('topbar').innerHTML = `
-      <div class="topbar-group"><b>🔨 翻译主干锻造台</b><span class="tag">${items.length} 句逐句精炼</span></div>
       <div class="topbar-group">
-        <button class="btn sm" onclick="Nexus.Views.Blitz.stepForge(-1)">上一句</button>
-        <span>${(forgeIdx % items.length) + 1} / ${items.length}</span>
-        <button class="btn sm pri" onclick="Nexus.Views.Blitz.stepForge(1)">下一句</button>
+        <b>🔨 翻译主干锻造台</b>
+        <span class="tag">${items.length} 句逐句精炼</span>
+        <select onchange="Nexus.Views.Blitz.setForgeIdx(this.value)" style="max-width:240px;">
+          ${items.map((it, i) => `<option value="${i}" ${i === idx ? 'selected' : ''}>${App.esc(it.label)}</option>`).join('')}
+        </select>
+      </div>
+      <div class="topbar-group">
+        <button class="btn sm" onclick="Nexus.Views.Blitz.stepForge(-1)">上一句 (←)</button>
+        <span>${idx + 1} / ${items.length}</span>
+        <button class="btn sm pri" onclick="Nexus.Views.Blitz.stepForge(1)">下一句 (→)</button>
       </div>`;
     document.getElementById('audio-dock').innerHTML = '';
 
-    const draft = forgeDrafts[cur.id] || '';
+    const st = Nexus.State.get();
+    const draft = (st.drafts && st.drafts['forge_' + cur.id]) || forgeDrafts[cur.id] || '';
     document.getElementById('content').innerHTML = `
       <div class="card" style="max-width:820px;margin:0 auto;">
         <div class="card-title"><span>${App.esc(cur.label)}</span></div>
-        <div style="font-size:16px;line-height:1.75;background:var(--bg-soft);padding:14px;border-radius:10px;margin-bottom:12px;">
-          ${App.esc(s.zh || '请结合下方四阶提示独立翻译该句：')}
+        <div style="font-size:16px;line-height:1.75;background:var(--bg-soft);padding:14px;border-radius:10px;margin-bottom:10px;font-weight:500;">
+          ${App.esc(zhText)}
         </div>
-        <textarea class="editor" style="min-height:92px;margin-bottom:12px;" placeholder="先在这里写出你的英文翻译初稿，再逐阶对照..." oninput="Nexus.Views.Blitz.saveForgeDraft('${cur.id}', this.value)">${App.esc(draft)}</textarea>
+        ${cur.source ? `<details style="margin-bottom:12px;">
+          <summary style="cursor:pointer;font-size:13px;color:var(--txt-muted);">📄 查看全段中文上下文</summary>
+          <div class="passage-text" style="margin-top:8px;padding:10px 12px;background:var(--bg-soft);border-radius:8px;font-size:14px;line-height:1.75;">${renderForgeContextHtml(cur.source, zhText)}</div>
+        </details>` : ''}
+        <textarea id="forge-editor" class="studio-editor" style="min-height:92px;margin-bottom:12px;" placeholder="先在这里写出你的英文翻译初稿，再逐阶对照或逐词校对..." oninput="Nexus.Views.Blitz.saveForgeDraft('${cur.id}', this.value)">${App.esc(draft)}</textarea>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
           <button class="btn ${forgeStep >= 1 ? 'pri' : ''}" onclick="Nexus.Views.Blitz.setForgeStep(1)">1. 抓主干策略</button>
           <button class="btn ${forgeStep >= 2 ? 'pri' : ''}" onclick="Nexus.Views.Blitz.setForgeStep(2)">2. 修饰降级</button>
           <button class="btn ${forgeStep >= 3 ? 'pri' : ''}" onclick="Nexus.Views.Blitz.setForgeStep(3)">3. 语法避坑</button>
           <button class="btn ${forgeStep >= 4 ? 'ok' : ''}" onclick="Nexus.Views.Blitz.setForgeStep(4)">4. 地道参考译法</button>
+          <button class="btn pri" onclick="Nexus.Views.Blitz.checkForgeDiff()">⚡ 逐词校对参考译文</button>
         </div>
+        <div id="forge-diff-box">${forgeDiffHtml}</div>
         ${forgeStep >= 1 ? `<div class="exp-card"><b>【主干策略】</b>${App.esc(s.trunk)}</div>` : ''}
         ${forgeStep >= 2 ? `<div class="exp-card"><b>【修饰降级】</b>${App.esc(s.downgrade)}</div>` : ''}
         ${forgeStep >= 3 ? `<div class="exp-card"><b>【语法避坑】</b>${App.esc(s.grammar)}</div>` : ''}
-        ${forgeStep >= 4 ? `<div class="exp-card" style="border-left-color:var(--ok);"><b>【参考译法】</b><span class="passage-text">${App.esc(s.target)}</span> <button class="btn sm" onclick="Nexus.Dict.speak('${App.esc(s.target).replace(/'/g, "\\'")}')">🔊 朗读</button></div>` : ''}
+        ${forgeStep >= 4 ? `<div class="exp-card" style="border-left-color:var(--ok);"><b>【参考译法】</b><span class="passage-text">${App.esc(s.target)}</span> <button class="btn sm" onclick="Nexus.Views.Blitz.speakForge()">🔊 朗读</button></div>` : ''}
       </div>`;
   }
 
-  function renderVocabCamp() {
-    activeMode = 'vocabcamp';
-    clearInterval(posTimer);
-    const cfg = Nexus.State.getModeConfig();
+  function getVocabData() {
     const all = Nexus.State.getTopVocab() || [];
     const byKind = vocabFilter === 'cloze'
       ? all.filter(v => Boolean(v.isClozeWord))
@@ -329,58 +416,62 @@ Nexus.Views.Blitz = (function () {
       : byKind;
     const totalPages = Math.max(1, Math.ceil(filtered.length / VOCAB_PAGE_SIZE));
     if (vocabPage >= totalPages) vocabPage = 0;
-    const slice = filtered.slice(vocabPage * VOCAB_PAGE_SIZE, (vocabPage + 1) * VOCAB_PAGE_SIZE);
+    vocabSlice = filtered.slice(vocabPage * VOCAB_PAGE_SIZE, (vocabPage + 1) * VOCAB_PAGE_SIZE);
+    return { all, filtered, totalPages, slice: vocabSlice };
+  }
+
+  function buildVocabGridHtml(all, slice) {
+    if (!all.length) return '<div class="card">高频词库尚未加载。</div>';
+    if (!slice.length) return '<div class="card">当前筛选或搜索下暂无词汇。</div>';
+    return `<div class="grid-2" style="gap:12px;">
+      ${slice.map((v, i) => {
+        const word = v.word || '';
+        const mean = v.mean || v.zh || '';
+        const ex = v.example || v.ex || v.sentence || '';
+        const freq = v.freq || v.count || '';
+        return `
+          <div class="card" style="margin:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <b style="font-size:17px;color:var(--pri);">${App.esc(word)}</b>
+                ${v.isClozeWord ? '<span class="tag" style="background:var(--warn-soft);color:var(--warn);">选词真题词</span>' : ''}
+                ${freq ? `<span class="tag">频次 ${App.esc(String(freq))}</span>` : ''}
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button class="btn sm" onclick="Nexus.Views.Blitz.speakVocab(${i})">🔊</button>
+                <button class="btn sm pri" onclick="Nexus.Views.Blitz.addVocabAt(${i})">+ 加入3D生词闪卡</button>
+              </div>
+            </div>
+            <div style="margin-top:6px;font-size:13px;">${App.esc(mean)}</div>
+            ${ex ? `<div class="passage-text" style="margin-top:8px;font-size:12.5px;color:var(--txt-muted);background:var(--bg-soft);padding:8px;border-radius:6px;">${App.esc(ex)}</div>` : ''}
+          </div>`;
+      }).join('')}
+    </div>`;
+  }
+
+  function renderVocabCamp() {
+    activeMode = 'vocabcamp';
+    clearInterval(posTimer);
+    const cfg = Nexus.State.getModeConfig();
+    const { all, filtered, totalPages, slice } = getVocabData();
 
     document.getElementById('audio-dock').innerHTML = '';
     document.getElementById('topbar').innerHTML = `
       <div class="topbar-group">
         <b>📚 ${App.esc(cfg.name)}高频核心词营地</b>
-        <span class="tag">共 ${all.length} 词 · 当前 ${filtered.length} 词</span>
+        <span class="tag" id="vocabcamp-meta">共 ${all.length} 词 · 当前 ${filtered.length} 词</span>
         <button class="btn sm ${vocabFilter === 'all' ? 'pri' : ''}" onclick="Nexus.Views.Blitz.setVocabFilter('all')">全部 ${all.length} 词</button>
         <button class="btn sm ${vocabFilter === 'cloze' ? 'pri' : ''}" onclick="Nexus.Views.Blitz.setVocabFilter('cloze')">选词真题原词</button>
         <button class="btn sm ${vocabFilter === 'academic' ? 'pri' : ''}" onclick="Nexus.Views.Blitz.setVocabFilter('academic')">核心学术词</button>
       </div>
       <div class="topbar-group">
-        <input type="text" value="${App.esc(vocabQuery)}" placeholder="搜索单词或中文释义..." style="padding:5px 10px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--txt);" oninput="Nexus.Views.Blitz.setVocabQuery(this.value)">
+        <input id="vocabcamp-search" type="text" value="${App.esc(vocabQuery)}" placeholder="搜索单词或中文释义..." style="padding:5px 10px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--txt);" oninput="Nexus.Views.Blitz.setVocabQuery(this.value)">
         <button class="btn sm" onclick="Nexus.Views.Blitz.stepVocabPage(-1)">上一页</button>
-        <span style="font-size:12px;">${vocabPage + 1} / ${totalPages}</span>
+        <span id="vocabcamp-page" style="font-size:12px;">${vocabPage + 1} / ${totalPages}</span>
         <button class="btn sm" onclick="Nexus.Views.Blitz.stepVocabPage(1)">下一页</button>
       </div>`;
 
-    if (!all.length) {
-      document.getElementById('content').innerHTML = '<div class="card">高频词库尚未加载。</div>';
-      return;
-    }
-    if (!slice.length) {
-      document.getElementById('content').innerHTML = '<div class="card">当前筛选或搜索下暂无词汇。</div>';
-      return;
-    }
-
-    document.getElementById('content').innerHTML = `
-      <div class="grid-2" style="gap:12px;">
-        ${slice.map(v => {
-          const word = v.word || '';
-          const mean = v.mean || v.zh || '';
-          const ex = v.example || v.ex || v.sentence || '';
-          const freq = v.freq || v.count || '';
-          return `
-            <div class="card" style="margin:0;">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                  <b style="font-size:17px;color:var(--pri);">${App.esc(word)}</b>
-                  ${v.isClozeWord ? '<span class="tag" style="background:var(--warn-soft);color:var(--warn);">选词真题词</span>' : ''}
-                  ${freq ? `<span class="tag">频次 ${App.esc(String(freq))}</span>` : ''}
-                </div>
-                <div style="display:flex;gap:6px;">
-                  <button class="btn sm" onclick="Nexus.Dict.speak('${App.esc(word).replace(/'/g, "\\'")}')">🔊</button>
-                  <button class="btn sm pri" onclick="Nexus.Views.Blitz.addVocabWord('${App.esc(word).replace(/'/g, "\\'")}', '${App.esc(mean).replace(/'/g, "\\'")}', '${App.esc(String(freq))}')">+ 加入3D生词闪卡</button>
-                </div>
-              </div>
-              <div style="margin-top:6px;font-size:13px;">${App.esc(mean)}</div>
-              ${ex ? `<div class="passage-text" style="margin-top:8px;font-size:12.5px;color:var(--txt-muted);background:var(--bg-soft);padding:8px;border-radius:6px;">${App.esc(ex)}</div>` : ''}
-            </div>`;
-        }).join('')}
-      </div>`;
+    document.getElementById('content').innerHTML = `<div id="vocabcamp-grid">${buildVocabGridHtml(all, slice)}</div>`;
   }
 
   function getFilteredTraps() {
@@ -456,6 +547,8 @@ Nexus.Views.Blitz = (function () {
   }
 
   function onKey(e) {
+    const tag = (e.target && e.target.tagName || '').toLowerCase();
+    if (tag === 'textarea' || tag === 'input' || tag === 'select') return;
     const k = e.key;
     if (activeMode === 'pos') {
       const map = { '1': '动词', '2': '形容词', '3': '名词', '4': '副词' };
@@ -474,6 +567,9 @@ Nexus.Views.Blitz = (function () {
         e.preventDefault();
         api.nextTrap();
       }
+    } else if (activeMode === 'forge') {
+      if (k === 'ArrowLeft') { e.preventDefault(); api.stepForge(-1); }
+      else if (k === 'ArrowRight') { e.preventDefault(); api.stepForge(1); }
     } else if (activeMode === 'sniper' && sniperMode === 'choice') {
       const idxMap = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3, A: 0, B: 1, C: 2, D: 3 };
       if (k in idxMap) {
@@ -510,9 +606,11 @@ Nexus.Views.Blitz = (function () {
       forgeIdx = 0;
       forgeStep = 0;
       forgeDrafts = {};
+      forgeDiffHtml = '';
       vocabQuery = '';
       vocabFilter = 'all';
       vocabPage = 0;
+      vocabSlice = [];
       trapFilter = '全部';
       trapIdx = 0;
       trapCombo = 0;
@@ -578,19 +676,74 @@ Nexus.Views.Blitz = (function () {
     nextPos() { posIdx++; posDone = false; renderPosBlitz(); },
 
     renderTransForge,
-    saveForgeDraft(id, val) { forgeDrafts[id] = val; },
+    saveForgeDraft(id, val) {
+      forgeDrafts[id] = val;
+      const st = Nexus.State.get();
+      st.drafts = st.drafts || {};
+      st.drafts['forge_' + id] = val;
+      Nexus.State.save();
+    },
     setForgeStep(st) { forgeStep = st; renderTransForge(); },
+    setForgeIdx(i) {
+      const len = buildForgeItems().length;
+      if (!len) return;
+      forgeIdx = ((Number(i) || 0) % len + len) % len;
+      forgeStep = 0;
+      forgeDiffHtml = '';
+      renderTransForge();
+    },
     stepForge(d) {
       const len = buildForgeItems().length;
+      if (!len) return;
       forgeIdx = (forgeIdx + d + len) % len;
       forgeStep = 0;
+      forgeDiffHtml = '';
       renderTransForge();
+    },
+    checkForgeDiff() {
+      const items = buildForgeItems();
+      if (!items.length) return;
+      const cur = items[forgeIdx % items.length];
+      const ed = document.getElementById('forge-editor');
+      const st = Nexus.State.get();
+      const draft = ed ? ed.value : ((st.drafts && st.drafts['forge_' + cur.id]) || forgeDrafts[cur.id] || '');
+      if (ed) api.saveForgeDraft(cur.id, draft);
+      forgeDiffHtml = computeLcsDiffHtml(cur.s.target, draft);
+      const box = document.getElementById('forge-diff-box');
+      if (box) box.innerHTML = forgeDiffHtml;
+      else renderTransForge();
+    },
+    speakForge() {
+      const items = buildForgeItems();
+      if (!items.length) return;
+      const cur = items[forgeIdx % items.length];
+      if (cur && cur.s && cur.s.target) Nexus.Dict.speak(cur.s.target);
     },
 
     renderVocabCamp,
     setVocabFilter(f) { vocabFilter = f; vocabPage = 0; renderVocabCamp(); },
-    setVocabQuery(q) { vocabQuery = q; vocabPage = 0; renderVocabCamp(); },
+    setVocabQuery(q) {
+      vocabQuery = q;
+      vocabPage = 0;
+      const grid = document.getElementById('vocabcamp-grid');
+      const meta = document.getElementById('vocabcamp-meta');
+      const pageEl = document.getElementById('vocabcamp-page');
+      if (!grid || !meta) { renderVocabCamp(); return; }
+      const { all, filtered, totalPages, slice } = getVocabData();
+      meta.textContent = `共 ${all.length} 词 · 当前 ${filtered.length} 词`;
+      if (pageEl) pageEl.textContent = `${vocabPage + 1} / ${totalPages}`;
+      grid.innerHTML = buildVocabGridHtml(all, slice);
+    },
     stepVocabPage(d) { vocabPage = Math.max(0, vocabPage + d); renderVocabCamp(); },
+    speakVocab(i) {
+      const v = vocabSlice[i];
+      if (v && v.word) Nexus.Dict.speak(v.word);
+    },
+    addVocabAt(i) {
+      const v = vocabSlice[i];
+      if (!v) return;
+      api.addVocabWord(v.word || '', v.mean || v.zh || '', String(v.freq || v.count || ''));
+    },
     addVocabWord(word, mean, freq) {
       if (typeof Nexus.Dict.addWordDirect === 'function') {
         Nexus.Dict.addWordDirect({ word, mean, freq, source: '高频词营地' });

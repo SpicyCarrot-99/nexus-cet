@@ -412,7 +412,8 @@ Nexus.Views.Studios = (function () {
     const tr = p.translation;
     const sents = (tr.sentences || []).map((s, i) => `
       <div class="exp-card" style="margin-bottom:8px;">
-        <div><b>第 ${i+1} 句：</b>${App.esc(s.target)} <button class="btn sm" onclick="Nexus.Dict.speak('${App.esc(s.target).replace(/'/g,"\\'")}')">🔊</button></div>
+        ${s.zh ? `<div style="font-size:13px;color:var(--txt-muted);margin-bottom:4px;"><b>第 ${i+1} 句原文：</b>${App.esc(s.zh)}</div>` : ''}
+        <div><b>第 ${i+1} 句译文：</b>${App.esc(s.target)} <button class="btn sm" onclick="Nexus.Views.Studios.speakTransSent(${i})">🔊</button></div>
         <div class="exp-kv"><b>【主干】</b>${App.esc(s.trunk)}</div>
         <div class="exp-kv"><b>【降级】</b>${App.esc(s.downgrade)}</div>
         <div class="exp-kv"><b>【语法】</b>${App.esc(s.grammar)}</div>
@@ -429,7 +430,7 @@ Nexus.Views.Studios = (function () {
           <div id="ai-critique-box">${aiCritiqueHtml}</div>
           ${submitted ? `
             <div class="card-title">参考译文与逐句三阶精讲</div>
-            <div class="passage-text dict-zone" style="margin-bottom:10px;">${App.esc(tr.reference)} <button class="btn sm" onclick="Nexus.Dict.speak('${App.esc(tr.reference).replace(/'/g,"\\'")}')">🔊 全文朗读</button></div>
+            <div class="passage-text dict-zone" style="margin-bottom:10px;">${App.esc(tr.reference)} <button class="btn sm" onclick="Nexus.Views.Studios.speakTransRef()">🔊 全文朗读</button></div>
             ${sents}
             <div style="margin-top:10px;">自评打分 (0–15)：<input type="number" min="0" max="15" value="${st.selfScores[dKey]||11}" onchange="Nexus.Views.Studios.setSelfScore('${dKey}',this.value)"></div>
           ` : '<div style="color:var(--txt-muted);">完成翻译后可点击右上角「🤖 AI / 规则精批」获取诊断，或点击「对照精讲」查看参考译文与主干/降级/语法逐句拆解。</div>'}
@@ -506,11 +507,19 @@ Nexus.Views.Studios = (function () {
       if (!Nexus.AITutor) { App.toast('AI 精批模块尚未加载'); return; }
       const p = getBank()[selPaperIdx];
       const st = Nexus.State.get();
+      st.drafts = st.drafts || {};
+      const dKey = kind === 'writing' ? `w_${p.id}` : `t_${p.id}`;
+      const editor = document.querySelector('#content .studio-editor') || document.querySelector('.studio-editor');
+      if (editor) {
+        st.drafts[dKey] = editor.value;
+        Nexus.State.save();
+      }
+      const draftText = st.drafts[dKey] || '';
       const box = document.getElementById('ai-critique-box');
       if (box) box.innerHTML = '<div class="exp-card">🤖 正在进行五维精批分析...</div>';
       const prom = kind === 'writing'
-        ? Nexus.AITutor.gradeWriting(p.writing.directions, st.drafts[`w_${p.id}`] || '', p.writing.model)
-        : Nexus.AITutor.gradeTranslation(p.translation.source, st.drafts[`t_${p.id}`] || '', p.translation.reference);
+        ? Nexus.AITutor.gradeWriting(p.writing.directions, draftText, p.writing.model)
+        : Nexus.AITutor.gradeTranslation(p.translation.source, draftText, p.translation.reference);
       Promise.resolve(prom).then(res => {
         aiCritiqueHtml = formatCritiqueCard(res);
         const curBox = document.getElementById('ai-critique-box');
@@ -520,6 +529,15 @@ Nexus.Views.Studios = (function () {
         const curBox = document.getElementById('ai-critique-box');
         if (curBox) curBox.innerHTML = aiCritiqueHtml;
       });
+    },
+    speakTransSent(i) {
+      const p = getBank()[selPaperIdx];
+      const s = p && p.translation && p.translation.sentences && p.translation.sentences[i];
+      if (s && s.target) Nexus.Dict.speak(s.target);
+    },
+    speakTransRef() {
+      const p = getBank()[selPaperIdx];
+      if (p && p.translation && p.translation.reference) Nexus.Dict.speak(p.translation.reference);
     },
     setClozeNo(n) {
       const p = getBank()[selPaperIdx];

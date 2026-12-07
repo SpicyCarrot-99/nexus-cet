@@ -127,7 +127,15 @@ Nexus.Views.Mock = (function () {
       submitted = false;
       showSheet = false;
     },
-    setPaper(i) { paperIdx = Number(i); userAns = {}; flags = {}; submitted = false; render(); },
+    setPaper(i) {
+      if (typeof App.stopTimer === 'function') App.stopTimer();
+      if (Nexus.Audio && typeof Nexus.Audio.stop === 'function') Nexus.Audio.stop();
+      paperIdx = Number(i);
+      userAns = {};
+      flags = {};
+      submitted = false;
+      render();
+    },
     setPart(k) { part = k; render(); },
     toggleSheet() { showSheet = !showSheet; render(); },
     toggleFlag(key) { flags[key] = !flags[key]; render(); },

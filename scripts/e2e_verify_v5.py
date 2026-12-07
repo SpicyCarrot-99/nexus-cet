@@ -38,7 +38,7 @@ SERVER = WEBAPP / "server.py"
 START_SERVER = ROOT / "start_server.py"
 CET6_AUDIO_DIR = ROOT / "03_六级听力音频MP3"
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
-OUT_DIR = Path(r"C:\Users\honor\.gemini\antigravity\brain\62036a58-03a7-4095-81d2-c61d4e36547e")
+OUT_DIR = Path(r"C:\Users\honor\.gemini\antigravity\brain\db1e15b3-c8d6-4b18-a045-701db63ccbf2")
 PORT = 18769
 CDP_PORT = 19229
 
@@ -139,7 +139,7 @@ class CDPClient:
 
 def run_static_checks():
     js_files = sorted(WEBAPP.rglob("*.js"))
-    assert js_files, "No JS files found"
+    assert len(js_files) == 15, f"Expected 15 JS files, found {len(js_files)}: {[p.name for p in js_files]}"
     names = {p.name for p in js_files}
     assert "data_cet6.js" in names, "Missing data_cet6.js"
     assert "enrichment_cet6.js" in names, "Missing enrichment_cet6.js"
@@ -200,6 +200,23 @@ def check_cet6_data_and_enrichment(cdp: CDPClient):
     print(
         f"CET6_DATA_OK: 18x55 Qs, paraphrases={res['pLen']}, vocab={res['vLen']}, traps={res['tLen']}"
     )
+
+
+def check_translation_zh(cdp: CDPClient):
+    res = cdp.eval_js("""
+        (() => {
+            const c4 = window.CET4_STUDY_BANK || [];
+            const c6 = window.CET6_STUDY_BANK || [];
+            const s4 = c4.flatMap(p => (p.translation && p.translation.sentences) || []);
+            const s6 = c6.flatMap(p => (p.translation && p.translation.sentences) || []);
+            const bad4 = s4.filter(s => !s.zh || !String(s.zh).trim()).length;
+            const bad6 = s6.filter(s => !s.zh || !String(s.zh).trim()).length;
+            return { c4Total: s4.length, bad4, c6Total: s6.length, bad6 };
+        })()
+    """)
+    assert res["c4Total"] == 83 and res["bad4"] == 0, f"CET-4 translation zh check failed: {res}"
+    assert res["c6Total"] == 99 and res["bad6"] == 0, f"CET-6 translation zh check failed: {res}"
+    print(f"TRANSLATION_ZH_OK: CET4={res['c4Total']}/83, CET6={res['c6Total']}/99")
 
 
 def check_http_range_206(audio_rel_src: str):
@@ -299,6 +316,7 @@ def main():
         cdp.screenshot(OUT_DIR / "v5_cet4_recovered.png", "Default CET-4 with recovered progress and sage theme")
 
         check_cet6_data_and_enrichment(cdp)
+        check_translation_zh(cdp)
 
         # Switch to CET-6
         cdp.eval_js("App.setMode('cet6')")
@@ -385,6 +403,115 @@ def main():
         assert cet4_back["score"] == "376", f"CET-4 sb-score altered after switch: {cet4_back}"
         assert cet4_back["wrong"] == "21", f"CET-4 sb-wrong altered after switch: {cet4_back}"
         print(f"CET4_ROUNDTRIP_OK: {cet4_back}")
+
+        # --- v5.1 Feature Checks (in CET-4 mode with recovered progress) ---
+        # 1. Translation Forge: real zh, .studio-editor, <details>, LCS diff
+        cdp.eval_js("App.go('transforge')")
+        time.sleep(0.5)
+        tf_check = cdp.eval_js("""
+            (() => {
+                const txt = document.getElementById('content')?.innerText || '';
+                const editor = document.querySelector('#forge-editor.studio-editor');
+                const details = document.querySelector('#content details');
+                if (!editor) return { ok: false, reason: 'missing .studio-editor' };
+                editor.value = 'China has achieved remarkable progress in technological innovation and green development.';
+                editor.dispatchEvent(new Event('input', { bubbles: true }));
+                const btn = Array.from(document.querySelectorAll('#content button')).find(b => b.innerText.includes('逐词校对参考译文'));
+                if (!btn) return { ok: false, reason: 'missing diff button' };
+                btn.click();
+                const diffBox = document.querySelector('#forge-diff-box .diff-box');
+                return {
+                    ok: true,
+                    hasFallbackPlaceholder: txt.includes('请结合下方四阶提示'),
+                    hasChinese: /[\\u4e00-\\u9fff]/.test(txt),
+                    hasEditor: Boolean(editor),
+                    hasDetails: Boolean(details),
+                    hasDiffBox: Boolean(diffBox),
+                    diffText: diffBox ? diffBox.innerText : ''
+                };
+            })()
+        """)
+        assert tf_check["ok"], f"TransForge setup failed: {tf_check}"
+        assert not tf_check["hasFallbackPlaceholder"], f"TransForge still showing placeholder: {tf_check}"
+        assert tf_check["hasChinese"], f"TransForge missing Chinese sentence: {tf_check}"
+        assert tf_check["hasEditor"] and tf_check["hasDetails"] and tf_check["hasDiffBox"], f"TransForge UI incomplete: {tf_check}"
+        print(f"V51_TRANSFORGE_OK: diff rendered")
+        cdp.screenshot(OUT_DIR / "v51_transforge.png", "Translation Forge Chinese prompt and LCS word diff")
+
+        # 2. VocabCamp: typing in #vocabcamp-search preserves focus
+        cdp.eval_js("App.go('vocabcamp')")
+        time.sleep(0.5)
+        cdp.eval_js("document.getElementById('vocabcamp-search').focus()")
+        cdp.call("Input.insertText", {"text": "pro"})
+        time.sleep(0.3)
+        vc_check = cdp.eval_js("""
+            (() => {
+                const activeId = document.activeElement ? document.activeElement.id : null;
+                const inp = document.getElementById('vocabcamp-search');
+                const meta = document.getElementById('vocabcamp-meta')?.innerText || '';
+                const cards = document.querySelectorAll('#vocabcamp-grid .card').length;
+                const addBtns = document.querySelectorAll('#vocabcamp-grid .btn').length;
+                return { activeId, val: inp ? inp.value : null, meta, cards, addBtns };
+            })()
+        """)
+        assert vc_check["activeId"] == "vocabcamp-search", f"VocabCamp search lost focus: {vc_check}"
+        assert vc_check["val"] == "pro", f"VocabCamp search value mismatch: {vc_check}"
+        assert not vc_check["meta"].endswith("当前 0 词") and vc_check["addBtns"] > 0, f"VocabCamp search returned 0 matches for 'pro': {vc_check}"
+        print(f"V51_VOCABCAMP_SEARCH_OK: {vc_check}")
+        cdp.screenshot(OUT_DIR / "v51_vocab_search.png", "VocabCamp search keeps input focus while filtering")
+
+        # 3. Writing Studio: typing sentence + clicking AI critique reports wc > 0
+        cdp.eval_js("App.go('writing')")
+        time.sleep(0.5)
+        wr_check = cdp.eval_js("""
+            (() => {
+                const ed = document.querySelector('#content .studio-editor');
+                if (!ed) return { ok: false, reason: 'missing .studio-editor' };
+                ed.value = 'With the rapid development of artificial intelligence, university students should cultivate critical thinking skills.';
+                ed.dispatchEvent(new Event('input', { bubbles: true }));
+                const btn = Array.from(document.querySelectorAll('#topbar button')).find(b => b.innerText.includes('AI / 规则精批'));
+                if (!btn) return { ok: false, reason: 'missing AI critique button' };
+                btn.click();
+                const box = document.getElementById('ai-critique-box');
+                const wcEl = document.getElementById('wc-num');
+                return {
+                    ok: true,
+                    wcNum: wcEl ? Number(wcEl.innerText.trim()) : 0,
+                    critiqueText: box ? box.innerText : ''
+                };
+            })()
+        """)
+        assert wr_check["ok"], f"Writing Studio setup failed: {wr_check}"
+        assert wr_check["wcNum"] > 0, f"Writing Studio wcNum <= 0: {wr_check}"
+        assert wr_check["critiqueText"] and "0 词" not in wr_check["critiqueText"], f"Writing Studio AI critique reported 0词: {wr_check}"
+        print(f"V51_WRITING_LIVE_OK: wcNum={wr_check['wcNum']}")
+        cdp.screenshot(OUT_DIR / "v51_writing_live.png", "Writing Studio live critique with positive word count")
+
+        # 4. WrongBook Re-Drill: resetForMode exists + collapsible passage context opens for reading wrong Q
+        assert cdp.eval_js("typeof Nexus.Views.Review.resetForMode === 'function'"), "Missing Nexus.Views.Review.resetForMode"
+        cdp.eval_js("App.go('wrongbook')")
+        time.sleep(0.4)
+        cdp.eval_js("Nexus.Views.Review.toggleDrill()")
+        time.sleep(0.4)
+        drill_check = cdp.eval_js("""
+            (() => {
+                const maxSteps = 25;
+                for (let i = 0; i < maxSteps; i++) {
+                    const det = document.querySelector('#content details');
+                    const sum = det ? det.querySelector('summary')?.innerText || '' : '';
+                    if (det && sum.includes('展开原题文章')) {
+                        det.open = true;
+                        const bodyTxt = det.innerText || '';
+                        return { found: true, steps: i, sum, len: bodyTxt.length };
+                    }
+                    Nexus.Views.Review.nextDrill();
+                }
+                return { found: false };
+            })()
+        """)
+        assert drill_check["found"] and drill_check["len"] > 50, f"WrongBook Re-Drill missing collapsible passage: {drill_check}"
+        print(f"V51_WRONG_DRILL_OK: {drill_check}")
+        cdp.screenshot(OUT_DIR / "v51_wrong_drill.png", "WrongBook Re-Drill with expanded reading passage context")
 
         errors = []
         for ev in cdp.events:
