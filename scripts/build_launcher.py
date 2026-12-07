@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).resolve().parent.parent
 CSC_PATH = Path(r"C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe")
 SOURCE_REL = Path("launcher") / "NexusCetLauncher.cs"
+ICON_REL = Path("launcher") / "nexus-cet.ico"
 EXE_PATH = ROOT_DIR / "NEXUS-CET.exe"
 TEST_PORT = 18771
 
@@ -24,12 +25,15 @@ def compile_launcher() -> None:
         raise FileNotFoundError(f"csc.exe not found at {CSC_PATH}")
     if not (ROOT_DIR / SOURCE_REL).is_file():
         raise FileNotFoundError(f"Source file not found at {ROOT_DIR / SOURCE_REL}")
+    if not (ROOT_DIR / ICON_REL).is_file():
+        raise FileNotFoundError(f"Icon file not found at {ROOT_DIR / ICON_REL}")
 
     cmd = [
         str(CSC_PATH),
         "/nologo",
         "/target:winexe",
         "/optimize+",
+        f"/win32icon:{ICON_REL}",
         "/reference:System.Windows.Forms.dll",
         "/reference:System.Drawing.dll",
         "/out:NEXUS-CET.exe",
