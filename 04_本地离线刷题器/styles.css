@@ -859,3 +859,60 @@ textarea.studio-editor {
   font-weight: 600;
   color: var(--txt-muted);
 }
+
+/* ===== v5.2 Print / PDF Export ===== */
+@media print {
+  .sidebar,
+  .topbar,
+  .audio-dock-wrap,
+  .toast-box,
+  .btn,
+  .zen-exit-btn,
+  .dict-popover,
+  .modal-backdrop {
+    display: none !important;
+  }
+  html,
+  body,
+  .app-shell {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .workspace,
+  .content,
+  .split-studio {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .split-studio .pane {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 0 16px 0 !important;
+  }
+  .card,
+  .exp-card,
+  .ai-tutor-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+    border: 1px solid #d0d5dd !important;
+    background: #fff !important;
+  }
+  textarea.studio-editor {
+    border: 1px solid #ccc !important;
+    height: auto !important;
+    min-height: 120px !important;
+    overflow: visible !important;
+  }
+}

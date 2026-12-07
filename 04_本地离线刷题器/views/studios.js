@@ -136,6 +136,7 @@ Nexus.Views.Studios = (function () {
         ${zenFontBtns()}
         <span class="timer-badge" id="timer-val">10:00</span>
         <button class="btn sm" onclick="App.startTimer(10)">计时</button>
+        <button class="btn sm" onclick="window.print()">🖨️ 打印/导出PDF</button>
         <button class="btn pri" onclick="Nexus.Views.Studios.submitReading()">交卷精解</button>
       </div>`;
     document.getElementById('audio-dock').innerHTML = '';
@@ -296,7 +297,19 @@ Nexus.Views.Studios = (function () {
       <div class="topbar-group"><button class="btn pri" onclick="Nexus.Views.Studios.submitListening()">交卷精解</button></div>`;
     Nexus.Audio.renderDock(p);
     const lqs = p.questions.filter(q => q.part === 'listening' && (listenSec === 'all' || q.section === listenSec));
-    document.getElementById('content').innerHTML = `<div class="card dict-zone">${lqs.map(q => renderObjBlock(p, q, true)).join('')}</div>`;
+    let locCard = '';
+    if (submitted) {
+      const locItems = lqs.filter(q => q.explain && typeof q.explain === 'object' && q.explain['定位'] && String(q.explain['定位']).trim());
+      if (locItems.length) {
+        locCard = `<details class="card" style="margin-bottom:12px;">
+          <summary style="cursor:pointer;font-weight:700;color:var(--pri);">📖 本套听力高频定位句速览（${locItems.length} 条）</summary>
+          <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;">
+            ${locItems.map(q => `<div class="exp-kv"><b>Q${q.no}：</b>${App.esc(q.explain['定位'])}</div>`).join('')}
+          </div>
+        </details>`;
+      }
+    }
+    document.getElementById('content').innerHTML = `${locCard}<div class="card dict-zone">${lqs.map(q => renderObjBlock(p, q, true)).join('')}</div>`;
   }
 
   function analyzeEssay(text) {
@@ -362,6 +375,7 @@ Nexus.Views.Studios = (function () {
         ${zenFontBtns()}
         <span class="timer-badge" id="timer-val">30:00</span>
         <button class="btn sm" onclick="App.startTimer(30)">计时</button>
+        <button class="btn sm" onclick="window.print()">🖨️ 打印/导出PDF</button>
         <button class="btn sm" onclick="Nexus.Views.Studios.runAICritique('writing')">🤖 AI / 规则精批</button>
         <button class="btn pri" onclick="Nexus.Views.Studios.revealSubjective()">对照范文</button>
       </div>`;
@@ -404,6 +418,7 @@ Nexus.Views.Studios = (function () {
         ${zenFontBtns()}
         <span class="timer-badge" id="timer-val">30:00</span>
         <button class="btn sm" onclick="App.startTimer(30)">计时</button>
+        <button class="btn sm" onclick="window.print()">🖨️ 打印/导出PDF</button>
         <button class="btn sm" onclick="Nexus.Views.Studios.runAICritique('translation')">🤖 AI / 规则精批</button>
         <button class="btn pri" onclick="Nexus.Views.Studios.revealSubjective()">对照精讲</button>
       </div>`;

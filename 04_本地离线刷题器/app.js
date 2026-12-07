@@ -271,6 +271,16 @@
       const on = shell.classList.toggle('zen');
       toast(on ? '已进入专注禅模式（点击右下角可退出）' : '已退出专注禅模式');
     },
+    toggleSound() {
+      if (!Nexus.Sound) return;
+      const on = Nexus.Sound.toggle();
+      const btn = document.getElementById('sound-toggle-btn');
+      if (btn) {
+        btn.textContent = on ? '🔊' : '🔇';
+        btn.title = on ? '答题音效：开启' : '答题音效：静音';
+      }
+      toast(on ? '🔊 已开启答题音效' : '🔇 已关闭答题音效');
+    },
     adjustFont(delta) {
       const st = Nexus.State.get();
       const cur = Number(st.fontSize || 15.5);
@@ -357,5 +367,11 @@
   const initCfg = Nexus.State.getModeConfig();
   document.title = `NEXUS CET v5.0 · ${initCfg.short} ${initCfg.name}全能精研台`;
   Nexus.State.refreshSidebar();
+  const soundBtn = document.getElementById('sound-toggle-btn');
+  if (soundBtn && Nexus.Sound) {
+    const on = Nexus.Sound.isEnabled();
+    soundBtn.textContent = on ? '🔊' : '🔇';
+    soundBtn.title = on ? '答题音效：开启' : '答题音效：静音';
+  }
   rerender();
 })();

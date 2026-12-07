@@ -8,6 +8,8 @@ Nexus.Views.Review = (function () {
   let drillMode = false;
   let drillIdx = 0;
   let drillPicked = '';
+  let wrongPartFilter = 'all';
+  let wrongDueOnly = false;
 
   function findFullQuestion(pid, no) {
     const bank = Nexus.State.getBank() || [];
@@ -20,18 +22,41 @@ Nexus.Views.Review = (function () {
   function renderWrongBook() {
     const st = Nexus.State.get();
     const cfg = Nexus.State.getModeConfig();
-    const items = Object.entries(st.wrongBook);
+    const today = Nexus.State.today();
+    const allItems = Object.entries(st.wrongBook);
+    const items = allItems.filter(([, w]) => {
+      if (wrongPartFilter !== 'all' && w.part !== wrongPartFilter) return false;
+      if (wrongDueOnly && w.due && w.due > today) return false;
+      return true;
+    });
+    const partChips = [
+      ['all', '全部'],
+      ['listening', '听力'],
+      ['cloze', '选词'],
+      ['matching', '匹配'],
+      ['reading', '精读']
+    ];
     document.getElementById('topbar').innerHTML = `
-      <div class="topbar-group"><b>🔥 智能错题本（SM-2 记忆调度）</b><span class="tag">${App.esc(cfg.short)} ${App.esc(cfg.name)}</span><span class="tag">${items.length} 题</span></div>
+      <div class="topbar-group"><b>🔥 智能错题本（SM-2 记忆调度）</b><span class="tag">${App.esc(cfg.short)} ${App.esc(cfg.name)}</span><span class="tag">${items.length}${items.length !== allItems.length ? ' / ' + allItems.length : ''} 题</span></div>
       <div class="topbar-group">
         ${items.length ? `<button class="btn sm pri" onclick="Nexus.Views.Review.toggleDrill()">${drillMode ? '返回列表' : '🔥 开始实战重刷'}</button>` : ''}
+        <button class="btn sm" onclick="window.print()">🖨️ 打印/导出PDF</button>
         <button class="btn sm" onclick="if(confirm('清空错题本？')){Nexus.State.get().wrongBook={};Nexus.State.save();Nexus.Views.Review.renderWrongBook();}">清空</button>
+      </div>
+      <div class="topbar-group" style="width:100%;padding-top:6px;border-top:1px dashed var(--bd);">
+        ${partChips.map(([k, label]) => `<button class="btn sm ${wrongPartFilter === k ? 'pri' : ''}" onclick="Nexus.Views.Review.setWrongFilter('${k}')">${label}</button>`).join('')}
+        <button class="btn sm ${wrongDueOnly ? 'ok' : ''}" onclick="Nexus.Views.Review.toggleWrongDue()" style="margin-left:auto;">${wrongDueOnly ? '✓ 仅看今日到期' : '📅 仅看今日到期'}</button>
       </div>`;
     document.getElementById('audio-dock').innerHTML = '';
 
-    if (!items.length) {
+    if (!allItems.length) {
       drillMode = false;
       document.getElementById('content').innerHTML = '<div class="card">暂无错题记录，去专项训练或闪电战刷几组吧！</div>';
+      return;
+    }
+    if (!items.length) {
+      drillMode = false;
+      document.getElementById('content').innerHTML = `<div class="card">当前筛选条件下暂无错题（错题本共 ${allItems.length} 题，可点击「全部」或关闭「仅看今日到期」查看）。</div>`;
       return;
     }
 
@@ -120,7 +145,10 @@ Nexus.Views.Review = (function () {
     const cfg = Nexus.State.getModeConfig();
     document.getElementById('topbar').innerHTML = `
       <div class="topbar-group"><b>📚 3D 生词闪卡（${st.vocab.length} 词）</b><span class="tag">${App.esc(cfg.short)} ${App.esc(cfg.name)}</span></div>
-      <div class="topbar-group"><button class="btn sm" onclick="Nexus.Views.Review.exportCSV()">导出 CSV</button></div>`;
+      <div class="topbar-group">
+        <button class="btn sm pri" onclick="Nexus.Views.Review.importTop20Vocab()">📦 一键导入高频核心词(前20词)</button>
+        <button class="btn sm" onclick="Nexus.Views.Review.exportCSV()">导出 CSV</button>
+      </div>`;
     document.getElementById('audio-dock').innerHTML = '';
 
     if (!st.vocab.length) {
@@ -162,6 +190,8 @@ Nexus.Views.Review = (function () {
       drillMode = false;
       drillIdx = 0;
       drillPicked = '';
+      wrongPartFilter = 'all';
+      wrongDueOnly = false;
     },
     onKey(e) {
       if (drillMode && document.getElementById('content')) {
@@ -179,6 +209,29 @@ Nexus.Views.Review = (function () {
       }
     },
     toggleDrill() { drillMode = !drillMode; drillIdx = 0; drillPicked = ''; renderWrongBook(); },
+    setWrongFilter(part) { wrongPartFilter = part || 'all'; drillIdx = 0; drillPicked = ''; renderWrongBook(); },
+    toggleWrongDue() { wrongDueOnly = !wrongDueOnly; drillIdx = 0; drillPicked = ''; renderWrongBook(); },
+    importTop20Vocab() {
+      const top = (Nexus.State.getTopVocab() || []).slice(0, 20);
+      if (!top.length) {
+        App.toast('当前级别暂无高频核心词数据');
+        return;
+      }
+      let added = 0;
+      top.forEach(v => {
+        if (Nexus.Dict && typeof Nexus.Dict.addWordDirect === 'function') {
+          const ok = Nexus.Dict.addWordDirect({
+            word: v.word || '',
+            mean: v.mean || v.zh || '',
+            freq: v.freq || v.count || 0,
+            source: '高频核心词TOP20'
+          });
+          if (ok) added++;
+        }
+      });
+      App.toast(`📦 已导入 ${added} 个高频核心词（共扫描前 ${top.length} 词）`);
+      renderVocab();
+    },
     pickDrill(opt) { if (!drillPicked) { drillPicked = opt; renderWrongBook(); } },
     nextDrill() { drillIdx++; drillPicked = ''; renderWrongBook(); },
     gradeVocab(g) {

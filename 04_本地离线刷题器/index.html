@@ -13,7 +13,7 @@
       <div class="brand-logo" id="brand-logo">N4</div>
       <div>
         <div class="brand-title">NEXUS CET</div>
-        <div class="brand-sub">v5.0 · 四六级全能精研台</div>
+        <div class="brand-sub">v5.2 · 四六级全能精研台</div>
       </div>
     </div>
 
@@ -90,6 +90,7 @@
         <button class="theme-dot dark" onclick="App.setTheme('dark')" title="暗夜战备"></button>
         <button class="theme-dot sage" onclick="App.setTheme('sage')" title="护眼豆沙绿"></button>
       </div>
+      <button class="icon-btn" id="sound-toggle-btn" onclick="App.toggleSound()" title="答题音效开关">🔊</button>
       <button class="icon-btn" onclick="App.toggleZen()" title="专注禅模式">🧘</button>
       <button class="icon-btn" onclick="App.openAISettings()" title="AI 批改设置">⚙️</button>
       <button class="icon-btn" onclick="App.openCommandPalette()" title="快速跳转 (Ctrl+K)">⌘K</button>
@@ -138,6 +139,7 @@
 <script src="core/state.js"></script>
 <script src="core/dict.js"></script>
 <script src="core/audio.js"></script>
+<script src="core/sound.js"></script>
 <script src="core/ai_tutor.js"></script>
 <script src="views/dashboard.js"></script>
 <script src="views/blitz.js"></script>

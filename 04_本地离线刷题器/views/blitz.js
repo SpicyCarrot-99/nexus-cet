@@ -59,6 +59,16 @@ Nexus.Views.Blitz = (function () {
   let trapDone = false;
   let trapPicked = '';
 
+  function playHitFeedback(comboCount) {
+    if (!Nexus.Sound) return;
+    if (comboCount >= 3 && comboCount % 3 === 0) Nexus.Sound.combo();
+    else Nexus.Sound.hit();
+  }
+
+  function playMissFeedback() {
+    if (Nexus.Sound) Nexus.Sound.miss();
+  }
+
   function buildSniperPairs() {
     if (sniperPairs) return sniperPairs;
     const rawList = Nexus.State.getParaphrases() || [];
@@ -630,8 +640,8 @@ Nexus.Views.Blitz = (function () {
       sniperPicked = i;
       const pairs = buildSniperPairs();
       const cur = pairs[sniperIdx % pairs.length];
-      if (sniperOpts[i] === cur.para) { sniperCombo++; App.toast('🎯 狙击命中！'); }
-      else { sniperCombo = 0; App.toast('❌ 未命中，注意同义替换逻辑'); }
+      if (sniperOpts[i] === cur.para) { sniperCombo++; playHitFeedback(sniperCombo); App.toast('🎯 狙击命中！'); }
+      else { sniperCombo = 0; playMissFeedback(); App.toast('❌ 未命中，注意同义替换逻辑'); }
       const st = Nexus.State.get();
       st.activity[Nexus.State.today()] = (st.activity[Nexus.State.today()] || 0) + 1;
       Nexus.State.save();
@@ -645,6 +655,10 @@ Nexus.Views.Blitz = (function () {
         matchMatched.add(rightIdx);
         matchSelLeft = null;
         sniperCombo++;
+        if (Nexus.Sound) {
+          if (matchMatched.size === matchRound.length || (sniperCombo >= 3 && sniperCombo % 3 === 0)) Nexus.Sound.combo();
+          else Nexus.Sound.hit();
+        }
         const st = Nexus.State.get();
         st.activity[Nexus.State.today()] = (st.activity[Nexus.State.today()] || 0) + 1;
         Nexus.State.save();
@@ -652,6 +666,7 @@ Nexus.Views.Blitz = (function () {
       } else {
         sniperCombo = 0;
         matchSelLeft = null;
+        playMissFeedback();
         App.toast('❌ 不匹配，再仔细对比词义');
       }
       renderSniper();
@@ -666,8 +681,8 @@ Nexus.Views.Blitz = (function () {
       clearInterval(posTimer);
       const items = getFilteredPosItems();
       const cur = items[posIdx % items.length];
-      if (pc === cur.q.pos) { posCombo++; App.toast('⚡ 词性判断正确！'); }
-      else { posCombo = 0; App.toast(`❌ 应为 ${cur.q.pos}`); }
+      if (pc === cur.q.pos) { posCombo++; playHitFeedback(posCombo); App.toast('⚡ 词性判断正确！'); }
+      else { posCombo = 0; playMissFeedback(); App.toast(`❌ 应为 ${cur.q.pos}`); }
       const st = Nexus.State.get();
       st.activity[Nexus.State.today()] = (st.activity[Nexus.State.today()] || 0) + 1;
       Nexus.State.save();
@@ -770,9 +785,11 @@ Nexus.Views.Blitz = (function () {
       trapPicked = tp;
       if (tp === cur.trapType) {
         trapCombo++;
+        playHitFeedback(trapCombo);
         App.toast('💣 排雷命中！');
       } else {
         trapCombo = 0;
+        playMissFeedback();
         App.toast(`❌ 实际为：${cur.trapType}`);
       }
       const st = Nexus.State.get();
