@@ -427,8 +427,105 @@ Nexus.State = (function () {
     });
   }
 
+  const backupFields = {
+    dailyGoal: 'number', examDate: 'date', targetScore: 'number',
+    lastWrongReviewDate: 'date', lastVocabReviewDate: 'date',
+    activity: { map: 'number', key: 'date' },
+    qStats: { map: { fields: { part: 'part', subType: 'text', okCount: 'number', errCount: 'number', lastCorrect: 'boolean' }, required: ['part', 'okCount', 'errCount'] } },
+    wrongBook: { map: { fields: { pid: 'text', label: 'text', no: 'question', part: 'part', subType: 'text', stem: 'text', userAns: 'text', answer: 'text', interval: 'number', ease: 'number', due: 'date' } } },
+    vocab: { list: { fields: { word: 'text', mean: 'text', freq: 'frequency', source: 'text', interval: 'number', ease: 'number', due: 'date', time: 'text' }, required: ['word'] } },
+    mockHistory: { list: { fields: { pid: 'text', label: 'text', score710: 'number', objOk: 'number', answered: 'number', listening: 'number', reading: 'number', wt: 'number', date: 'date' } } },
+    drafts: { map: 'text' },
+    selfScores: { map: 'number' },
+    blitzBest: { fields: { sniperCombo: 'number', posCombo: 'number', trapCombo: 'number' } }
+  };
+
+  const BACKUP_FORMAT = 'nexus-cet-study-backup';
+  const BACKUP_VERSION = 1;
+  const owns = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
+  const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+  const dateValue = value => typeof value === 'string' && (value === '' || /^\d{4}-\d{2}-\d{2}$/.test(value));
+  const questionValue = value => (typeof value === 'number' && Number.isSafeInteger(value)) ||
+    (typeof value === 'string' && /^\d+$/.test(value));
+  const parts = ['listening', 'cloze', 'matching', 'reading', 'writing', 'translation'];
+
+  // Project recursively rather than copying unknown settings or arbitrary objects.
+  function studyValue(value, rule) {
+    if (typeof rule === 'string') {
+      const valid = rule === 'number' ? typeof value === 'number' && Number.isFinite(value) :
+        rule === 'frequency' ? (typeof value === 'number' && Number.isFinite(value)) ||
+          (typeof value === 'string' && /^(?:\d+(?:\.\d+)?)?$/.test(value)) :
+        rule === 'date' ? dateValue(value) : rule === 'question' ? questionValue(value) :
+        rule === 'part' ? parts.includes(value) :
+        typeof value === (rule === 'text' ? 'string' : rule);
+      if (!valid) throw new Error('备份的学习数据格式不正确');
+      return value;
+    }
+    if (rule.list) {
+      if (!Array.isArray(value)) throw new Error('备份的学习数据格式不正确');
+      return value.map(item => studyValue(item, rule.list));
+    }
+    if (!isRecord(value)) throw new Error('备份的学习数据格式不正确');
+    const clean = Object.create(null);
+    if (rule.map) {
+      for (const [key, item] of Object.entries(value)) {
+        if (['__proto__', 'constructor', 'prototype'].includes(key) ||
+            (rule.key === 'date' && (!key || !dateValue(key)))) {
+          throw new Error('备份包含无效的学习记录编号');
+        }
+        clean[key] = studyValue(item, rule.map);
+      }
+    } else {
+      for (const key of rule.required || []) {
+        if (!owns(value, key)) throw new Error('备份缺少必要的学习数据');
+      }
+      for (const [key, type] of Object.entries(rule.fields)) {
+        if (owns(value, key)) clean[key] = studyValue(value[key], type);
+      }
+    }
+    return clean;
+  }
+
+  function createStudyBackup() {
+    return {
+      format: BACKUP_FORMAT, version: BACKUP_VERSION, mode: activeMode,
+      study: studyValue(data, { fields: backupFields })
+    };
+  }
+
+  function inspectStudyBackup(raw, targetMode) {
+    if (targetMode !== activeMode) throw new Error('当前模式已切换，请重新选择备份');
+    if (!isRecord(raw)) throw new Error('这不是有效的学习备份');
+    const legacy = !['format', 'version', 'mode', 'study'].some(key => owns(raw, key));
+    if (!legacy) {
+      if (raw.format !== BACKUP_FORMAT || raw.version !== BACKUP_VERSION ||
+          typeof raw.mode !== 'string' || !owns(KEYS, raw.mode) || !isRecord(raw.study)) {
+        throw new Error('不支持的学习备份格式或版本');
+      }
+      if (raw.mode !== targetMode) {
+        throw new Error('这是' + MODE_CONFIGS[raw.mode].name + '备份，请切换到对应模式再导入');
+      }
+    }
+    const study = studyValue(legacy ? raw : raw.study, { fields: backupFields });
+    if (!Object.keys(study).length) throw new Error('备份里没有可恢复的学习数据');
+    return { legacy, study };
+  }
+
+  function restoreStudyBackup(raw, targetMode) {
+    const { study } = inspectStudyBackup(raw, targetMode);
+    const next = { ...data, ...study };
+    if (owns(study, 'blitzBest')) next.blitzBest = { ...defaults().blitzBest, ...study.blitzBest };
+    // Persist first; a storage failure must not change the in-memory progress.
+    localStorage.setItem(KEYS[activeMode], JSON.stringify(next));
+    states[activeMode] = next;
+    data = next;
+  }
+
   return {
     get: () => data,
+    createStudyBackup,
+    inspectStudyBackup,
+    restoreStudyBackup,
     setAll: (obj) => {
       const base = defaults();
       const merged = Object.assign(base, obj || {});
