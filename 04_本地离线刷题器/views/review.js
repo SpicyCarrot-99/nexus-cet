@@ -105,17 +105,17 @@ Nexus.Views.Review = (function () {
               else if (L === drillPicked) cls += ' wrong';
             }
             return `<div class="${cls}" onclick="Nexus.Views.Review.pickDrill('${L}')"><b>${L})</b><span>${App.esc(o)}</span></div>`;
-          }).join('') : `<div style="margin-bottom:10px;color:var(--txt-muted);">原题无四选一选项，请回忆答案后核对：<b>${answered ? App.esc(w.answer) : '???'}</b> ${!answered ? `<button class="btn sm pri" onclick="Nexus.Views.Review.pickDrill('${App.esc(w.answer)}')">核对答案</button>` : ''}</div>`}
+          }).join('') : `<div style="margin-bottom:10px;color:var(--txt-muted);">原题无四选一选项，请回忆答案后核对：<b>${answered ? App.esc(w.answer) : '???'}</b> ${!answered ? `<button class="btn sm pri" data-answer="${App.esc(w.answer)}" onclick="Nexus.Views.Review.pickDrill(this.dataset.answer)">核对答案</button>` : ''}</div>`}
           ${answered ? `
             <div class="exp-card" style="margin-top:12px;">
               <div><b>${isOk ? '✅ 重刷正确！' : '❌ 仍需巩固'}</b> · 标准答案：<b>${App.esc(w.answer)}</b></div>
               ${expHtml}
               <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:space-between;">
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                  <button class="btn sm" onclick="Nexus.Views.Review.gradeWrong('${k}',0)">重来</button>
-                  <button class="btn sm" onclick="Nexus.Views.Review.gradeWrong('${k}',1)">困难</button>
-                  <button class="btn sm pri" onclick="Nexus.Views.Review.gradeWrong('${k}',2)">良好</button>
-                  <button class="btn sm ok" onclick="Nexus.Views.Review.gradeWrong('${k}',3)">简单</button>
+                  <button class="btn sm" data-wrong-key="${App.esc(k)}" onclick="Nexus.Views.Review.gradeWrong(this.dataset.wrongKey,0)">重来</button>
+                  <button class="btn sm" data-wrong-key="${App.esc(k)}" onclick="Nexus.Views.Review.gradeWrong(this.dataset.wrongKey,1)">困难</button>
+                  <button class="btn sm pri" data-wrong-key="${App.esc(k)}" onclick="Nexus.Views.Review.gradeWrong(this.dataset.wrongKey,2)">良好</button>
+                  <button class="btn sm ok" data-wrong-key="${App.esc(k)}" onclick="Nexus.Views.Review.gradeWrong(this.dataset.wrongKey,3)">简单</button>
                 </div>
                 <button class="btn pri" onclick="Nexus.Views.Review.nextDrill()">下一题 →</button>
               </div>
@@ -132,10 +132,10 @@ Nexus.Views.Review = (function () {
         <div style="margin-bottom:8px;">${App.esc(w.stem)}</div>
         <div class="exp-card">你的选择：<b>${App.esc(w.userAns)}</b> | 标准答案：<b>${App.esc(w.answer)}</b></div>
         <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;">
-          <button class="btn sm" onclick="Nexus.Views.Review.gradeWrong('${k}',0)">重来 (1天)</button>
-          <button class="btn sm" onclick="Nexus.Views.Review.gradeWrong('${k}',1)">困难</button>
-          <button class="btn sm pri" onclick="Nexus.Views.Review.gradeWrong('${k}',2)">良好</button>
-          <button class="btn sm ok" onclick="Nexus.Views.Review.removeWrong('${k}')">✓ 已彻底掌握</button>
+          <button class="btn sm" data-wrong-key="${App.esc(k)}" onclick="Nexus.Views.Review.gradeWrong(this.dataset.wrongKey,0)">重来 (1天)</button>
+          <button class="btn sm" data-wrong-key="${App.esc(k)}" onclick="Nexus.Views.Review.gradeWrong(this.dataset.wrongKey,1)">困难</button>
+          <button class="btn sm pri" data-wrong-key="${App.esc(k)}" onclick="Nexus.Views.Review.gradeWrong(this.dataset.wrongKey,2)">良好</button>
+          <button class="btn sm ok" data-wrong-key="${App.esc(k)}" onclick="Nexus.Views.Review.removeWrong(this.dataset.wrongKey)">✓ 已彻底掌握</button>
         </div>
       </div>`).join('');
   }

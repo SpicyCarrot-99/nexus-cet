@@ -244,7 +244,7 @@ Nexus.Views.Dashboard = (function () {
           ${weakList.length ? weakList.map(w => `
             <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed var(--bd);">
               <div><b>${App.esc(w.sub)}</b> <span class="tag">${App.esc(w.part)}</span><div style="font-size:12px;color:var(--txt-muted);">正确率 ${Math.round(w.ok/w.tot*100)}% (${w.ok}/${w.tot})</div></div>
-              <button class="btn sm pri" onclick="App.go('${App.esc(w.part)}', {filter: '${App.esc(w.sub)}'})">一键专攻</button>
+              <button class="btn sm pri" data-part="${App.esc(w.part)}" data-sub="${App.esc(w.sub)}" onclick="App.go(this.dataset.part, {filter: this.dataset.sub})">一键专攻</button>
             </div>`).join('') : '<div style="color:var(--txt-muted);">完成任意专项、闪电战或模考后，系统将自动识别你的薄弱题型并推荐专攻入口。</div>'}
         </div>
         <div class="card">

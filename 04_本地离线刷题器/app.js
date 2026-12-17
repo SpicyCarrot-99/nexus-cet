@@ -345,19 +345,58 @@
         <p><code>?</code>：打开 / 关闭快捷键面板</p>`);
     },
     exportBackup() {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(Nexus.State.get(), null, 2)], { type: 'application/json' }));
-      a.download = `nexus_${Nexus.State.getMode()}_backup_${Nexus.State.today()}.json`;
-      a.click();
+      try {
+        const backup = Nexus.State.createStudyBackup();
+        const url = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' }));
+        try {
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `nexus_${backup.mode}_backup_${Nexus.State.today()}.json`;
+          a.click();
+        } finally {
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+      } catch {
+        toast('未能导出学习备份');
+      }
     },
-    importBackup(inp) {
-      const f = inp.files[0];
-      if (!f) return;
-      f.text().then(t => {
-        Nexus.State.setAll(JSON.parse(t));
+    async importBackup(inp) {
+      const file = inp.files[0];
+      if (!file) return;
+      inp.value = '';
+      const mode = Nexus.State.getMode();
+      const name = Nexus.State.getModeConfig(mode).name;
+      let raw;
+      try {
+        raw = JSON.parse(await file.text());
+      } catch {
+        toast('没有导入：文件无法读取或不是有效的 JSON');
+        return;
+      }
+      let preview;
+      try {
+        preview = Nexus.State.inspectStudyBackup(raw, mode);
+      } catch (err) {
+        toast(err.message);
+        return;
+      }
+      const warning = preview.legacy
+        ? `这份旧备份没有四级／六级标记，无法自动核对。只有在你确定它来自${name}时才继续。\n将替换当前${name}档案中备份包含的学习数据，其他模式和 AI 设置不变。确定导入到${name}？`
+        : `将替换当前${name}档案中备份包含的学习数据，其他模式和 AI 设置不变。确定导入？`;
+      if (!window.confirm(warning)) return;
+      try {
+        Nexus.State.restoreStudyBackup(raw, mode);
+      } catch {
+        toast('没有导入：无法保存到当前档案，请重试');
+        return;
+      }
+      try {
+        Nexus.State.refreshSidebar();
         rerender();
-        toast('学习进度已恢复');
-      });
+        toast(`${name}学习进度已恢复`);
+      } catch {
+        toast(`${name}学习进度已保存，请刷新页面查看`);
+      }
     }
   };
 
