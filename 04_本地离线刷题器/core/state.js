@@ -121,11 +121,60 @@ Nexus.State = (function () {
   states.cet6 = loadCet6(states.cet4);
   let data = states[activeMode];
 
-  function syncSharedFields(fromSt, toSt) {
-    if (!fromSt || !toSt) return;
-    toSt.theme = fromSt.theme;
-    toSt.fontSize = fromSt.fontSize;
-    toSt.aiConfig = Object.assign({ endpoint: '', apiKey: '', model: '' }, fromSt.aiConfig || {});
+  function sharedFields(st) {
+    return {
+      theme: st.theme ?? defaults().theme,
+      fontSize: st.fontSize ?? defaults().fontSize,
+      aiConfig: Object.assign({ endpoint: '', apiKey: '', model: '' }, st.aiConfig || {})
+    };
+  }
+
+  // A tab's snapshot is only used to detect its own preference edits.
+  // Never use the cached inactive mode to persist another tab's study state.
+  let sharedSnapshot = sharedFields(data);
+  function readStoredMode(mode) {
+    const text = localStorage.getItem(KEYS[mode]);
+    if (text === null) return null;
+    const stored = JSON.parse(text);
+    if (!stored || typeof stored !== 'object' || Array.isArray(stored)) {
+      throw new Error('本地学习记录格式异常');
+    }
+    return stored;
+  }
+
+  function otherMode() {
+    return activeMode === 'cet4' ? 'cet6' : 'cet4';
+  }
+
+  function freshShared() {
+    return sharedFields(readStoredMode(activeMode) || readStoredMode(otherMode()) || sharedSnapshot);
+  }
+
+  function changedShared(explicit) {
+    const latest = freshShared();
+    const local = sharedFields(data);
+    let edited = false;
+    for (const key of ['theme', 'fontSize']) {
+      if (explicit.includes(key) || local[key] !== sharedSnapshot[key]) {
+        latest[key] = local[key];
+        edited = true;
+      }
+    }
+    if (explicit.includes('aiConfig')) {
+      latest.aiConfig = local.aiConfig;
+      edited = true;
+    } else {
+      // E.g. editing a model name in an older tab must not revive an API key
+      // that was already cleared elsewhere.
+      for (const key of new Set([...Object.keys(sharedSnapshot.aiConfig), ...Object.keys(local.aiConfig)])) {
+        if (explicit.includes('aiConfig.' + key) || local.aiConfig[key] !== sharedSnapshot.aiConfig[key]) {
+          if (Object.prototype.hasOwnProperty.call(local.aiConfig, key)) latest.aiConfig[key] = local.aiConfig[key];
+          else delete latest.aiConfig[key];
+          edited = true;
+        }
+      }
+    }
+    return { latest, edited };
   }
 
   function getMode() { return activeMode; }
@@ -134,11 +183,22 @@ Nexus.State = (function () {
   function setMode(m) {
     const next = m === 'cet6' ? 'cet6' : 'cet4';
     if (next !== activeMode) {
-      syncSharedFields(data, states[next]);
+      const prefs = freshShared();
+      const stored = readStoredMode(next);
+      const target = Object.assign(defaults(), stored || {});
+      target.blitzBest = Object.assign(defaults().blitzBest, target.blitzBest || {});
+      Object.assign(target, prefs);
+      // A switch must reload the target user's most recent stored progress.
+      // If the profile already has the current preferences, it needs no write.
+      if (!stored || JSON.stringify(sharedFields(stored)) !== JSON.stringify(prefs)) {
+        const withPrefs = Object.assign({}, stored || target, prefs);
+        localStorage.setItem(KEYS[next], JSON.stringify(withPrefs));
+      }
+      localStorage.setItem(MODE_KEY, next);
       activeMode = next;
-      data = states[activeMode];
-      localStorage.setItem(MODE_KEY, activeMode);
-      localStorage.setItem(KEYS[activeMode], JSON.stringify(data));
+      states[next] = target;
+      data = target;
+      sharedSnapshot = sharedFields(data);
     }
     refreshSidebar();
     return activeMode;
@@ -158,13 +218,19 @@ Nexus.State = (function () {
     return activeMode === 'cet6' ? (window.CET6_TRAPS || []) : (window.CET4_TRAPS || []);
   }
 
-  function save() {
-    const other = activeMode === 'cet4' ? 'cet6' : 'cet4';
-    syncSharedFields(data, states[other]);
-    localStorage.setItem(KEYS[activeMode], JSON.stringify(data));
-    if (localStorage.getItem(KEYS[other])) {
-      localStorage.setItem(KEYS[other], JSON.stringify(states[other]));
+  function save(explicitShared = []) {
+    const other = otherMode();
+    const { latest, edited } = changedShared(explicitShared);
+    // Only deliberate shared-preference edits need an inactive-mode write;
+    // use the current persisted record, not its hours-old in-memory snapshot.
+    // This does not make simultaneous same-mode writes transactional.
+    const inactive = edited ? readStoredMode(other) : null;
+    localStorage.setItem(KEYS[activeMode], JSON.stringify(Object.assign({}, data, latest)));
+    if (inactive && JSON.stringify(sharedFields(inactive)) !== JSON.stringify(latest)) {
+      localStorage.setItem(KEYS[other], JSON.stringify(Object.assign({}, inactive, latest)));
     }
+    Object.assign(data, latest);
+    sharedSnapshot = sharedFields(data);
     refreshSidebar();
   }
 
@@ -200,6 +266,9 @@ Nexus.State = (function () {
   }
 
   function refreshSidebar() {
+    // Preferences may have been updated by another tab before a save or switch.
+    document.documentElement?.setAttribute('data-theme', data.theme || 'paper');
+    document.documentElement?.style?.setProperty('--reading-font', `${data.fontSize || 15.5}px`);
     const cfg = getModeConfig();
     const btn4 = document.getElementById('mode-btn-cet4');
     const btn6 = document.getElementById('mode-btn-cet6');
@@ -515,16 +584,18 @@ Nexus.State = (function () {
 
   function restoreStudyBackup(raw, targetMode) {
     const { study } = inspectStudyBackup(raw, targetMode);
-    const next = { ...data, ...study };
+    const next = { ...data, ...study, ...freshShared() };
     if (owns(study, 'blitzBest')) next.blitzBest = { ...defaults().blitzBest, ...study.blitzBest };
     // Persist first; a storage failure must not change the in-memory progress.
     localStorage.setItem(KEYS[activeMode], JSON.stringify(next));
     states[activeMode] = next;
     data = next;
+    sharedSnapshot = sharedFields(data);
   }
 
   return {
     get: () => data,
+    getLatestShared: freshShared,
     createStudyBackup,
     inspectStudyBackup,
     restoreStudyBackup,
@@ -535,7 +606,7 @@ Nexus.State = (function () {
       merged.blitzBest = Object.assign({ sniperCombo: 0, posCombo: 0, trapCombo: 0 }, (obj && obj.blitzBest) || {});
       states[activeMode] = merged;
       data = merged;
-      save();
+      save(['theme', 'fontSize', 'aiConfig']);
     },
     getMode,
     setMode,

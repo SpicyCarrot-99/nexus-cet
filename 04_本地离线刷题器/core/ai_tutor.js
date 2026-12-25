@@ -1,13 +1,17 @@
 window.Nexus = window.Nexus || {};
 
 Nexus.AITutor = (function () {
+  let settingsInitial = null;
   function getConfig() {
-    const st = Nexus.State.get();
-    return Object.assign({ endpoint: '', apiKey: '', model: '' }, st.aiConfig || {});
+    // Read the current persisted preferences, not another tab's old key.
+    // If storage is unreadable, use the offline tutor rather than a stale credential.
+    try { return Nexus.State.getLatestShared().aiConfig; }
+    catch { return { endpoint: '', apiKey: '', model: '' }; }
   }
 
   function openSettings() {
     const cfg = getConfig();
+    settingsInitial = { ...cfg };
     const st = Nexus.State.get();
     const modeCfg = (Nexus.State && Nexus.State.getModeConfig) ? Nexus.State.getModeConfig() : { name: '四级' };
     App.showModal(`
@@ -50,16 +54,26 @@ Nexus.AITutor = (function () {
 
   function saveSettings() {
     const st = Nexus.State.get();
-    st.aiConfig = {
+    const form = {
       endpoint: (document.getElementById('ai-cfg-endpoint')?.value || '').trim(),
       apiKey: (document.getElementById('ai-cfg-key')?.value || '').trim(),
       model: (document.getElementById('ai-cfg-model')?.value || '').trim()
     };
+    const initial = settingsInitial || getConfig();
+    const edited = [];
+    // A form left open in an old tab must not save a key the user did not edit.
+    for (const key of Object.keys(form)) {
+      if (form[key] !== (initial[key] || '')) {
+        st.aiConfig[key] = form[key];
+        edited.push('aiConfig.' + key);
+      }
+    }
     const dt = (document.getElementById('ai-cfg-date')?.value || '').trim();
     const tgt = Number(document.getElementById('ai-cfg-target')?.value || 550);
     if (dt) st.examDate = dt;
     if (tgt >= 200 && tgt <= 710) st.targetScore = tgt;
-    Nexus.State.save();
+    Nexus.State.save(edited);
+    settingsInitial = null;
     App.closeModal();
     App.toast('AI 批改与备考设置已保存');
     if (typeof App.rerender === 'function') App.rerender();
@@ -68,7 +82,9 @@ Nexus.AITutor = (function () {
   function clearSettings() {
     const st = Nexus.State.get();
     st.aiConfig = { endpoint: '', apiKey: '', model: '' };
-    Nexus.State.save();
+    // Clearing is an explicit action even when this tab already shows blanks.
+    Nexus.State.save(['aiConfig']);
+    settingsInitial = null;
     App.closeModal();
     App.toast('已清空在线 AI 配置，当前使用离线规则精批');
   }
