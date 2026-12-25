@@ -287,7 +287,7 @@
       const next = Math.min(22, Math.max(13, Number((cur + Number(delta || 0)).toFixed(1))));
       st.fontSize = next;
       document.documentElement.style.setProperty('--reading-font', `${next}px`);
-      Nexus.State.save();
+      Nexus.State.save(['fontSize']);
       toast(`阅读字号: ${next}px`);
     },
     openAISettings() {
@@ -327,7 +327,7 @@
       const st = Nexus.State.get();
       st.theme = t;
       document.documentElement.setAttribute('data-theme', t);
-      Nexus.State.save();
+      Nexus.State.save(['theme']);
     },
     showModal(html) {
       document.getElementById('modal-card').innerHTML = html;
