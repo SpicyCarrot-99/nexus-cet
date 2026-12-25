@@ -2,9 +2,11 @@
 """Package NEXUS-CET v5.2.0 Windows Lite and Full release archives into release_dist/."""
 
 import argparse
+from contextlib import contextmanager
 import hashlib
 import os
 import sys
+import tempfile
 import zipfile
 from pathlib import Path
 
@@ -137,39 +139,81 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def write_sha256sums(zip_paths: list[Path]) -> Path:
-    out_path = RELEASE_DIR / SHA256_NAME
-    lines = []
-    for zp in zip_paths:
-        if zp.is_file():
-            digest = sha256_file(zp)
-            lines.append(f"{digest}  {zp.name}")
-            print(f"[sha256] {digest}  {zp.name}")
-    out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"[release] Wrote {out_path}")
-    return out_path
+def verified_sibling(name: str) -> dict[str, str]:
+    """Retain an unbuilt ZIP only if our existing manifest still matches its bytes."""
+    path = RELEASE_DIR / name
+    if not path.exists():
+        return {}
+    digest = sha256_file(path)
+    manifest = RELEASE_DIR / SHA256_NAME
+    lines = manifest.read_text(encoding="utf-8").splitlines() if manifest.is_file() else []
+    matches = [line for line in lines if line.endswith(f"  {name}")]
+    if matches != [f"{digest}  {name}"]:
+        raise ValueError(
+            f"{name} exists but is not verified by {SHA256_NAME}; "
+            "rerun without --lite-only or --full-only to rebuild both archives"
+        )
+    return {name: digest}
+
+
+@contextmanager
+def single_writer():
+    # mkdir is exclusive on both Windows and Linux. A killed process leaves a
+    # stale lock deliberately: never guess that another publisher has exited.
+    RELEASE_DIR.mkdir(parents=True, exist_ok=True)
+    lock = RELEASE_DIR / ".build.lock"
+    try:
+        lock.mkdir()
+    except FileExistsError as error:
+        raise ValueError(
+            f"Another build may be active ({lock}). Retry when it finishes; "
+            "after a crash, verify no builder is running before removing the empty lock directory."
+        ) from error
+    try:
+        yield
+    finally:
+        lock.rmdir()
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build NEXUS-CET Windows release zips.")
-    parser.add_argument("--lite-only", action="store_true", help="Build only the Lite zip")
-    parser.add_argument("--full-only", action="store_true", help="Build only the Full zip")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--lite-only", action="store_true", help="Build only the Lite zip")
+    mode.add_argument("--full-only", action="store_true", help="Build only the Full zip")
     args = parser.parse_args()
 
-    RELEASE_DIR.mkdir(parents=True, exist_ok=True)
-    built: list[Path] = []
-
-    if not args.full_only:
-        lite_path = RELEASE_DIR / LITE_ZIP_NAME
-        build_zip(lite_path, LITE_ITEMS)
-        built.append(lite_path)
-
-    if not args.lite_only:
-        full_path = RELEASE_DIR / FULL_ZIP_NAME
-        build_zip(full_path, LITE_ITEMS + FULL_EXTRA_ITEMS)
-        built.append(full_path)
-
-    write_sha256sums(built)
+    variants = {LITE_ZIP_NAME: LITE_ITEMS, FULL_ZIP_NAME: LITE_ITEMS + FULL_EXTRA_ITEMS}
+    selected = [LITE_ZIP_NAME] if args.lite_only else [FULL_ZIP_NAME] if args.full_only else list(variants)
+    try:
+        with single_writer():
+            digests = {}
+            for name in variants:
+                if name not in selected:
+                    digests.update(verified_sibling(name))
+            # Prepare all archives and hashes before touching a previous good build.
+            # Stage on the same filesystem so each final replace is atomic.
+            with tempfile.TemporaryDirectory(dir=RELEASE_DIR) as tmp:
+                stage = Path(tmp)
+                for name in selected:
+                    path = stage / name
+                    build_zip(path, variants[name])
+                    digests[name] = sha256_file(path)
+                lines = [f"{digests[n]}  {n}" for n in variants if n in digests]
+                manifest = stage / SHA256_NAME
+                manifest.write_text("\n".join(lines) + "\n", encoding="utf-8")
+                # This directory is not an atomic snapshot. Withdraw the previous
+                # completion marker before replacing anything it authenticates.
+                # If interrupted, no valid release is advertised; rebuild both.
+                (RELEASE_DIR / SHA256_NAME).unlink(missing_ok=True)
+                for name in selected:
+                    (stage / name).replace(RELEASE_DIR / name)
+                manifest.replace(RELEASE_DIR / SHA256_NAME)
+                for line in lines:
+                    print(f"[sha256] {line}")
+                print(f"[release] Wrote {RELEASE_DIR / SHA256_NAME}")
+    except (OSError, ValueError) as error:
+        print(f"[release] {error}", file=sys.stderr)
+        return 1
     return 0
 
 
