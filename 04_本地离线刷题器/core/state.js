@@ -76,7 +76,9 @@ Nexus.State = (function () {
       }
       const base = defaults();
       const merged = Object.assign(base, raw || {});
-      if ((!raw || Object.keys(merged.qStats || {}).length === 0) && (location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
+      // A profile can have drafts or vocabulary before its first graded answer.
+      // The launcher recovery file seeds a new profile; it must not replace one.
+      if (!raw && (location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
         try {
           const xhr = new XMLHttpRequest();
           xhr.open('GET', './recovered_progress.json', false);
