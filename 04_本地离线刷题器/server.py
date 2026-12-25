@@ -44,13 +44,19 @@ class RangeRequestHandler(SimpleHTTPRequestHandler):
             return super().do_GET()
 
         file_size = os.path.getsize(path)
-        m = re.match(r"bytes=(\d+)-(\d*)", range_header)
-        if not m:
+        m = re.fullmatch(r"bytes=([0-9]*)-([0-9]*)", range_header.strip(), re.I)
+        if not m or not any(m.groups()):
             return super().do_GET()
 
-        start = int(m.group(1))
-        end = int(m.group(2)) if m.group(2) else file_size - 1
-        if start >= file_size:
+        first, last = m.groups()
+        if first:
+            start = int(first)
+            end = int(last) if last else file_size - 1
+        else:
+            # A suffix range counts backward from EOF, not from byte zero.
+            start = max(0, file_size - int(last))
+            end = file_size - 1
+        if start >= file_size or end < start:
             self.send_response(416)
             self.send_header("Content-Range", f"bytes */{file_size}")
             self.end_headers()
