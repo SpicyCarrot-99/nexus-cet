@@ -297,7 +297,8 @@ Nexus.State = (function () {
       ease += 0.1;
     }
     const d = new Date();
-    d.setDate(d.getDate() + interval);
+    // Due keys and today() both use UTC calendar days.
+    d.setUTCDate(d.getUTCDate() + interval);
     item.interval = interval;
     item.ease = Number(ease.toFixed(2));
     item.due = d.toISOString().slice(0, 10);
