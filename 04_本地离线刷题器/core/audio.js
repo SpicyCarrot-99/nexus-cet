@@ -35,6 +35,7 @@ Nexus.Audio = (function () {
   }
 
   function renderDock(paper) {
+    try { Nexus.LocalListening?.reset(); } catch { /* Optional source; keep rendering the built-in player. */ }
     const dock = document.getElementById('audio-dock');
     if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
     if (!dock) return;
@@ -99,6 +100,7 @@ Nexus.Audio = (function () {
 
     const au = document.getElementById('cet-audio');
     if (au) {
+      try { Nexus.LocalListening?.bind(au,paper,Nexus.State.getMode()); } catch { /* Optional source only. */ }
       au.onloadedmetadata = () => renderMarkers(pieces, au.duration);
       au.onplay = () => {
         const b = document.getElementById('au-play-btn');

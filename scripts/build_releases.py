@@ -117,7 +117,15 @@ def build_zip(zip_path: Path, items: list[str]) -> int:
     ) as zf:
         for fpath in files:
             arcname = fpath.relative_to(ROOT_DIR).as_posix()
-            zf.write(fpath, arcname=arcname)
+            if arcname == "04_本地离线刷题器/index.html":
+                source = fpath.read_bytes()
+                marker = b'data-audio-edition="web"'
+                if source.count(marker) != 1:
+                    raise ValueError("Missing or ambiguous audio edition marker")
+                edition = b"full" if "03_听力音频MP3" in items else b"lite"
+                zf.writestr(arcname, source.replace(marker, b'data-audio-edition="' + edition + b'"'))
+            else:
+                zf.write(fpath, arcname=arcname)
         zf.writestr("使用说明.txt", USAGE_TEXT.encode("utf-8"))
 
     if zip_path.exists():
